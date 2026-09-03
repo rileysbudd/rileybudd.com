@@ -18,9 +18,13 @@
 	# Fingerprinted assets are immutable; everything else revalidates.
 	# Both matchers are explicit so neither header directive clobbers the other.
 	@immutable path /_astro/*
-	@revalidate not path /_astro/*
+	@version path /version.txt /version.json
+	@revalidate not path /_astro/* /version.txt /version.json
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 	header @revalidate Cache-Control "public, max-age=0, must-revalidate"
+
+	# Build stamps must never be cached, or they report a stale deploy.
+	header @version Cache-Control "no-store"
 
 	header {
 		X-Content-Type-Options "nosniff"

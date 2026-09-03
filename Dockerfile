@@ -8,6 +8,14 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
+
+# .dockerignore excludes .git, so the build cannot read the repo itself.
+# These stamp /version.txt and /version.json; unset, they fall back to "unknown".
+ARG GIT_SHA=""
+ARG GIT_BRANCH=""
+ARG BUILD_ID=""
+ENV GIT_SHA=$GIT_SHA GIT_BRANCH=$GIT_BRANCH BUILD_ID=$BUILD_ID
+
 RUN npm run build
 
 # ---- serve it with Caddy ---------------------------------------------------

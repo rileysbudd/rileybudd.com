@@ -34,6 +34,7 @@ src/
   pages/             File-based routes: index, about, 404
   styles/global.css  Design tokens and resets
   consts.ts          Site title, description, nav links
+  version.ts         Resolves build provenance (git SHA, branch, build id)
 ```
 
 ## Local development
@@ -65,7 +66,8 @@ docker compose up --build
 
 ```bash
 cp .env.example .env       # set SITE_ADDRESS to the real domain
-docker compose up -d --build
+GIT_SHA=$(git rev-parse HEAD) GIT_BRANCH=$(git rev-parse --abbrev-ref HEAD) \
+  docker compose up -d --build
 ```
 
 With `SITE_ADDRESS=rileybudd.com, www.rileybudd.com`, Caddy provisions
@@ -74,6 +76,34 @@ be reachable from the internet for the ACME challenge to succeed.
 
 The `caddy_data` volume holds issued certificates. Keep it — deleting it forces
 re-issuance on every deploy and can trip Let's Encrypt rate limits.
+
+## Knowing what is deployed
+
+Two endpoints are generated at build time:
+
+- `/version.txt` — the bare 40-character commit SHA, nothing else, so it
+  compares directly against `git rev-parse HEAD`.
+- `/version.json` — `commit`, `branch`, `buildId`, and `builtAt`. The
+  `buildId` is a fresh UUID per build, which distinguishes two deploys of the
+  same commit.
+
+```bash
+curl -s https://rileybudd.com/version.txt
+# b36f207344e74c8ddfb4e8152bfe05650544587a
+
+[ "$(curl -s https://rileybudd.com/version.txt)" = "$(git rev-parse HEAD)" ] \
+  && echo "in sync" || echo "STALE"
+```
+
+Both work under `npm run dev` too, reading the local repo directly.
+
+`.dockerignore` excludes `.git`, so an image build has no repository to query
+and reads `GIT_SHA` / `GIT_BRANCH` / `BUILD_ID` build args instead — that is
+what the deploy command above passes. Omit them and the endpoints report
+`unknown` rather than failing the build.
+
+Caddy serves both with `Cache-Control: no-store`. Without that a cached
+response would report a stale deploy, which defeats the point.
 
 ## Adding a page
 

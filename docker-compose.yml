@@ -1,6 +1,12 @@
 services:
   web:
-    build: .
+    build:
+      context: .
+      args:
+        # Populated by the deploy command; see README.
+        GIT_SHA: ${GIT_SHA:-}
+        GIT_BRANCH: ${GIT_BRANCH:-}
+        BUILD_ID: ${BUILD_ID:-}
     image: rileybudd-com
     restart: unless-stopped
     ports:
