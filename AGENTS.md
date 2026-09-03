@@ -11,6 +11,29 @@ with no redirect. Changing one requires changing the other.
 from `src/version.ts`. They read git metadata from env vars first because
 `.dockerignore` excludes `.git` from the image build.
 
+## Known issues to revisit
+
+**Nav highlighting is exact-match and will not survive subdirectories.**
+`src/components/Header.astro` marks a nav item active with `path === href`, so
+`/work` highlights on `/work` but goes dark on `/work/project-a`. This is
+correct for the current flat nav; it becomes wrong as soon as a section in
+`NAV_LINKS` has child pages.
+
+The fix is prefix matching, with two traps worth naming:
+
+- `'/anything'.startsWith('/')` is true, so a naive `startsWith` leaves Home
+  permanently highlighted. Root must stay an exact match.
+- `'/workshop'.startsWith('/work')` is true, so the match must end on a `/`
+  boundary or sibling sections bleed into each other.
+
+```ts
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+```
+
+Left unchanged deliberately — do not apply it until a nav section actually has
+children, at which point it is a one-line edit in `Header.astro`.
+
 ## Development
 
 When starting the dev server, use background mode:
