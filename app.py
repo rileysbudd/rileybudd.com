@@ -11,6 +11,11 @@ def homepage():
     base_url = request.url_root.rstrip('/')
     return render_template('home.html.j2', base_url=base_url)
 
+@app.route('/ionicons')
+def ionicons():
+    base_url = request.url_root.rstrip('/')
+    return render_template('ionicons.html.j2', base_url=base_url)
+
 @app.route('/sprite_spacer')
 def sprite_spacer():
     base_url = request.url_root.rstrip('/')
@@ -20,6 +25,11 @@ def sprite_spacer():
 def video_call():
     base_url = request.url_root.rstrip('/')
     return render_template('video_call.html.j2', base_url=base_url)
+
+@app.route('/diagrams')
+def diagrams():
+    return render_template('diagrams.html')
+
 @app.route('/chat', methods=['GET', 'POST'])
 def chat():
     if request.method == 'GET':

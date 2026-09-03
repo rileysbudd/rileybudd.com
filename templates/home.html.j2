@@ -105,18 +105,18 @@
     const tempGeometry = new THREE.BoxGeometry(1, 1, 1);
     const tempMaterial = new THREE.MeshStandardMaterial({ color: 0xff0000 });
     const tempCube = new THREE.Mesh(tempGeometry, tempMaterial);
-    tempCube.castShadow = true;
+    tempCube.castShadow = false;
     scene.add(tempCube);
     console.log('Temporary red cube added - if you see this, rendering works!');
 
-    // Create ground plane for shadow
-    const planeGeometry = new THREE.PlaneGeometry(10, 10);
-    const planeMaterial = new THREE.ShadowMaterial({ opacity: 0.3 });
-    const plane = new THREE.Mesh(planeGeometry, planeMaterial);
-    plane.rotation.x = -Math.PI / 2;
-    plane.position.y = -5;
-    plane.receiveShadow = true;
-    scene.add(plane);
+    {#// Create ground plane for shadow#}
+    {#const planeGeometry = new THREE.PlaneGeometry(10, 10);#}
+    {#const planeMaterial = new THREE.ShadowMaterial({ opacity: 0.3 });#}
+    {#const plane = new THREE.Mesh(planeGeometry, planeMaterial);#}
+    {#plane.rotation.x = -Math.PI / 2;#}
+    {#plane.position.y = -5;#}
+    {#plane.receiveShadow = true;#}
+    {#scene.add(plane);#}
 
     // Backlight (behind the cube)
     const backLight = new THREE.PointLight(0x00ffff, 2, 100);
@@ -126,11 +126,11 @@
     // Main light (front/top)
     const mainLight = new THREE.DirectionalLight(0xffffff, 6);
     mainLight.position.set(5, 5, 5);
-    mainLight.castShadow = true;
-    mainLight.shadow.mapSize.width = 2048;
-    mainLight.shadow.mapSize.height = 2048;
-    mainLight.shadow.camera.near = 0.5;
-    mainLight.shadow.camera.far = 50;
+    mainLight.castShadow = false;
+    {#mainLight.shadow.mapSize.width = 2048;#}
+    {#mainLight.shadow.mapSize.height = 2048;#}
+    {#mainLight.shadow.camera.near = 0.5;#}
+    {#mainLight.shadow.camera.far = 50;#}
     scene.add(mainLight);
 
     // Ambient light
