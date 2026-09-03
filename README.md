@@ -107,6 +107,19 @@ response would report a stale deploy, which defeats the point.
 
 ## Adding a page
 
-Drop a `.astro` file in `src/pages/`; the filename becomes the route. Wrap the
+Drop a `.astro` file in `src/pages/`; the path becomes the route. Wrap the
 content in `BaseLayout` and add an entry to `NAV_LINKS` in `src/consts.ts` if it
 belongs in the nav.
+
+Subdirectories nest as you would expect. Because `build.format` is `'file'`, a
+directory's `index.astro` emits a sibling `.html` rather than a file inside it:
+
+```
+src/pages/work/index.astro       ->  /work             dist/work.html
+src/pages/work/project-a.astro   ->  /work/project-a   dist/work/project-a.html
+src/pages/work/deep/nested.astro ->  /work/deep/nested dist/work/deep/nested.html
+src/pages/work/[slug].astro      ->  /work/<slug>      one file per getStaticPaths entry
+```
+
+Caddy redirects any trailing slash (308) before resolving, so `/work/` and
+`/work` both land on the same page.

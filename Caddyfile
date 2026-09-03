@@ -12,6 +12,12 @@
 	root * /srv
 	encode zstd gzip
 
+	# build.format: 'file' emits /about.html and /work.html, so a trailing
+	# slash would miss. Normalise it away before try_files runs. The regex
+	# needs a character before the slash, so the bare "/" root is unaffected.
+	@trailingSlash path_regexp stripslash (.+)/$
+	redir @trailingSlash {re.stripslash.1} 308
+
 	# Astro is configured with build.format: 'file', so /about is /about.html.
 	try_files {path} {path}.html {path}/index.html
 
