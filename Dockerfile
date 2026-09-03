@@ -1,13 +1,22 @@
-FROM nginx:latest
+# ---- build the static site -------------------------------------------------
+FROM node:24-alpine AS build
 
-# Copy custom configuration file to the container
-COPY nginx.conf ./etc/nginx/nginx.conf
+WORKDIR /app
 
-# Copy website content to the default NGINX root directory
-COPY ./html ./usr/share/nginx/html
+# Copy manifests first so `npm ci` is cached until dependencies change.
+COPY package.json package-lock.json ./
+RUN npm ci
 
-# Expose port 80 for HTTP
-EXPOSE 80
+COPY . .
+RUN npm run build
 
-# Command to start NGINX (default in the base image)
-CMD ["nginx", "-g", "daemon off;"]
+# ---- serve it with Caddy ---------------------------------------------------
+FROM caddy:2-alpine
+
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /app/dist /srv
+
+EXPOSE 80 443
+
+# The base image's CMD already runs:
+#   caddy run --config /etc/caddy/Caddyfile --adapter caddyfile

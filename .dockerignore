@@ -1,0 +1,13 @@
+.git
+.gitignore
+.idea
+.astro
+node_modules
+dist
+scratch
+__pycache__
+caddy_data
+caddy_config
+*.md
+.env
+.env.*

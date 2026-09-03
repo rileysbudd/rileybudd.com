@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .
+    image: rileybudd-com
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    environment:
+      # Override in .env for production, e.g.
+      #   SITE_ADDRESS=rileybudd.com, www.rileybudd.com
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      ACME_EMAIL: ${ACME_EMAIL:-rileysbudd@gmail.com}
+    volumes:
+      # Persist issued certificates across container rebuilds. Without this,
+      # every `docker compose up --build` re-requests certs and can hit
+      # Let's Encrypt rate limits.
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
