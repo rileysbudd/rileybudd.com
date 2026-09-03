@@ -34,6 +34,60 @@ const isActive = (href: string) =>
 Left unchanged deliberately — do not apply it until a nav section actually has
 children, at which point it is a one-line edit in `Header.astro`.
 
+## Planned: mounting an app alongside the site
+
+Not implemented. Recorded so the decision does not get re-litigated.
+
+If an interactive tool (dashboard, editor, anything SPA-shaped) is added, mount
+it on a **path under this domain** rather than a subdomain:
+
+```
+rileybudd.com/          marketing + writing, prerendered Astro (this repo)
+rileybudd.com/app/*     the SPA
+rileybudd.com/api/*     reverse_proxy to the API service
+```
+
+Astro is the wrong tool for the SPA itself — its islands model targets
+content-first pages, whereas an app is deep client state with nothing to
+prerender. Build that as a separate Vite/SvelteKit package and let Caddy serve
+both. This repo stays static either way.
+
+`handle` blocks are mutually exclusive and first-match-wins, so each section
+keeps its own `try_files` fallback and cache policy without interfering. Verified
+working shape:
+
+```
+handle_path /app/* {
+	root * /srv/app
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	try_files {path} /index.html   # SPA fallback, not {path}.html
+	file_server
+}
+
+handle {
+	# existing static-site block, unchanged
+}
+```
+
+`handle_path` (not `handle`) strips the `/app` prefix, so the SPA needs no
+knowledge of its mount point. Site-level `header` directives declared outside
+the blocks still apply inside them, so shared policy stays in one place —
+confirmed against Caddy 2.11.4.
+
+**Why path-based, not `app.rileybudd.com`:** same origin means no CORS and no
+cross-subdomain cookie work, which is the bulk of the setup cost at this scale.
+
+**What would justify switching to a subdomain:** the app handling other people's
+data while the marketing side carries third-party scripts. One origin means an
+XSS anywhere on the site reaches app cookies, `localStorage` and IndexedDB, and
+a permissive CSP for embeds cannot be tightened for the app alone. Those are
+browser-enforced boundaries that no Caddy config reproduces. Migrating later is
+a DNS record, a Caddy block and a redirect.
+
+Execution work (queues, schedulers, workers) belongs in its own services behind
+`/api/*`, never in a web request handler.
+
 ## Development
 
 When starting the dev server, use background mode:
