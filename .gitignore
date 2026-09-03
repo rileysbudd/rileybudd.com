@@ -2,6 +2,7 @@
 .idea
 .env
 scratchpad.py
+scratchpad2.py
 /scratchdir/
 firebase_credentials.json
 
