@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Studio - Dark Mode</title>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --accent: #3880ff;
+            --border: #334155;
+        }
+
+        body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 40px; 
+            margin: 0;
+        }
+
+        .controls { 
+            background: var(--card); 
+            padding: 24px; 
+            border-radius: 16px; 
+            border: 1px solid var(--border);
+            display: grid; gap: 16px; width: 320px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .group { display: flex; flex-direction: column; gap: 6px; }
+        label { font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+        
+        input { 
+            background: #0f172a; border: 1px solid var(--border); 
+            color: white; padding: 10px; border-radius: 8px; 
+            outline: none;
+        }
+
+        input:focus { border-color: var(--accent); }
+
+        #preview-container { 
+            margin: 30px 0; padding: 60px; 
+            background: var(--card); 
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            min-width: 200px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        ion-icon { font-size: 140px; visibility: hidden; }
+        ion-icon.hydrated { visibility: visible; }
+
+        .btn {
+            background: var(--accent); color: white; border: none;
+            padding: 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+            transition: transform 0.1s;
+        }
+        .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .btn-download { background: #10b981; margin-top: 10px; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <div class="group">
+            <label>Icon Name (e.g., book-outline)</label>
+            <input type="text" id="iconName" value="book-outline" oninput="updatePreview()">
+        </div>
+        <div class="group">
+            <label>Color (Hex)</label>
+            <input type="color" id="iconColor" value="#3880ff" oninput="updatePreview()">
+        </div>
+        <div class="group">
+            <label>Stroke Weight (px)</label>
+            <input type="number" id="iconWeight" value="32" oninput="updatePreview()">
+        </div>
+        <button class="btn btn-download" onclick="downloadSVG()">Download Fixed SVG</button>
+    </div>
+
+    <div id="preview-container">
+        <ion-icon id="previewIcon" name="book-outline"></ion-icon>
+    </div>
+
+    <script>
+        const iconEl = document.getElementById('previewIcon');
+
+        function updatePreview() {
+            const name = document.getElementById('iconName').value;
+            const color = document.getElementById('iconColor').value;
+            const weight = document.getElementById('iconWeight').value;
+
+            iconEl.setAttribute('name', name);
+            iconEl.style.color = color;
+
+            const checkShadow = setInterval(() => {
+                if (iconEl.shadowRoot && iconEl.shadowRoot.querySelector('svg')) {
+                    const svg = iconEl.shadowRoot.querySelector('svg');
+                    // This updates the preview in real-time
+                    svg.style.setProperty('stroke-width', weight + 'px', 'important');
+                    clearInterval(checkShadow);
+                }
+            }, 50);
+        }
+
+        function downloadSVG() {
+            const shadow = iconEl.shadowRoot;
+            const svgInside = shadow ? shadow.querySelector('svg') : null;
+            
+            if (!svgInside) return alert("Please wait for the icon to load!");
+
+            const clone = svgInside.cloneNode(true);
+            const color = document.getElementById('iconColor').value;
+            const weight = document.getElementById('iconWeight').value;
+            const name = document.getElementById('iconName').value;
+
+            // Apply global attributes to the SVG container
+            clone.setAttribute('width', '512');
+            clone.setAttribute('height', '512');
+            clone.setAttribute('viewBox', '0 0 512 512');
+
+            // Find all geometric shapes inside the SVG
+            const shapes = clone.querySelectorAll('path, circle, rect, line, polyline, polygon');
+            
+            shapes.forEach(shape => {
+                // Remove existing classes that might override our styles
+                shape.removeAttribute('class');
+                
+                if (name.includes('outline')) {
+                    shape.setAttribute('fill', 'none');
+                    shape.setAttribute('stroke', color);
+                    shape.setAttribute('stroke-width', weight);
+                    shape.setAttribute('stroke-linecap', 'round');
+                    shape.setAttribute('stroke-linejoin', 'round');
+                } else {
+                    shape.setAttribute('fill', color);
+                    shape.removeAttribute('stroke');
+                }
+            });
+
+            const serializer = new XMLSerializer();
+            let svgData = serializer.serializeToString(clone);
+            
+            // Ensure the XML namespace is present so other apps can read it
+            if(!svgData.includes('xmlns="http://www.w3.org/2000/svg"')){
+                svgData = svgData.replace('<svg' , '<svg xmlns="http://www.w3.org/2000/svg"');
+            }
+
+            const blob = new Blob([svgData], {type: 'image/svg+xml;charset=utf-8'});
+            const url = URL.createObjectURL(blob);
+            
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `${name}.svg`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize on start
+        window.onload = () => setTimeout(updatePreview, 500);
+    </script>
+</body>
+</html>
