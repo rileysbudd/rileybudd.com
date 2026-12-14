@@ -155,11 +155,11 @@ def invoice():
 
 @app.route('/invoice2')
 def invoice2():
-    invoice_number = '348971-000002'
+    invoice_number = '348971-000020'
 
     dates = {
-        'created': 'October 3, 2024',
-        'due': 'October 4, 2024'
+        'created': 'November 02, 2026',
+        'due': 'November 02, 2026'
     }
 
     client = {
@@ -172,50 +172,10 @@ def invoice2():
 
     items = [
         {
-            'date': 'September 16, 2024',
-            'quantity': 1.5,
-            'rate': 50,
-            'description': 'Google Ad campaign buildouts for Perspire TV'
-        },{
-            'date': 'September 17, 2024',
-            'quantity': 2,
-            'rate': 50,
-            'description': 'Negative keyword filtering for Perspite TV. Analyzing Google and Hubspot accounts for Atlantic Training'
-        },{
-            'date': 'September 18, 2024',
-            'quantity': 2,
-            'rate': 50,
-            'description': 'Client communications with Atlantic Training. Ad account check-in for Perspire TV and weekly update. Some housekeeping items.'
-        },{
-            'date': 'September 19, 2024',
-            'quantity': 4.25,
-            'rate': 50,
-            'description': 'Account anlysis for DefinIT, creating new ads. Keyword analysis and campaign buildout for Atlantic Training.'
-        },{
-            'date': 'September 20, 2024',
-            'quantity': 4.25,
-            'rate': 50,
-            'description': 'Atlantic Training Google Ad campaign buildouts.'
-        },{
-            'date': 'September 23, 2024',
+            'date': 'October 16-31, 2026',
             'quantity': 1,
-            'rate': 50,
-            'description': 'Clickup check-in, housekeeping, communication.'
-        },{
-            'date': 'September 24, 2024',
-            'quantity': 0.5,
-            'rate': 50,
-            'description': 'Atlantic training Google Ad campaign buildouts.'
-        },{
-            'date': 'September 25, 2024',
-            'quantity': 1.5,
-            'rate': 50,
-            'description': 'Atlantic Training client communication, checking in on the ad account, confirming strategic direction with client. Troubleshooting with the Zapier integration for Google Ad tracking.'
-        },{
-            'date': 'September 26, 2024',
-            'quantity': 0.5,
-            'rate': 50,
-            'description': 'Updating Perspire TV and Atlantic Training.'
+            'rate': 2000,
+            'description': 'National Review Tracking overhaul - website setup for GTM DataLayer event pushing based on client spec'
         }
     ]
 
