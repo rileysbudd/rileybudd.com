@@ -16,8 +16,8 @@ const sunIcon = feather.icons.sun.toSvg({
   'aria-hidden': 'true',
 });
 const handleIcon = feather.icons['more-horizontal'].toSvg({
-  width: 22,
-  height: 22,
+  width: 28,
+  height: 28,
   'aria-hidden': 'true',
 });
 
@@ -31,7 +31,10 @@ const navItems = NAV_LINKS.map((link) => ({
   }),
 }));
 
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const rawPath = Astro.url.pathname
+  .replace(/\.html$/, '')
+  .replace(/(.)\/$/, '$1');
+const path = rawPath === '/index' ? '/' : rawPath;
 
 // Prefix matching so a section stays highlighted on its child pages
 // (/essays/test-essay highlights Essays). Root stays exact-match:
@@ -170,14 +173,19 @@ const isActive = (href: string) =>
     padding: 0;
     border: none;
     background: none;
-    color: var(--accent-magenta);
-    opacity: 0.85;
+    color: var(--muted);
     cursor: pointer;
     transition: opacity 0.2s ease;
   }
 
   #control-panel-handle:hover {
-    opacity: 1;
+    color: var(--fg);
+  }
+
+  /* Closed, the handle strip is all that shows, so it carries the
+     magenta highlight; open, it recedes to muted like the rest. */
+  :global(:root[data-control-panel='hidden']) #control-panel-handle {
+    color: var(--accent-magenta);
   }
 
   #control-panel-handle:focus-visible {
