@@ -170,8 +170,8 @@ const isActive = (href: string) =>
     padding: 0;
     border: none;
     background: none;
-    color: var(--muted);
-    opacity: 0.7;
+    color: var(--accent-magenta);
+    opacity: 0.85;
     cursor: pointer;
     transition: opacity 0.2s ease;
   }
@@ -207,9 +207,12 @@ const isActive = (href: string) =>
     text-decoration: none;
   }
 
-  nav a:hover,
-  nav a[aria-current='page'] {
+  nav a:hover {
     color: var(--fg);
+  }
+
+  nav a[aria-current='page'] {
+    color: var(--accent-magenta);
   }
 
   #theme-toggle {
