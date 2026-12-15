@@ -1,29 +1,29 @@
 :root {
+  /* Follow the OS by default; the header toggle sets data-theme on
+     <html> to force a scheme, persisted in localStorage. Tokens use
+     light-dark() so each is defined once. */
   color-scheme: light dark;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 
-  --bg: #fbfbfa;
-  --surface: #ffffff;
-  --fg: #16161a;
-  --muted: #63636b;
-  --accent: #2f5bea;
-  --rule: #e3e3e0;
+  --bg: light-dark(#fbfbfa, #101013);
+  --surface: light-dark(#ffffff, #17171c);
+  --fg: light-dark(#16161a, #ececf0);
+  --muted: light-dark(#63636b, #9a9aa4);
+  --accent: light-dark(#2f5bea, #8aa6ff);
+  --rule: light-dark(#e3e3e0, #26262c);
 
   --measure: 68ch;
   --gutter: clamp(1rem, 5vw, 3rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101013;
-    --surface: #17171c;
-    --fg: #ececf0;
-    --muted: #9a9aa4;
-    --accent: #8aa6ff;
-    --rule: #26262c;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,

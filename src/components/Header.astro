@@ -14,17 +14,77 @@ const isActive = (href: string) =>
 <header>
   <div class="wrap bar">
     <a class="brand" href="/">{SITE_TITLE}</a>
-    <nav aria-label="Primary">
-      {
-        NAV_LINKS.map(({ href, label }) => (
-          <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
-            {label}
-          </a>
-        ))
-      }
-    </nav>
+    <div class="actions">
+      <nav aria-label="Primary">
+        {
+          NAV_LINKS.map(({ href, label }) => (
+            <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Toggle theme">
+        <svg
+          class="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg
+          class="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+          ></path>
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<script>
+  const button = document.getElementById('theme-toggle');
+
+  // The theme actually in effect: an explicit choice if one is stored
+  // on <html>, otherwise whatever the OS prefers.
+  const effectiveTheme = () =>
+    document.documentElement.dataset.theme ??
+    (window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light');
+
+  const syncLabel = () =>
+    button?.setAttribute(
+      'aria-label',
+      effectiveTheme() === 'dark'
+        ? 'Switch to light theme'
+        : 'Switch to dark theme',
+    );
+
+  button?.addEventListener('click', () => {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    syncLabel();
+  });
+
+  syncLabel();
+</script>
 
 <style>
   header {
@@ -47,6 +107,12 @@ const isActive = (href: string) =>
     text-decoration: none;
   }
 
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
   nav {
     display: flex;
     gap: 1.25rem;
@@ -60,5 +126,49 @@ const isActive = (href: string) =>
   nav a:hover,
   nav a[aria-current='page'] {
     color: var(--fg);
+  }
+
+  #theme-toggle {
+    display: grid;
+    place-items: center;
+    padding: 0.25rem;
+    border: none;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  #theme-toggle:hover {
+    color: var(--fg);
+  }
+
+  #theme-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* Show the icon for the theme a click switches to: moon in light
+     mode, sun in dark. The media query covers following the OS with
+     no explicit choice stored. */
+  .icon-sun {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .icon-sun {
+    display: block;
+  }
+
+  :global(:root[data-theme='dark']) .icon-moon {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .icon-sun {
+      display: block;
+    }
+
+    :global(:root:not([data-theme='light'])) .icon-moon {
+      display: none;
+    }
   }
 </style>

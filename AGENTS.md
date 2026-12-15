@@ -18,6 +18,13 @@ highlights Articles). Root stays an exact match — every path starts with
 into each other (`/workshop` vs `/work`). Applied 2026-12-14, when
 `/articles` got its first child page.
 
+Theme follows the OS by default. Design tokens in `src/styles/global.css`
+use `light-dark()` so each is defined once; the header toggle forces a
+scheme by setting `data-theme` on `<html>` and persisting the choice in
+`localStorage`, applied before first paint by an inline script in
+`BaseLayout.astro`. That script and the toggle handler are the site's
+only JavaScript.
+
 ## Content: markdown in the repo, not a CMS
 
 Articles are markdown files in `src/content/articles/`, one file per
