@@ -10,7 +10,7 @@ const { essay } = Astro.props;
 const { title, description, publishedDate } = essay.data;
 ---
 
-<li class="card">
+<li class="content-panel card">
   <a href={`/essays/${essay.id}`}>{title}</a>
   <time datetime={publishedDate.toISOString()}>{formatDate(publishedDate)}</time>
   <p>{description}</p>
@@ -19,9 +19,6 @@ const { title, description, publishedDate } = essay.data;
 <style>
   .card {
     position: relative;
-    border: 1px solid var(--rule);
-    border-radius: 0.75rem;
-    background: var(--surface);
     padding: 1.25rem;
   }
 

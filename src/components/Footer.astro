@@ -2,18 +2,18 @@
 const year = new Date().getFullYear();
 ---
 
-<footer>
-  <div class="wrap">
-    <p>&copy; {year} Riley Budd</p>
-  </div>
+<footer class="control-panel">
+  <p>&copy; {year} Riley Budd</p>
 </footer>
 
 <style>
   footer {
-    border-top: 1px solid var(--rule);
-    padding-block: 1.5rem;
+    width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+    margin: 0 auto 1rem;
+    padding: 0.75rem 1.25rem;
     color: var(--muted);
     font-size: 0.875rem;
+    text-align: center;
   }
 
   p {

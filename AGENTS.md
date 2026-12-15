@@ -25,6 +25,17 @@ scheme by setting `data-theme` on `<html>` and persisting the choice in
 `BaseLayout.astro`. That script and the toggle handler are the site's
 only JavaScript.
 
+The visual system is panels floating over a static background: a fixed
+gradient layer (`body::before`) behind everything, **ContentPanels**
+holding content (essay cards, prose) and **ControlPanels** holding
+controls (header navigation and theme toggle, footer), both sharing a
+glass shell — translucent surface, backdrop blur, border, shadow —
+defined as `.content-panel` / `.control-panel` in `global.css` under
+`@layer components`, so component-scoped styles override them. The
+header ControlPanel is sticky so content scrolls underneath it. Planned
+but not yet built: pull tabs at the screen edge that slide the
+ControlPanels in and out of view.
+
 ## Content: markdown in the repo, not a CMS
 
 Essays are markdown files in `src/content/essays/`, one file per

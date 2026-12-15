@@ -11,8 +11,8 @@ const isActive = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
 
-<header>
-  <div class="wrap bar">
+<header class="control-panel">
+  <div class="bar">
     <a class="brand" href="/">{SITE_TITLE}</a>
     <div class="actions">
       <nav aria-label="Primary">
@@ -87,17 +87,23 @@ const isActive = (href: string) =>
 </script>
 
 <style>
+  /* Floating control panel: sticky so content scrolls underneath it.
+     Pull-tab show/hide behavior comes later; always visible for now. */
   header {
-    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 1rem;
+    z-index: 50;
+    width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+    margin: 1rem auto 0;
   }
 
   .bar {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 1.25rem;
+    padding: 0.75rem 1.25rem;
   }
 
   .brand {
