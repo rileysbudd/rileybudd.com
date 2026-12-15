@@ -39,6 +39,16 @@ theme toggle, floating over the page, with an integrated handle strip that slide
 in and out of view; the choice persists in `localStorage` and is
 applied before first paint.
 
+Charts in essays are components, not image files. Essays that need
+components use `.mdx` (the collection accepts `.md` and `.mdx`); chart
+components live in `src/components/` (e.g. `RadarChart.astro`), take
+data as props, and render inline SVG at build time with rough.js — the
+sketch engine behind draw.io's sketch style — so pages ship no chart
+JavaScript. Chart colors reference design tokens (`--fg`, `--muted`,
+`--accent-cyan`, `--accent-magenta`) so charts follow the theme toggle;
+a series that must flip with the theme uses `var(--fg)`. Chart labels
+use Caveat, self-hosted via Fontsource and imported in `BaseLayout`.
+
 ## Content: markdown in the repo, not a CMS
 
 Essays are markdown files in `src/content/essays/`, one file per

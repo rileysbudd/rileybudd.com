@@ -14,9 +14,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
     "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/caveat": "^5.3.1",
     "astro": "^7.2.10",
-    "feather-icons": "^4.29.2"
+    "feather-icons": "^4.29.2",
+    "roughjs": "^4.6.6"
   },
   "allowScripts": {
     "esbuild": true

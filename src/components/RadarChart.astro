@@ -1,0 +1,282 @@
+---
+import rough from 'roughjs';
+
+// Data-driven radar chart, rendered to inline SVG at build time with
+// rough.js (the sketch engine behind draw.io's sketch style). Colors
+// may be hex values or CSS token references like 'var(--fg)'; token
+// colors follow the site theme, so a series in var(--fg) is dark in
+// light mode and white in dark mode. No client JavaScript.
+
+interface Series {
+  name: string;
+  color: string;
+  values: number[];
+}
+
+interface Props {
+  title: string;
+  axes: string[];
+  max?: number;
+  series: Series[];
+}
+
+const { title, axes, max = 10, series } = Astro.props;
+
+const W = 920;
+const H = 800;
+const cx = W / 2;
+const cy = 460;
+const R = 255;
+const n = axes.length;
+const startAngle = -90 - 180 / n;
+const step = 360 / n;
+const angleOf = (i: number) => startAngle + i * step;
+const pt = (angleDeg: number, value: number): [number, number] => {
+  const a = (angleDeg * Math.PI) / 180;
+  const r = (R * value) / max;
+  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+};
+const verts = (values: number[]) => values.map((v, i) => pt(angleOf(i), v));
+
+const gen = rough.generator();
+const sketch = { roughness: 1.6, bowing: 1.2 };
+
+interface PathSpec {
+  d: string;
+  fill: string;
+  stroke: string;
+  strokeWidth: number;
+  dash?: boolean;
+  fillOpacity?: number;
+}
+const toSpecs = (
+  drawable: ReturnType<typeof gen.polygon>,
+  extra: Partial<PathSpec> = {},
+): PathSpec[] =>
+  gen.toPaths(drawable).map((p) => ({
+    d: p.d,
+    fill: p.fill ?? 'none',
+    stroke: p.stroke ?? 'none',
+    strokeWidth: p.strokeWidth ?? 1,
+    ...extra,
+  }));
+
+const ticks = [0.3, 0.6, 0.9].map((f) => Math.round(max * f));
+
+// Grid rings and spokes
+const gridPaths: PathSpec[] = [];
+for (const v of ticks) {
+  gridPaths.push(
+    ...toSpecs(
+      gen.polygon(verts(Array(n).fill(v)), {
+        ...sketch,
+        seed: 100 + v,
+        stroke: 'var(--muted)',
+        strokeWidth: 1.8,
+        fill: 'none',
+      }),
+      { dash: true },
+    ),
+  );
+}
+axes.forEach((_, i) => {
+  const [x, y] = pt(angleOf(i), max);
+  gridPaths.push(
+    ...toSpecs(
+      gen.line(cx, cy, x, y, {
+        ...sketch,
+        seed: 200 + i,
+        stroke: 'var(--muted)',
+        strokeWidth: 1.8,
+      }),
+      { dash: true },
+    ),
+  );
+});
+
+// Series polygons and vertex rings
+const seriesPaths: PathSpec[] = [];
+series.forEach((s, i) => {
+  seriesPaths.push(
+    ...toSpecs(
+      gen.polygon(verts(s.values), {
+        ...sketch,
+        seed: 300 + i * 17,
+        stroke: s.color,
+        strokeWidth: 3,
+        fill: s.color,
+        fillStyle: 'solid',
+      }),
+      { fillOpacity: 0.45 },
+    ),
+  );
+  s.values.forEach((v, j) => {
+    const [x, y] = pt(angleOf(j), v);
+    seriesPaths.push(
+      ...toSpecs(
+        gen.circle(x, y, 14, {
+          ...sketch,
+          roughness: 1.4,
+          seed: 700 + i * 31 + j * 7,
+          stroke: s.color,
+          strokeWidth: 3,
+          fill: 'none',
+        }),
+      ),
+    );
+  });
+});
+
+// Scale numbers between the first and last axes, just outside each ring
+const numberAngle = startAngle - step / 2;
+const numbers = ticks.map((v) => {
+  const [x, y] = pt(numberAngle, v * Math.cos(Math.PI / n) + max * 0.055);
+  return { v, x, y: y + 8 };
+});
+
+// Axis labels
+const labels = axes.map((label, i) => {
+  const [x, y] = pt(angleOf(i), max * 1.09);
+  const cos = Math.cos((angleOf(i) * Math.PI) / 180);
+  const anchor = cos > 0.3 ? 'start' : cos < -0.3 ? 'end' : 'middle';
+  return { label, x, y: y + 10, anchor };
+});
+
+// Legend: rounded sketch boxes, border only, text in series color
+const legendWidths = series.map((s) => s.name.length * 14.5 + 44);
+const legendTotal =
+  legendWidths.reduce((a, b) => a + b, 0) + 28 * (series.length - 1);
+let legendX = cx - legendTotal / 2;
+const legend = series.map((s, i) => {
+  const w = legendWidths[i];
+  const x = legendX;
+  legendX += w + 28;
+  const r = 16;
+  const y0 = 18;
+  const h = 58;
+  const d =
+    `M ${x + r} ${y0} L ${x + w - r} ${y0} Q ${x + w} ${y0} ${x + w} ${y0 + r} ` +
+    `L ${x + w} ${y0 + h - r} Q ${x + w} ${y0 + h} ${x + w - r} ${y0 + h} ` +
+    `L ${x + r} ${y0 + h} Q ${x} ${y0 + h} ${x} ${y0 + h - r} ` +
+    `L ${x} ${y0 + r} Q ${x} ${y0} ${x + r} ${y0} Z`;
+  return {
+    name: s.name,
+    color: s.color,
+    textX: x + w / 2,
+    paths: toSpecs(
+      gen.path(d, {
+        ...sketch,
+        roughness: 1.2,
+        seed: 500 + i * 13,
+        stroke: s.color,
+        strokeWidth: 2.5,
+        fill: 'none',
+      }),
+    ),
+  };
+});
+---
+
+<figure class="radar-chart">
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-label={title}
+    preserveAspectRatio="xMidYMid meet"
+  >
+    {
+      gridPaths.map((p) => (
+        <path
+          d={p.d}
+          fill="none"
+          style={`stroke:${p.stroke}`}
+          stroke-width={p.strokeWidth}
+          stroke-dasharray="9 7"
+          stroke-linecap="round"
+          opacity="0.55"
+        />
+      ))
+    }
+    {
+      seriesPaths.map((p) => (
+        <path
+          d={p.d}
+          style={`fill:${p.fill};stroke:${p.stroke}`}
+          fill-opacity={p.fillOpacity}
+          stroke-width={p.strokeWidth}
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      ))
+    }
+    {
+      numbers.map(({ v, x, y }) => (
+        <text class="scale" x={x} y={y} text-anchor="middle">
+          {v}
+        </text>
+      ))
+    }
+    {
+      labels.map(({ label, x, y, anchor }) => (
+        <text class="axis-label" x={x} y={y} text-anchor={anchor}>
+          {label}
+        </text>
+      ))
+    }
+    {
+      legend.map((item) => (
+        <>
+          {item.paths.map((p) => (
+            <path
+              d={p.d}
+              fill="none"
+              style={`stroke:${p.stroke}`}
+              stroke-width={p.strokeWidth}
+              stroke-linejoin="round"
+            />
+          ))}
+          <text
+            class="legend"
+            x={item.textX}
+            y={58}
+            text-anchor="middle"
+            style={`fill:${item.color}`}
+          >
+            {item.name}
+          </text>
+        </>
+      ))
+    }
+  </svg>
+</figure>
+
+<style>
+  .radar-chart {
+    margin: 2rem 0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  text {
+    font-family: 'Caveat Variable', Caveat, cursive;
+    font-weight: 700;
+  }
+
+  .axis-label {
+    font-size: 34px;
+    fill: var(--fg);
+  }
+
+  .scale {
+    font-size: 26px;
+    fill: var(--muted);
+  }
+
+  .legend {
+    font-size: 32px;
+  }
+</style>

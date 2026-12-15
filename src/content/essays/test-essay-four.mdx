@@ -1,0 +1,49 @@
+---
+title: 'Test Essay Four'
+description: 'Fourth test essay, proving MDX essays with inline SVG charts that follow the theme.'
+author: 'Riley Budd'
+publishedDate: 2026-12-15
+tags: ['meta']
+---
+
+import RadarChart from '../../components/RadarChart.astro';
+
+This essay is an `.mdx` file, so it can import components into the
+prose. Below is a radar chart rendered at build time from data —
+no image file, no client JavaScript — and its colors reference the
+site's design tokens, so it follows the light/dark toggle. Try
+flipping the theme in the control panel: the stone tablet series,
+drawn in the foreground token, goes dark in light mode and white
+in dark mode.
+
+<RadarChart
+  title="Stone tablet vs virtual reality vs tweet across six media qualities"
+  axes={[
+    'profundity',
+    'reproducibility',
+    'distributability',
+    'durability',
+    'interactivity',
+    'granularity',
+  ]}
+  max={10}
+  series={[
+    {
+      name: 'Stone Tablet',
+      color: 'var(--fg)',
+      values: [4, 1.5, 1, 10, 0, 1],
+    },
+    {
+      name: 'Virtual Reality',
+      color: 'var(--accent-cyan)',
+      values: [8, 8, 5, 4, 9.5, 2.5],
+    },
+    {
+      name: 'Tweet',
+      color: 'var(--accent-magenta)',
+      values: [1.5, 9.5, 9.5, 4.5, 2, 9],
+    },
+  ]}
+/>
+
+The chart is a component, so the next one is just different data.

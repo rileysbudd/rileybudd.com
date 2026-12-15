@@ -7,7 +7,7 @@ import { z } from 'astro/zod';
 // contract: a file that violates it fails the build instead of shipping
 // broken. See AGENTS.md for why content lives in the repo, not a CMS.
 const essays = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/essays' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/essays' }),
   schema: z.object({
     title: z.string(),
     // Used on the index page and as the meta/OG description. Required so
