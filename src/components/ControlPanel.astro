@@ -4,15 +4,13 @@ import { NAV_LINKS } from '../consts';
 
 // Icons render to inline SVG at build time; no client JS, no requests.
 const moonIcon = feather.icons.moon.toSvg({
-  width: 20,
-  height: 20,
-  class: 'icon-moon',
+  width: 18,
+  height: 18,
   'aria-hidden': 'true',
 });
 const sunIcon = feather.icons.sun.toSvg({
-  width: 20,
-  height: 20,
-  class: 'icon-sun',
+  width: 18,
+  height: 18,
   'aria-hidden': 'true',
 });
 const handleIcon = feather.icons['more-horizontal'].toSvg({
@@ -71,10 +69,24 @@ const isActive = (href: string) =>
           ))
         }
       </nav>
-      <button id="theme-toggle" type="button" aria-label="Toggle theme">
-        <Fragment set:html={moonIcon} />
-        <Fragment set:html={sunIcon} />
-      </button>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button
+          type="button"
+          data-theme-choice="light"
+          aria-label="Light theme"
+          aria-pressed="false"
+        >
+          <Fragment set:html={sunIcon} />
+        </button>
+        <button
+          type="button"
+          data-theme-choice="dark"
+          aria-label="Dark theme"
+          aria-pressed="false"
+        >
+          <Fragment set:html={moonIcon} />
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -113,32 +125,40 @@ const isActive = (href: string) =>
   syncPanel();
 
   // --- Theme toggle --------------------------------------------------
-  const themeButton = document.getElementById('theme-toggle');
+  // Segmented control: both options visible, the effective theme
+  // highlighted. Before any choice is stored it reflects the OS
+  // preference; clicking stores an explicit preference, which then
+  // wins. There is deliberately no reset-to-OS state.
+  const themeToggle = document.querySelector('.theme-toggle');
+  const themeButtons = themeToggle?.querySelectorAll('[data-theme-choice]');
 
-  // The theme actually in effect: an explicit choice if one is stored
-  // on <html>, otherwise whatever the OS prefers.
   const effectiveTheme = () =>
     document.documentElement.dataset.theme ??
     (window.matchMedia('(prefers-color-scheme: dark)').matches
       ? 'dark'
       : 'light');
 
-  const syncThemeLabel = () =>
-    themeButton?.setAttribute(
-      'aria-label',
-      effectiveTheme() === 'dark'
-        ? 'Switch to light theme'
-        : 'Switch to dark theme',
+  const syncThemeToggle = () => {
+    const theme = effectiveTheme();
+    if (themeToggle) themeToggle.dataset.effective = theme;
+    themeButtons?.forEach((button) =>
+      button.setAttribute(
+        'aria-pressed',
+        String(button.dataset.themeChoice === theme),
+      ),
     );
+  };
 
-  themeButton?.addEventListener('click', () => {
-    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('theme', next);
-    syncThemeLabel();
-  });
+  themeButtons?.forEach((button) =>
+    button.addEventListener('click', () => {
+      const next = button.dataset.themeChoice;
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('theme', next);
+      syncThemeToggle();
+    }),
+  );
 
-  syncThemeLabel();
+  syncThemeToggle();
 </script>
 
 <style>
@@ -223,54 +243,65 @@ const isActive = (href: string) =>
     color: var(--accent-magenta);
   }
 
-  #theme-toggle {
+  /* Segmented theme toggle: a pill with both icons visible and a
+     sliding thumb behind the effective theme. The active icon is
+     magenta, matching the active nav icon. */
+  .theme-toggle {
+    position: relative;
+    display: flex;
+    padding: 3px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+
+  .theme-toggle::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-magenta) 18%, transparent);
+    transition: transform 0.25s ease;
+  }
+
+  .theme-toggle[data-effective='dark']::before {
+    transform: translateX(100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-toggle::before {
+      transition: none;
+    }
+  }
+
+  .theme-toggle button {
+    position: relative;
+    z-index: 1;
     display: grid;
     place-items: center;
-    padding: 0.25rem;
+    padding: 0.3rem 0.55rem;
     border: none;
     background: none;
     color: var(--muted);
     cursor: pointer;
+    transition: color 0.2s ease;
   }
 
-  #theme-toggle:hover {
+  .theme-toggle button:hover {
     color: var(--fg);
   }
 
-  /* Icon SVGs are injected via set:html, so they carry no Astro scope
-     attribute; these rules must be :global to reach them. */
-  :global(#theme-toggle svg) {
-    width: 1.25rem;
-    height: 1.25rem;
+  .theme-toggle button[aria-pressed='true'] {
+    color: var(--accent-magenta);
   }
 
+  /* Icon SVGs are injected via set:html, so they carry no Astro scope
+     attribute; this rule must be :global to reach them. */
+  :global(.theme-toggle svg),
   :global(nav a svg),
   :global(#control-panel-handle svg) {
     display: block;
-  }
-
-  /* Show the icon for the theme a click switches to: moon in light
-     mode, sun in dark. The media query covers following the OS with
-     no explicit choice stored. */
-  :global(.icon-sun) {
-    display: none;
-  }
-
-  :global(:root[data-theme='dark'] .icon-sun) {
-    display: block;
-  }
-
-  :global(:root[data-theme='dark'] .icon-moon) {
-    display: none;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light']) .icon-sun) {
-      display: block;
-    }
-
-    :global(:root:not([data-theme='light']) .icon-moon) {
-      display: none;
-    }
   }
 </style>
