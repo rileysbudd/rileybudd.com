@@ -1,0 +1,28 @@
+---
+title: 'Test Essay Two'
+description: 'Second test essay, so the index shows multiple content panels.'
+author: 'Riley Budd'
+publishedDate: 2026-12-13
+tags: ['meta']
+---
+
+import RadarChart from '../../components/RadarChart.astro';
+
+Another markdown file in `src/content/essays/`, here so the
+[essays index](/essays) has more than one content panel to float.
+
+It is dated a day before the first test essay, so the index ordering —
+newest first — is visible rather than assumed.
+
+This one also carries a three-axis radar chart, because a wizard and
+a hobbit walk into a component:
+
+<RadarChart
+  title="Gandalf vs Frodo across athletic, intellectual, and emotional dimensions"
+  axes={['Athletic', 'Intellectual', 'Emotional']}
+  max={10}
+  series={[
+    { name: 'Gandalf', color: 'var(--muted)', values: [5, 10, 7] },
+    { name: 'Frodo', color: 'var(--accent-cyan)', values: [2, 2, 8] },
+  ]}
+/>
