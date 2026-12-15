@@ -5,5 +5,6 @@ export const SITE_DESCRIPTION = 'Personal site of Riley Budd.';
 
 export const NAV_LINKS: { href: string; label: string }[] = [
   { href: '/', label: 'Home' },
+  { href: '/articles', label: 'Articles' },
   { href: '/about', label: 'About' },
 ];
