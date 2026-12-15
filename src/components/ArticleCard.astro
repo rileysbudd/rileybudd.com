@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../utils';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+}
+
+const { article } = Astro.props;
+const { title, description, publishedDate } = article.data;
+---
+
+<li class="card">
+  <a href={`/articles/${article.id}`}>{title}</a>
+  <time datetime={publishedDate.toISOString()}>{formatDate(publishedDate)}</time>
+  <p>{description}</p>
+</li>
+
+<style>
+  .card a {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .card a:hover {
+    color: var(--accent);
+  }
+
+  .card time {
+    display: block;
+    color: var(--muted);
+    font-size: 0.875rem;
+    margin-block: 0.25rem;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>

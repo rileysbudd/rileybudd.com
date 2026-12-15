@@ -1,18 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
 
 const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
 );
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
 ---
 
 <BaseLayout title="Articles" description="Articles by Riley Budd.">
@@ -23,13 +16,7 @@ const fmt = (d: Date) =>
     ) : (
       <ul class="list">
         {articles.map((article) => (
-          <li>
-            <a href={`/articles/${article.id}`}>{article.data.title}</a>
-            <time datetime={article.data.publishedDate.toISOString()}>
-              {fmt(article.data.publishedDate)}
-            </time>
-            <p>{article.data.description}</p>
-          </li>
+          <ArticleCard article={article} />
         ))}
       </ul>
     )
@@ -42,29 +29,5 @@ const fmt = (d: Date) =>
     padding: 0;
     display: grid;
     gap: 2rem;
-  }
-
-  .list a {
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--fg);
-    text-decoration: none;
-  }
-
-  .list a:hover {
-    color: var(--accent);
-  }
-
-  .list time {
-    display: block;
-    color: var(--muted);
-    font-size: 0.875rem;
-    margin-block: 0.25rem;
-  }
-
-  .list p {
-    margin: 0;
-    color: var(--muted);
   }
 </style>

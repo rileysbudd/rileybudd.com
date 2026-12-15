@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { formatDate } from '../utils';
 
 interface Props {
   title: string;
@@ -12,14 +13,6 @@ interface Props {
 
 const { title, description, author, publishedDate, updatedDate, tags = [] } =
   Astro.props;
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
 ---
 
 <BaseLayout title={title} description={description}>
@@ -28,14 +21,16 @@ const fmt = (d: Date) =>
       <h1>{title}</h1>
       <p class="byline">
         {author} &middot;{' '}
-        <time datetime={publishedDate.toISOString()}>{fmt(publishedDate)}</time>
+        <time datetime={publishedDate.toISOString()}>
+          {formatDate(publishedDate)}
+        </time>
         {
           updatedDate && (
             <>
               {' '}
               &middot; updated{' '}
               <time datetime={updatedDate.toISOString()}>
-                {fmt(updatedDate)}
+                {formatDate(updatedDate)}
               </time>
             </>
           )
