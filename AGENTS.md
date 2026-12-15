@@ -32,9 +32,10 @@ controls (header navigation and theme toggle, footer), both sharing a
 glass shell — translucent surface, backdrop blur, border, shadow —
 defined as `.content-panel` / `.control-panel` in `global.css` under
 `@layer components`, so component-scoped styles override them. The
-header ControlPanel is sticky so content scrolls underneath it. Planned
-but not yet built: pull tabs at the screen edge that slide the
-ControlPanels in and out of view.
+header and footer ControlPanels are both sticky (top and bottom) so
+content scrolls underneath them, with all panel layout in `global.css`
+and none in the components. Planned but not yet built: pull tabs at the
+screen edge that slide the ControlPanels in and out of view.
 
 ## Content: markdown in the repo, not a CMS
 

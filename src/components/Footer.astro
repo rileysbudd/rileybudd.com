@@ -7,16 +7,11 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  footer {
-    width: min(var(--measure), calc(100% - 2 * var(--gutter)));
-    margin: 0 auto 1rem;
-    padding: 0.75rem 1.25rem;
-    color: var(--muted);
-    font-size: 0.875rem;
-    text-align: center;
-  }
-
+  /* Panel layout lives in global.css (.control-panel); only the
+     contents are styled here. */
   p {
     margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
 </style>

@@ -107,8 +107,32 @@ canvas {
     border-radius: 0.75rem;
   }
 
+  /* ControlPanels are sticky pills floating over the scrolling page:
+     header pinned to the top, footer to the bottom. All panel layout
+     lives here; Header and Footer components carry no panel CSS of
+     their own, only styling for their contents. */
   .control-panel {
+    position: sticky;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding: 0.75rem 1.25rem;
     border-radius: 999px;
+  }
+
+  header.control-panel {
+    top: 1rem;
+    margin-top: 1rem;
+  }
+
+  footer.control-panel {
+    bottom: 1rem;
+    margin-bottom: 1rem;
   }
 
   @media (prefers-reduced-transparency: reduce) {

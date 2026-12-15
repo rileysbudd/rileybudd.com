@@ -12,9 +12,8 @@ const isActive = (href: string) =>
 ---
 
 <header class="control-panel">
-  <div class="bar">
-    <a class="brand" href="/">{SITE_TITLE}</a>
-    <div class="actions">
+  <a class="brand" href="/">{SITE_TITLE}</a>
+  <div class="actions">
       <nav aria-label="Primary">
         {
           NAV_LINKS.map(({ href, label }) => (
@@ -53,7 +52,6 @@ const isActive = (href: string) =>
           ></path>
         </svg>
       </button>
-    </div>
   </div>
 </header>
 
@@ -87,25 +85,8 @@ const isActive = (href: string) =>
 </script>
 
 <style>
-  /* Floating control panel: sticky so content scrolls underneath it.
-     Pull-tab show/hide behavior comes later; always visible for now. */
-  header {
-    position: sticky;
-    top: 1rem;
-    z-index: 50;
-    width: min(var(--measure), calc(100% - 2 * var(--gutter)));
-    margin: 1rem auto 0;
-  }
-
-  .bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.75rem 1.25rem;
-  }
-
+  /* Panel layout lives in global.css (.control-panel); only the
+     contents are styled here. */
   .brand {
     font-weight: 600;
     letter-spacing: -0.01em;
