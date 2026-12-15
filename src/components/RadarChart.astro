@@ -154,17 +154,29 @@ const legend = series.map((s, i) => {
   const r = 16;
   const y0 = 18;
   const h = 58;
-  const d =
-    `M ${x + r} ${y0} L ${x + w - r} ${y0} Q ${x + w} ${y0} ${x + w} ${y0 + r} ` +
-    `L ${x + w} ${y0 + h - r} Q ${x + w} ${y0 + h} ${x + w - r} ${y0 + h} ` +
-    `L ${x + r} ${y0 + h} Q ${x} ${y0 + h} ${x} ${y0 + h - r} ` +
-    `L ${x} ${y0 + r} Q ${x} ${y0} ${x + r} ${y0} Z`;
+  // Sample the rounded perimeter as points and sketch it as one
+  // polygon. gen.path would sketch each line/curve segment
+  // independently, perturbing shared endpoints apart and leaving
+  // visible breaks at every join.
+  const corners: Array<[number, number, number]> = [
+    [x + w - r, y0 + r, -90],
+    [x + w - r, y0 + h - r, 0],
+    [x + r, y0 + h - r, 90],
+    [x + r, y0 + r, 180],
+  ];
+  const perimeter: Array<[number, number]> = [];
+  for (const [ccx, ccy, startDeg] of corners) {
+    for (let k = 0; k <= 4; k++) {
+      const a = ((startDeg + k * 22.5) * Math.PI) / 180;
+      perimeter.push([ccx + r * Math.cos(a), ccy + r * Math.sin(a)]);
+    }
+  }
   return {
     name: s.name,
     color: s.color,
     textX: x + w / 2,
     paths: toSpecs(
-      gen.path(d, {
+      gen.polygon(perimeter, {
         ...sketch,
         roughness: 1.2,
         seed: 500 + i * 13,
