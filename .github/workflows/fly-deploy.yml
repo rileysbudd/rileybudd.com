@@ -1,0 +1,25 @@
+# Auto-deploy the dev branch to the Fly.io preview app on every push.
+# Auth is the FLY_API_TOKEN repo secret: a deploy token scoped to the
+# rileybudd-com-dev app (fly tokens create deploy -a rileybudd-com-dev).
+# This does not use Fly's GitHub App integration.
+name: Deploy dev to Fly.io
+
+on:
+  push:
+    branches: [dev]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency: deploy-dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Deploy
+        run: |
+          flyctl deploy --remote-only \
+            --build-arg GIT_SHA=${{ github.sha }} \
+            --build-arg GIT_BRANCH=${{ github.ref_name }} \
+            --build-arg BUILD_ID=${{ github.run_id }}-${{ github.run_attempt }}
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
