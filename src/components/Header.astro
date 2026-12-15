@@ -2,6 +2,13 @@
 import { SITE_TITLE, NAV_LINKS } from '../consts';
 
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+
+// Prefix matching so a section stays highlighted on its child pages
+// (/articles/test-article highlights Articles). Root stays exact-match:
+// every path starts with '/'. The href + '/' boundary keeps sibling
+// sections from bleeding into each other (/workshop vs /work).
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
 
 <header>
@@ -10,7 +17,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
     <nav aria-label="Primary">
       {
         NAV_LINKS.map(({ href, label }) => (
-          <a href={href} aria-current={path === href ? 'page' : undefined}>
+          <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
             {label}
           </a>
         ))

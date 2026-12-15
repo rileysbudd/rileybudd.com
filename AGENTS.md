@@ -11,28 +11,44 @@ with no redirect. Changing one requires changing the other.
 from `src/version.ts`. They read git metadata from env vars first because
 `.dockerignore` excludes `.git` from the image build.
 
-## Known issues to revisit
+Nav highlighting in `src/components/Header.astro` is prefix matching, so a
+section stays highlighted on its child pages (`/articles/test-article`
+highlights Articles). Root stays an exact match — every path starts with
+`/` — and the match ends on a `/` boundary so sibling sections do not bleed
+into each other (`/workshop` vs `/work`). Applied 2026-12-14, when
+`/articles` got its first child page.
 
-**Nav highlighting is exact-match and will not survive subdirectories.**
-`src/components/Header.astro` marks a nav item active with `path === href`, so
-`/work` highlights on `/work` but goes dark on `/work/project-a`. This is
-correct for the current flat nav; it becomes wrong as soon as a section in
-`NAV_LINKS` has child pages.
+## Content: markdown in the repo, not a CMS
 
-The fix is prefix matching, with two traps worth naming:
+Articles are markdown files in `src/content/articles/`, one file per
+article, filename becomes the slug (`/articles/<filename>`). Frontmatter is
+validated at build time against the schema in `src/content.config.ts`
+(title, description, author, publishedDate, optional updatedDate, tags,
+draft). The index page and one page per article are generated from the
+collection; `src/layouts/ArticleLayout.astro` is the shared template, so
+design changes never touch content files.
 
-- `'/anything'.startsWith('/')` is true, so a naive `startsWith` leaves Home
-  permanently highlighted. Root must stay an exact match.
-- `'/workshop'.startsWith('/work')` is true, so the match must end on a `/`
-  boundary or sibling sections bleed into each other.
+Recorded 2026-12-14 so the decision does not get re-litigated. Why files,
+not a headless CMS (Sanity, Contentful, etc.):
 
-```ts
-const isActive = (href: string) =>
-  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
-```
+- Content gets git history, diffs, and review through pull requests for
+  free. No external service, no API keys, nothing to keep running.
+- The schema is enforced by the build: a malformed article fails the
+  deploy instead of shipping broken.
+- A few hundred articles is well within what a static build handles.
 
-Left unchanged deliberately — do not apply it until a nav section actually has
-children, at which point it is a one-line edit in `Header.astro`.
+Conventions: `draft: true` excludes an article from the build entirely,
+preview included. `author` is a plain string while there is one author; if
+contributors arrive it becomes a `reference()` to an authors collection.
+Tags are free-form strings for now; a controlled vocabulary is a future
+decision if they start to rot.
+
+**What would justify switching to a CMS:** contributors who will not use
+git, an editorial workflow with roles and review states, or media-library
+needs beyond files in the repo. A git-based editor (Keystatic, Tina, Decap)
+is the middle step — CMS-shaped UI, markdown files underneath. Either way
+the Astro side barely changes, because collection loaders abstract where
+entries come from.
 
 ## Planned: mounting an app alongside the site
 
