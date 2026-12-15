@@ -4,7 +4,7 @@ import { SITE_TITLE, NAV_LINKS } from '../consts';
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
 
 // Prefix matching so a section stays highlighted on its child pages
-// (/articles/test-article highlights Articles). Root stays exact-match:
+// (/essays/test-essay highlights Essays). Root stays exact-match:
 // every path starts with '/'. The href + '/' boundary keeps sibling
 // sections from bleeding into each other (/workshop vs /work).
 const isActive = (href: string) =>

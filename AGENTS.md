@@ -12,11 +12,11 @@ from `src/version.ts`. They read git metadata from env vars first because
 `.dockerignore` excludes `.git` from the image build.
 
 Nav highlighting in `src/components/Header.astro` is prefix matching, so a
-section stays highlighted on its child pages (`/articles/test-article`
-highlights Articles). Root stays an exact match — every path starts with
+section stays highlighted on its child pages (`/essays/test-essay`
+highlights Essays). Root stays an exact match — every path starts with
 `/` — and the match ends on a `/` boundary so sibling sections do not bleed
 into each other (`/workshop` vs `/work`). Applied 2026-12-14, when
-`/articles` got its first child page.
+`/essays` got its first child page.
 
 Theme follows the OS by default. Design tokens in `src/styles/global.css`
 use `light-dark()` so each is defined once; the header toggle forces a
@@ -27,12 +27,12 @@ only JavaScript.
 
 ## Content: markdown in the repo, not a CMS
 
-Articles are markdown files in `src/content/articles/`, one file per
-article, filename becomes the slug (`/articles/<filename>`). Frontmatter is
+Essays are markdown files in `src/content/essays/`, one file per
+essay, filename becomes the slug (`/essays/<filename>`). Frontmatter is
 validated at build time against the schema in `src/content.config.ts`
 (title, description, author, publishedDate, optional updatedDate, tags,
-draft). The index page and one page per article are generated from the
-collection; `src/layouts/ArticleLayout.astro` is the shared template, so
+draft). The index page and one page per essay are generated from the
+collection; `src/layouts/EssayLayout.astro` is the shared template, so
 design changes never touch content files.
 
 Recorded 2026-12-14 so the decision does not get re-litigated. Why files,
@@ -40,11 +40,11 @@ not a headless CMS (Sanity, Contentful, etc.):
 
 - Content gets git history, diffs, and review through pull requests for
   free. No external service, no API keys, nothing to keep running.
-- The schema is enforced by the build: a malformed article fails the
+- The schema is enforced by the build: a malformed essay fails the
   deploy instead of shipping broken.
-- A few hundred articles is well within what a static build handles.
+- A few hundred essays is well within what a static build handles.
 
-Conventions: `draft: true` excludes an article from the build entirely,
+Conventions: `draft: true` excludes an essay from the build entirely,
 preview included. `author` is a plain string while there is one author; if
 contributors arrive it becomes a `reference()` to an authors collection.
 Tags are free-form strings for now; a controlled vocabulary is a future

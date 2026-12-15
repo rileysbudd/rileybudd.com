@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../utils';
+
+interface Props {
+  essay: CollectionEntry<'essays'>;
+}
+
+const { essay } = Astro.props;
+const { title, description, publishedDate } = essay.data;
+---
+
+<li class="card">
+  <a href={`/essays/${essay.id}`}>{title}</a>
+  <time datetime={publishedDate.toISOString()}>{formatDate(publishedDate)}</time>
+  <p>{description}</p>
+</li>
+
+<style>
+  .card {
+    position: relative;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    padding: 1.25rem;
+  }
+
+  .card a {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  /* Stretched link: the title link's ::after covers the whole card,
+     so the entire card is clickable while remaining one real link
+     (keyboard focus, open-in-new-tab, and screen readers all behave). */
+  .card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .card:hover a {
+    color: var(--accent);
+  }
+
+  .card a:focus-visible {
+    outline: none;
+  }
+
+  .card:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .card time {
+    display: block;
+    color: var(--muted);
+    font-size: 0.875rem;
+    margin-block: 0.25rem;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>
