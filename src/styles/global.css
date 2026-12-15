@@ -5,6 +5,7 @@
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 
   --bg: #fbfbfa;
+  --surface: #ffffff;
   --fg: #16161a;
   --muted: #63636b;
   --accent: #2f5bea;
@@ -17,6 +18,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #101013;
+    --surface: #17171c;
     --fg: #ececf0;
     --muted: #9a9aa4;
     --accent: #8aa6ff;
