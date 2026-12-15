@@ -107,19 +107,16 @@ canvas {
     border-radius: 0.75rem;
   }
 
-  /* The ControlPanel is the bottom navigation bar: a glass pill
-     floating over the scrolling page, toggled in and out of view by
-     its pull tab. Positioning lives in the ControlPanel component;
-     the shell and inner layout live here. Header and footer are
-     ordinary in-flow page elements, not panels. */
+  /* The ControlPanel is the bottom navigation bar: one glass capsule
+     floating over the scrolling page, with an integrated handle strip
+     at its top that toggles it in and out of view. Positioning lives
+     in the ControlPanel component; the shell lives here. Header and
+     footer are ordinary in-flow page elements, not panels. */
   .control-panel {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.75rem 1.25rem;
-    border-radius: 999px;
+    flex-direction: column;
+    border-radius: 1.75rem;
+    overflow: hidden;
   }
 
   @media (prefers-reduced-transparency: reduce) {

@@ -35,7 +35,7 @@ override them. Header (wordmark only) and footer (copyright only) are
 ordinary in-flow page elements. The ControlPanel is a separate
 component (`src/components/ControlPanel.astro`, rendered by
 `BaseLayout.astro`): a bottom bar holding all site navigation and the
-theme toggle, floating over the page, with a pull tab that slides it
+theme toggle, floating over the page, with an integrated handle strip that slides it
 in and out of view; the choice persists in `localStorage` and is
 applied before first paint.
 
