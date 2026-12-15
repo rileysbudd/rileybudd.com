@@ -27,15 +27,17 @@ only JavaScript.
 
 The visual system is panels floating over a static background: a fixed
 gradient layer (`body::before`) behind everything, **ContentPanels**
-holding content (essay cards, prose) and **ControlPanels** holding
-controls (header navigation and theme toggle, footer), both sharing a
-glass shell — translucent surface, backdrop blur, border, shadow —
-defined as `.content-panel` / `.control-panel` in `global.css` under
-`@layer components`, so component-scoped styles override them. The
-header and footer ControlPanels are both sticky (top and bottom) so
-content scrolls underneath them, with all panel layout in `global.css`
-and none in the components. Planned but not yet built: pull tabs at the
-screen edge that slide the ControlPanels in and out of view.
+holding content (essay cards, prose) and a **ControlPanel** holding
+controls, both sharing a glass shell — translucent surface, backdrop
+blur, border, shadow — defined as `.content-panel` / `.control-panel`
+in `global.css` under `@layer components`, so component-scoped styles
+override them. Header (wordmark only) and footer (copyright only) are
+ordinary in-flow page elements. The ControlPanel is a separate
+component (`src/components/ControlPanel.astro`, rendered by
+`BaseLayout.astro`): a bottom bar holding all site navigation and the
+theme toggle, floating over the page, with a pull tab that slides it
+in and out of view; the choice persists in `localStorage` and is
+applied before first paint.
 
 ## Content: markdown in the repo, not a CMS
 

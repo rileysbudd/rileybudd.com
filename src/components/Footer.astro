@@ -2,16 +2,20 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="control-panel">
+<footer class="wrap">
   <p>&copy; {year} Riley Budd</p>
 </footer>
 
 <style>
-  /* Panel layout lives in global.css (.control-panel); only the
-     contents are styled here. */
-  p {
-    margin: 0;
+  footer {
+    /* Clearance so the floating ControlPanel never covers the footer
+       at the end of the page. */
+    padding-block: 2rem 8rem;
     color: var(--muted);
     font-size: 0.875rem;
+  }
+
+  p {
+    margin: 0;
   }
 </style>

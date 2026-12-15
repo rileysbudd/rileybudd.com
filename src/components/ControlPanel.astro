@@ -1,0 +1,257 @@
+---
+import { NAV_LINKS } from '../consts';
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+
+// Prefix matching so a section stays highlighted on its child pages
+// (/essays/test-essay highlights Essays). Root stays exact-match:
+// every path starts with '/'. The href + '/' boundary keeps sibling
+// sections from bleeding into each other (/workshop vs /work).
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+---
+
+<div class="dock">
+  <button
+    id="control-panel-tab"
+    type="button"
+    aria-controls="control-panel"
+    aria-expanded="true"
+    aria-label="Hide navigation"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </button>
+
+  <div id="control-panel" class="control-panel">
+    <nav aria-label="Primary">
+      {
+        NAV_LINKS.map(({ href, label }) => (
+          <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <button id="theme-toggle" type="button" aria-label="Toggle theme">
+      <svg
+        class="icon-moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg
+        class="icon-sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+        ></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // --- Show/hide -----------------------------------------------------
+  // State lives on <html data-control-panel>, set before first paint by
+  // the inline script in BaseLayout, persisted in localStorage.
+  const tab = document.getElementById('control-panel-tab');
+  const panel = document.getElementById('control-panel');
+
+  const isHidden = () =>
+    document.documentElement.dataset.controlPanel === 'hidden';
+
+  const syncPanel = () => {
+    const hidden = isHidden();
+    tab?.setAttribute('aria-expanded', String(!hidden));
+    tab?.setAttribute(
+      'aria-label',
+      hidden ? 'Show navigation' : 'Hide navigation',
+    );
+    if (panel) panel.inert = hidden;
+  };
+
+  tab?.addEventListener('click', () => {
+    if (isHidden()) {
+      delete document.documentElement.dataset.controlPanel;
+      localStorage.setItem('control-panel', 'shown');
+    } else {
+      document.documentElement.dataset.controlPanel = 'hidden';
+      localStorage.setItem('control-panel', 'hidden');
+    }
+    syncPanel();
+  });
+
+  syncPanel();
+
+  // --- Theme toggle --------------------------------------------------
+  const themeButton = document.getElementById('theme-toggle');
+
+  // The theme actually in effect: an explicit choice if one is stored
+  // on <html>, otherwise whatever the OS prefers.
+  const effectiveTheme = () =>
+    document.documentElement.dataset.theme ??
+    (window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light');
+
+  const syncThemeLabel = () =>
+    themeButton?.setAttribute(
+      'aria-label',
+      effectiveTheme() === 'dark'
+        ? 'Switch to light theme'
+        : 'Switch to dark theme',
+    );
+
+  themeButton?.addEventListener('click', () => {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    syncThemeLabel();
+  });
+
+  syncThemeLabel();
+</script>
+
+<style>
+  /* The dock floats over the page, pinned to the bottom edge. Hiding
+     slides it down until only the pull tab peeks above the edge. */
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 50;
+    width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+    transform: translateX(-50%);
+    transition: transform 0.35s ease;
+  }
+
+  :global(:root[data-control-panel='hidden']) .dock {
+    transform: translateX(-50%) translateY(calc(100% + 1rem));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dock {
+      transition: none;
+    }
+  }
+
+  /* Pull tab: overlaps the panel's top edge, stays visible when the
+     panel is hidden. Glass shell matches the panels. */
+  #control-panel-tab {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 0.75rem);
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    box-shadow: var(--shadow);
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  #control-panel-tab:hover {
+    color: var(--fg);
+  }
+
+  #control-panel-tab svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.35s ease;
+  }
+
+  /* Chevron points down (push out) when shown, up (pull in) when hidden. */
+  :global(:root[data-control-panel='hidden']) #control-panel-tab svg {
+    transform: rotate(180deg);
+  }
+
+  nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--fg);
+  }
+
+  #theme-toggle {
+    display: grid;
+    place-items: center;
+    padding: 0.25rem;
+    border: none;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  #theme-toggle:hover {
+    color: var(--fg);
+  }
+
+  #theme-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* Show the icon for the theme a click switches to: moon in light
+     mode, sun in dark. The media query covers following the OS with
+     no explicit choice stored. */
+  .icon-sun {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .icon-sun {
+    display: block;
+  }
+
+  :global(:root[data-theme='dark']) .icon-moon {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .icon-sun {
+      display: block;
+    }
+
+    :global(:root:not([data-theme='light'])) .icon-moon {
+      display: none;
+    }
+  }
+</style>
