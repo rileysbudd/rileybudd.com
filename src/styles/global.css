@@ -7,7 +7,7 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 
-  --bg: light-dark(#fbfbfa, #101013);
+  --bg: light-dark(#e7e7e3, #23232c);
   --surface: light-dark(#ffffff, #17171c);
   --fg: light-dark(#16161a, #ececf0);
   --muted: light-dark(#63636b, #9a9aa4);
