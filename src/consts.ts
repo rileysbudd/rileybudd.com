@@ -3,8 +3,8 @@
 export const SITE_TITLE = 'Riley Budd';
 export const SITE_DESCRIPTION = 'Personal site of Riley Budd.';
 
-export const NAV_LINKS: { href: string; label: string }[] = [
-  { href: '/', label: 'Home' },
-  { href: '/essays', label: 'Essays' },
-  { href: '/about', label: 'About' },
+export const NAV_LINKS: { href: string; label: string; icon: string }[] = [
+  { href: '/', label: 'Home', icon: 'home' },
+  { href: '/essays', label: 'Essays', icon: 'book-open' },
+  { href: '/about', label: 'About', icon: 'user' },
 ];
