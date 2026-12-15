@@ -209,7 +209,9 @@ const isActive = (href: string) =>
     color: var(--fg);
   }
 
-  #theme-toggle svg {
+  /* Icon SVGs are injected via set:html, so they carry no Astro scope
+     attribute; these rules must be :global to reach them. */
+  :global(#theme-toggle svg) {
     width: 1.25rem;
     height: 1.25rem;
   }
@@ -217,24 +219,24 @@ const isActive = (href: string) =>
   /* Show the icon for the theme a click switches to: moon in light
      mode, sun in dark. The media query covers following the OS with
      no explicit choice stored. */
-  .icon-sun {
+  :global(.icon-sun) {
     display: none;
   }
 
-  :global(:root[data-theme='dark']) .icon-sun {
+  :global(:root[data-theme='dark'] .icon-sun) {
     display: block;
   }
 
-  :global(:root[data-theme='dark']) .icon-moon {
+  :global(:root[data-theme='dark'] .icon-moon) {
     display: none;
   }
 
   @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .icon-sun {
+    :global(:root:not([data-theme='light']) .icon-sun) {
       display: block;
     }
 
-    :global(:root:not([data-theme='light'])) .icon-moon {
+    :global(:root:not([data-theme='light']) .icon-moon) {
       display: none;
     }
   }
