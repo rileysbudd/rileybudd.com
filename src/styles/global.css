@@ -11,9 +11,9 @@
   --surface: light-dark(#ffffff, #17171c);
   --fg: light-dark(#16161a, #ececf0);
   --muted: light-dark(#63636b, #9a9aa4);
-  --accent: light-dark(#2f5bea, #8aa6ff);
-  /* Chart series accents. Light variants deepened for legibility on
-     the light background; dark variants are the original brights. */
+  /* The accent is the cyan. Light variant deepened for legibility
+     on the light background; dark is the original bright. */
+  --accent: light-dark(#0a9db8, #10defa);
   --accent-cyan: light-dark(#0a9db8, #10defa);
   --accent-magenta: light-dark(#c2187a, #e12699);
   --rule: light-dark(#e3e3e0, #26262c);
@@ -76,6 +76,10 @@ body::before {
 
 a {
   color: var(--accent);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-cyan) 35%, transparent);
 }
 
 /* Page titles. One shared style so every top-level heading sits at
