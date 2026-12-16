@@ -222,14 +222,10 @@ const isActive = (href: string) =>
     transform: translateX(-50%) translateY(calc(100% - 1rem));
   }
 
-  /* Scroll auto-hide: while reading downward the panel slides fully
-     away; scrolling back up brings it back. The manual hidden state
-     above takes precedence — its handle strip always stays. */
+  /* Scroll auto-hide: while reading downward the panel slides down
+     to its handle strip — the same resting state as the manual
+     close — and scrolling back up brings it back. */
   .dock[data-auto-hidden='true'] {
-    transform: translateX(-50%) translateY(calc(100% + 2rem));
-  }
-
-  :global(:root[data-control-panel='hidden']) .dock[data-auto-hidden='true'] {
     transform: translateX(-50%) translateY(calc(100% - 1rem));
   }
 
@@ -258,7 +254,8 @@ const isActive = (href: string) =>
 
   /* Closed, the handle strip is all that shows, so it carries the
      magenta highlight; open, it recedes to muted like the rest. */
-  :global(:root[data-control-panel='hidden']) #control-panel-handle {
+  :global(:root[data-control-panel='hidden']) #control-panel-handle,
+  .dock[data-auto-hidden='true'] #control-panel-handle {
     color: var(--accent-magenta);
   }
 
