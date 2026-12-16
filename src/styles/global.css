@@ -91,25 +91,25 @@ body::after {
   position: fixed;
   left: -60%;
   right: -60%;
-  bottom: -12%;
-  height: 48vh;
+  bottom: -6%;
+  height: 62vh;
   z-index: -1;
   pointer-events: none;
   background:
     repeating-linear-gradient(
       0deg,
-      color-mix(in srgb, var(--accent) 32%, transparent) 0 1px,
+      color-mix(in srgb, var(--accent) 55%, transparent) 0 1px,
       transparent 1px 52px
     ),
     repeating-linear-gradient(
       90deg,
-      color-mix(in srgb, var(--accent) 32%, transparent) 0 1px,
+      color-mix(in srgb, var(--accent) 55%, transparent) 0 1px,
       transparent 1px 52px
     );
-  transform: perspective(420px) rotateX(63deg);
+  transform: perspective(520px) rotateX(58deg);
   transform-origin: bottom center;
-  mask-image: linear-gradient(to top, black 25%, transparent 92%);
-  -webkit-mask-image: linear-gradient(to top, black 25%, transparent 92%);
+  mask-image: linear-gradient(to top, black 45%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to top, black 45%, transparent 96%);
 }
 
 ::selection {
