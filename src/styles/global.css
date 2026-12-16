@@ -4,8 +4,10 @@
      light-dark() so each is defined once. */
   color-scheme: light dark;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  /* Resume typography: Garamond serif body, JetBrains Mono headers
+     and code. Self-hosted via Fontsource, imported in BaseLayout. */
+  --font-serif: "EB Garamond Variable", Garamond, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --bg: light-dark(#e7e7e3, #23232c);
   --surface: light-dark(#ffffff, #17171c);
@@ -49,8 +51,11 @@ body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans);
-  line-height: 1.6;
+  font-family: var(--font-serif);
+  /* Garamond has a small x-height; bump size so body text reads
+     at the same optical size as the old sans. */
+  font-size: 1.1875rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
