@@ -126,6 +126,7 @@ const isActive = (href: string) =>
       localStorage.setItem('control-panel', 'hidden');
     }
     syncPanel();
+  });
 
   // --- Scroll auto-hide ----------------------------------------------
   // Like the X app's bottom bar: hide while scrolling down through
@@ -176,7 +177,6 @@ const isActive = (href: string) =>
     },
     { passive: true },
   );
-  });
 
   syncPanel();
 
