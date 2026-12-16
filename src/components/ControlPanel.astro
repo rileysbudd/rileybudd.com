@@ -129,17 +129,29 @@ const isActive = (href: string) =>
   let lastScrollY = window.scrollY;
   let ticking = false;
 
+  // The panel is always visible when the bottom of the page is on
+  // screen — including pages too short to scroll at all.
+  const atPageBottom = () =>
+    window.scrollY + window.innerHeight >=
+    document.documentElement.scrollHeight - 8;
+
   const onScroll = () => {
     const y = window.scrollY;
     const delta = y - lastScrollY;
     if (Math.abs(delta) > 8) {
       if (dock) {
-        dock.dataset.autoHidden = String(delta > 0 && y > 80);
+        dock.dataset.autoHidden = String(
+          delta > 0 && y > 80 && !atPageBottom(),
+        );
       }
       lastScrollY = y;
+    } else if (atPageBottom() && dock) {
+      dock.dataset.autoHidden = 'false';
     }
     ticking = false;
   };
+
+  if (atPageBottom() && dock) dock.dataset.autoHidden = 'false';
 
   window.addEventListener(
     'scroll',
