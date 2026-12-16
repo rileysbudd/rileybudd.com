@@ -23,10 +23,11 @@ const { title, description, publishedDate } = essay.data;
   }
 
   .card a {
+    font-family: var(--font-mono);
     font-size: 1.25rem;
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: var(--fg);
+    color: var(--accent-cyan);
     text-decoration: none;
   }
 
@@ -41,7 +42,7 @@ const { title, description, publishedDate } = essay.data;
   }
 
   .card:hover a {
-    color: var(--accent);
+    color: var(--fg);
   }
 
   .card a:focus-visible {
