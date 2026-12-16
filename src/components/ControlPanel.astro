@@ -120,6 +120,37 @@ const isActive = (href: string) =>
       localStorage.setItem('control-panel', 'hidden');
     }
     syncPanel();
+
+  // --- Scroll auto-hide ----------------------------------------------
+  // Like the X app's bottom bar: hide while scrolling down through
+  // content, reappear on scroll up. Small deltas are ignored so the
+  // panel doesn't flicker, and it always shows near the top.
+  const dock = document.querySelector('.dock');
+  let lastScrollY = window.scrollY;
+  let ticking = false;
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    const delta = y - lastScrollY;
+    if (Math.abs(delta) > 8) {
+      if (dock) {
+        dock.dataset.autoHidden = String(delta > 0 && y > 80);
+      }
+      lastScrollY = y;
+    }
+    ticking = false;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true },
+  );
   });
 
   syncPanel();
@@ -176,6 +207,17 @@ const isActive = (href: string) =>
   }
 
   :global(:root[data-control-panel='hidden']) .dock {
+    transform: translateX(-50%) translateY(calc(100% - 1rem));
+  }
+
+  /* Scroll auto-hide: while reading downward the panel slides fully
+     away; scrolling back up brings it back. The manual hidden state
+     above takes precedence — its handle strip always stays. */
+  .dock[data-auto-hidden='true'] {
+    transform: translateX(-50%) translateY(calc(100% + 2rem));
+  }
+
+  :global(:root[data-control-panel='hidden']) .dock[data-auto-hidden='true'] {
     transform: translateX(-50%) translateY(calc(100% - 1rem));
   }
 
