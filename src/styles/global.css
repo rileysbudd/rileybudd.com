@@ -85,14 +85,17 @@ a {
 
 /* Perspective floor grid: a plane tilted back from the bottom edge
    so the background reads as volume, not flat texture. Lines fade
-   toward the horizon via mask. Pure CSS, themes via --accent. */
+   toward the horizon via mask. Pure CSS, themes via --accent.
+   The plane is tall enough, and the fade slow enough, that the grid
+   still reads above the bottom ControlPanel, which covers the
+   strongest part of it. */
 body::after {
   content: '';
   position: fixed;
   left: -60%;
   right: -60%;
   bottom: -6%;
-  height: 62vh;
+  height: 72vh;
   z-index: -1;
   pointer-events: none;
   background:
@@ -108,8 +111,8 @@ body::after {
     );
   transform: perspective(520px) rotateX(58deg);
   transform-origin: bottom center;
-  mask-image: linear-gradient(to top, black 45%, transparent 96%);
-  -webkit-mask-image: linear-gradient(to top, black 45%, transparent 96%);
+  mask-image: linear-gradient(to top, black 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 55%, transparent 100%);
 }
 
 ::selection {

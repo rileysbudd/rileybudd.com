@@ -185,18 +185,23 @@ const isActive = (href: string) =>
   // highlighted. Before any choice is stored it reflects the OS
   // preference; clicking stores an explicit preference, which then
   // wins. There is deliberately no reset-to-OS state.
+  //
+  // The thumb position and active icon color are pure CSS, keyed off
+  // <html data-theme> and prefers-color-scheme (see the styles below),
+  // so the toggle already shows the effective theme at first paint.
+  // This script only keeps aria-pressed in sync; it must not be what
+  // positions the thumb, or the toggle renders as light until the
+  // script runs and then slides over.
   const themeToggle = document.querySelector('.theme-toggle');
   const themeButtons = themeToggle?.querySelectorAll('[data-theme-choice]');
+  const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
 
   const effectiveTheme = () =>
     document.documentElement.dataset.theme ??
-    (window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light');
+    (darkScheme.matches ? 'dark' : 'light');
 
   const syncThemeToggle = () => {
     const theme = effectiveTheme();
-    if (themeToggle) themeToggle.dataset.effective = theme;
     themeButtons?.forEach((button) =>
       button.setAttribute(
         'aria-pressed',
@@ -204,6 +209,11 @@ const isActive = (href: string) =>
       ),
     );
   };
+
+  // With no stored choice the page follows the OS live (light-dark()
+  // tokens and the toggle's CSS both react on their own); keep
+  // aria-pressed following too.
+  darkScheme.addEventListener('change', syncThemeToggle);
 
   themeButtons?.forEach((button) =>
     button.addEventListener('click', () => {
@@ -330,8 +340,18 @@ const isActive = (href: string) =>
     transition: transform 0.25s ease;
   }
 
-  .theme-toggle[data-effective='dark']::before {
+  /* The thumb sits behind the effective theme, decided in CSS so it
+     is correct at first paint: an explicit data-theme wins, otherwise
+     the OS preference decides. (Driving this from JS instead left
+     the thumb on the light side until the script ran.) */
+  :global(:root[data-theme='dark']) .theme-toggle::before {
     transform: translateX(100%);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme-toggle::before {
+      transform: translateX(100%);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -357,8 +377,32 @@ const isActive = (href: string) =>
     color: var(--fg);
   }
 
-  .theme-toggle button[aria-pressed='true'] {
+  /* Active icon, same CSS rule as the thumb: explicit data-theme
+     wins, otherwise the OS preference. Not keyed off aria-pressed,
+     which only syncs once the script runs. */
+  :global(:root[data-theme='light'])
+    .theme-toggle
+    button[data-theme-choice='light'],
+  :global(:root[data-theme='dark'])
+    .theme-toggle
+    button[data-theme-choice='dark'] {
     color: var(--accent-magenta);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme]))
+      .theme-toggle
+      button[data-theme-choice='light'] {
+      color: var(--accent-magenta);
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme]))
+      .theme-toggle
+      button[data-theme-choice='dark'] {
+      color: var(--accent-magenta);
+    }
   }
 
   /* Icon SVGs are injected via set:html, so they carry no Astro scope
