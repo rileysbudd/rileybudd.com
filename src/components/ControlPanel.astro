@@ -111,7 +111,13 @@ const isActive = (href: string) =>
     if (navRow) navRow.inert = hidden;
   };
 
+  const dock = document.querySelector('.dock');
+
   handle?.addEventListener('click', () => {
+    if (dock?.dataset.autoHidden === 'true') {
+      dock.dataset.autoHidden = 'false';
+      return;
+    }
     if (isHidden()) {
       delete document.documentElement.dataset.controlPanel;
       localStorage.setItem('control-panel', 'shown');
@@ -125,8 +131,8 @@ const isActive = (href: string) =>
   // Like the X app's bottom bar: hide while scrolling down through
   // content, reappear on scroll up. Small deltas are ignored so the
   // panel doesn't flicker, and it always shows near the top.
-  const dock = document.querySelector('.dock');
   let lastScrollY = window.scrollY;
+  let accumulated = 0;
   let ticking = false;
 
   // The panel is always visible when the bottom of the page is on
@@ -138,15 +144,22 @@ const isActive = (href: string) =>
   const onScroll = () => {
     const y = window.scrollY;
     const delta = y - lastScrollY;
-    if (Math.abs(delta) > 8) {
-      if (dock) {
-        dock.dataset.autoHidden = String(
-          delta > 0 && y > 80 && !atPageBottom(),
-        );
+    lastScrollY = y;
+    // Accumulate distance in one direction; reversing resets, so
+    // jitter and mobile browser-chrome resizes don't flip the state.
+    if (Math.sign(delta) !== Math.sign(accumulated)) accumulated = 0;
+    accumulated += delta;
+    if (dock) {
+      if (y <= 80 || atPageBottom()) {
+        dock.dataset.autoHidden = 'false';
+        accumulated = 0;
+      } else if (accumulated > 24) {
+        dock.dataset.autoHidden = 'true';
+        accumulated = 0;
+      } else if (accumulated < -24) {
+        dock.dataset.autoHidden = 'false';
+        accumulated = 0;
       }
-      lastScrollY = y;
-    } else if (atPageBottom() && dock) {
-      dock.dataset.autoHidden = 'false';
     }
     ticking = false;
   };
