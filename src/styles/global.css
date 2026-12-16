@@ -83,6 +83,35 @@ a {
   color: var(--accent);
 }
 
+/* Perspective floor grid: a plane tilted back from the bottom edge
+   so the background reads as volume, not flat texture. Lines fade
+   toward the horizon via mask. Pure CSS, themes via --accent. */
+body::after {
+  content: '';
+  position: fixed;
+  left: -60%;
+  right: -60%;
+  bottom: -12%;
+  height: 48vh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--accent) 32%, transparent) 0 1px,
+      transparent 1px 52px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 32%, transparent) 0 1px,
+      transparent 1px 52px
+    );
+  transform: perspective(420px) rotateX(63deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, black 25%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to top, black 25%, transparent 92%);
+}
+
 ::selection {
   background: color-mix(in srgb, var(--accent-cyan) 35%, transparent);
 }
