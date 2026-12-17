@@ -1,8 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileCard from '../components/ProfileCard.astro';
 ---
 
 <BaseLayout title="About" description="About Riley Budd.">
-  <h1>About</h1>
-  <p>Second page, here to prove routing and the nav highlight work.</p>
+  <ProfileCard
+    name="Riley Budd"
+    tagline="Technologist, digital marketer, and serial entrepreneur with a hard science background."
+    photo="/profile.jpg"
+    photoAlt="Portrait of Riley Budd"
+  />
 </BaseLayout>
