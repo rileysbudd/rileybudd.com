@@ -88,15 +88,14 @@
     inset 0 1px 3px light-dark(rgb(22 22 26 / 0.14), rgb(0 0 0 / 0.45)),
     inset 0 -1px 0 var(--edge-highlight);
 
-  /* Dot tile for the floor/ceiling grids, used as a mask over an
-     accent-colored layer (an SVG background can't read
-     var(--accent), so the tile defines where dots are and the
-     layer underneath supplies the themed color). 64px square
-     lattice, 2.5px-radius dots. Dots instead of lines because
-     they degrade gracefully under perspective minification —
-     they shrink and fade toward the horizon instead of
-     shimmering. */
-  --grid-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20fill%3D%27black%27%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%270%27%20r%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2764%27%20r%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%2764%27%20r%3D%272.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  /* Pointy-top hex tile for the floor/ceiling grids, used as a
+     mask over an accent-colored layer (an SVG background can't
+     read var(--accent), so the tile defines where lines are and
+     the layer underneath supplies the themed color). Hex radius
+     40px, tile 69.28x120px, seamless: centers on a 34.64px/60px
+     lattice. Pointy-top has no horizontal edges, so nothing
+     shimmers under perspective minification toward the horizon. */
+  --grid-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2769.28%27%20height%3D%27120%27%20viewBox%3D%270%200%2069.28%20120%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.5%27%3E%3Cpolygon%20points%3D%270.00%2C-40%2034.64%2C-20%2034.64%2C20%200.00%2C40%20-34.64%2C20%20-34.64%2C-20%27%2F%3E%3Cpolygon%20points%3D%2734.64%2C20%2069.28%2C40%2069.28%2C80%2034.64%2C100%200.00%2C80%200.00%2C40%27%2F%3E%3Cpolygon%20points%3D%2769.28%2C-40%20103.92%2C-20%20103.92%2C20%2069.28%2C40%2034.64%2C20%2034.64%2C-20%27%2F%3E%3Cpolygon%20points%3D%270.00%2C80%2034.64%2C100%2034.64%2C140%200.00%2C160%20-34.64%2C140%20-34.64%2C100%27%2F%3E%3Cpolygon%20points%3D%2769.28%2C80%20103.92%2C100%20103.92%2C140%2069.28%2C160%2034.64%2C140%2034.64%2C100%27%2F%3E%3Cpolygon%20points%3D%2734.64%2C-100%2069.28%2C-80%2069.28%2C-40%2034.64%2C-20%200.00%2C-40%200.00%2C-80%27%2F%3E%3Cpolygon%20points%3D%2734.64%2C140%2069.28%2C160%2069.28%2C200%2034.64%2C220%200.00%2C200%200.00%2C160%27%2F%3E%3Cpolygon%20points%3D%27-34.64%2C20%200.00%2C40%200.00%2C80%20-34.64%2C100%20-69.28%2C80%20-69.28%2C40%27%2F%3E%3Cpolygon%20points%3D%27103.92%2C20%20138.56%2C40%20138.56%2C80%20103.92%2C100%2069.28%2C80%2069.28%2C40%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 
   --measure: 68ch;
   --gutter: clamp(1rem, 5vw, 3rem);
@@ -179,18 +178,18 @@ body::after {
   height: 200svh;
   z-index: -1;
   pointer-events: none;
-  background: color-mix(in srgb, var(--accent) 65%, transparent);
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
   transform: perspective(520px) rotateX(58deg);
   /* Element top sits at -94svh; origin lands at 50svh + 325px,
      putting the vanishing point at screen center. */
   transform-origin: 50% calc(144svh + 325px);
-  /* Dot tile intersected with the horizon and side fades. */
+  /* Hex tile intersected with the horizon and side fades. */
   mask-image:
     var(--grid-pattern),
     linear-gradient(to top, black 48%, transparent 100%),
     linear-gradient(to right, transparent, black 16%, black 84%, transparent);
   mask-size:
-    64px 64px,
+    69.28px 120px,
     100% 100%,
     100% 100%;
   mask-repeat: repeat, no-repeat, no-repeat;
@@ -200,7 +199,7 @@ body::after {
     linear-gradient(to top, black 48%, transparent 100%),
     linear-gradient(to right, transparent, black 16%, black 84%, transparent);
   -webkit-mask-size:
-    64px 64px,
+    69.28px 120px,
     100% 100%,
     100% 100%;
   -webkit-mask-repeat: repeat, no-repeat, no-repeat;
@@ -220,7 +219,7 @@ html::before {
   height: 160svh;
   z-index: -1;
   pointer-events: none;
-  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 34%, transparent);
   transform: perspective(520px) rotateX(-58deg);
   /* Element top sits at -6svh; origin lands at 50svh - 325px,
      putting the vanishing point at screen center. */
@@ -230,7 +229,7 @@ html::before {
     linear-gradient(to bottom, black 34%, transparent 95%),
     linear-gradient(to right, transparent, black 16%, black 84%, transparent);
   mask-size:
-    64px 64px,
+    69.28px 120px,
     100% 100%,
     100% 100%;
   mask-repeat: repeat, no-repeat, no-repeat;
@@ -240,7 +239,7 @@ html::before {
     linear-gradient(to bottom, black 34%, transparent 95%),
     linear-gradient(to right, transparent, black 16%, black 84%, transparent);
   -webkit-mask-size:
-    64px 64px,
+    69.28px 120px,
     100% 100%,
     100% 100%;
   -webkit-mask-repeat: repeat, no-repeat, no-repeat;
