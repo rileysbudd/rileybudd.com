@@ -309,7 +309,7 @@ const isActive = (href: string) =>
 
   /* Each nav button sits in a recessed well: darkened fill, inner
      shadow, lit bottom lip. The active page's well takes a deeper
-     cyan tint; its icon stays magenta, the active-state color. */
+     magenta tint to match its icon. */
   nav a {
     display: grid;
     place-items: center;
@@ -335,7 +335,7 @@ const isActive = (href: string) =>
     color: var(--accent-magenta);
     background: color-mix(
       in srgb,
-      var(--accent-cyan) 18%,
+      var(--accent-magenta) 18%,
       transparent
     );
   }

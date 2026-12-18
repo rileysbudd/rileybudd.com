@@ -31,21 +31,29 @@
     0 8px 30px rgb(0 0 0 / 0.45)
   );
 
-  /* ControlPanel material: a translucent cyan overlay over a more
-     opaque glass, a deeper shadow, and edge shading (lit top edge,
-     shaded bottom) so the capsule has z-axis depth over the cards.
-     Cyan is the panel material; magenta stays the active-state color
-     for the icons and toggle thumb inside it. */
+  /* ControlPanel material: magenta-tinted glass with real z-axis
+     weight, not a flat card. The surface itself is shaded like a
+     convex object lit from above — sheen across the top, deepening
+     magenta toward the bottom — over a more opaque glass. The
+     shadow stacks a tight contact shadow, a broad ambient one, and
+     a magenta cast, so the capsule levitates over the cards. */
+  --sheen: light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.1));
   --glass-control:
     linear-gradient(
-      color-mix(in srgb, var(--accent-cyan) 11%, transparent),
-      color-mix(in srgb, var(--accent-cyan) 11%, transparent)
+      180deg,
+      var(--sheen),
+      transparent 42%,
+      color-mix(in srgb, var(--accent-magenta) 13%, transparent)
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--accent-magenta) 9%, transparent),
+      color-mix(in srgb, var(--accent-magenta) 9%, transparent)
     ),
     color-mix(in srgb, var(--surface) 80%, transparent);
-  --shadow-control: light-dark(
-    0 16px 40px rgb(22 22 26 / 0.16),
-    0 16px 40px rgb(0 0 0 / 0.55)
-  );
+  --shadow-control:
+    0 2px 6px light-dark(rgb(22 22 26 / 0.18), rgb(0 0 0 / 0.5)),
+    0 18px 44px light-dark(rgb(22 22 26 / 0.2), rgb(0 0 0 / 0.55)),
+    0 12px 32px color-mix(in srgb, var(--accent-magenta) 26%, transparent);
   --edge-highlight: light-dark(
     rgb(255 255 255 / 0.65),
     rgb(255 255 255 / 0.14)
@@ -215,11 +223,10 @@ canvas {
     flex-direction: column;
     border-radius: 1.75rem;
     overflow: hidden;
-    /* Distinct material from ContentPanels: cyan-tinted, more
+    /* Distinct material from ContentPanels: magenta-tinted, more
        opaque, stronger blur, and no border — depth comes from the
-       shading alone: lit top edge, cyan-shaded bottom, deeper
-       shadow, so it floats above the cards instead of merging
-       with them. */
+       shading alone. Inset bands bevel the capsule (lit top,
+       magenta-shaded underside) over the layered cast shadow. */
     background: var(--glass-control);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
     backdrop-filter: blur(18px) saturate(1.6);
@@ -227,8 +234,11 @@ canvas {
     box-shadow:
       var(--shadow-control),
       inset 0 1px 0 var(--edge-highlight),
+      inset 0 12px 18px -10px var(--sheen),
+      inset 0 -14px 22px -10px
+        color-mix(in srgb, var(--accent-magenta) 38%, transparent),
       inset 0 -1px 0
-        color-mix(in srgb, var(--accent-cyan) 22%, transparent);
+        color-mix(in srgb, var(--accent-magenta) 30%, transparent);
   }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -240,13 +250,17 @@ canvas {
     }
 
     /* Keep the ControlPanel distinct without transparency: solid
-       cyan-tinted surface instead of plain --surface. */
+       magenta-tinted surface, keeping the top sheen and shaded
+       underside so the depth shading survives without glass. */
     .control-panel {
-      background: color-mix(
-        in srgb,
-        var(--accent-cyan) 12%,
-        var(--surface)
-      );
+      background:
+        linear-gradient(
+          180deg,
+          var(--sheen),
+          transparent 42%,
+          color-mix(in srgb, var(--accent-magenta) 13%, transparent)
+        ),
+        color-mix(in srgb, var(--accent-magenta) 12%, var(--surface));
     }
   }
 }
