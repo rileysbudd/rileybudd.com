@@ -143,19 +143,29 @@ a {
   color: var(--accent);
 }
 
-/* Perspective floor grid: a plane tilted back from the bottom edge
-   so the background reads as volume, not flat texture. Lines fade
-   toward the horizon via mask. Pure CSS, themes via --accent.
-   The plane is tall enough, and the fade slow enough, that the grid
-   still reads above the bottom ControlPanel, which covers the
-   strongest part of it. */
+/* Perspective floor + ceiling grids: planes tilted back from the
+   bottom/top edges so the background reads as volume, not flat
+   texture, and content anywhere on screen has a fixed layer to
+   parallax against. Lines fade toward the horizon via mask. Pure
+   CSS, themes via --accent.
+
+   Both grids vanish to the SAME point: screen center (50vw, 50vh).
+   A tilted plane's depth lines converge to a vanishing point offset
+   from its perspective-origin by f * cot(tilt) = 520px * cot(58deg)
+   = 325px, above the origin for the floor and below it for the
+   ceiling. So each plane's perspective-origin is pushed 325px past
+   the shared vanishing point, in opposite directions, which lands
+   both vanishing points on 50vh. The planes are extra tall (200vh /
+   160vh) to compensate: offsetting the origin that way shrinks each
+   grid's on-screen band toward its edge, and the added depth pushes
+   the far edge back toward the horizon. */
 body::after {
   content: '';
   position: fixed;
   left: -60%;
   right: -60%;
   bottom: -6%;
-  height: 80vh;
+  height: 200vh;
   z-index: -1;
   pointer-events: none;
   background:
@@ -171,23 +181,23 @@ body::after {
     );
   transform: perspective(520px) rotateX(58deg);
   transform-origin: bottom center;
+  /* Element top sits at -94vh; origin lands at 50vh + 325px. */
+  perspective-origin: 50% calc(144vh + 325px);
   mask-image: linear-gradient(to top, black 55%, transparent 100%);
   -webkit-mask-image: linear-gradient(to top, black 55%, transparent 100%);
 }
 
-/* Perspective ceiling grid: the floor's mirror, tilted back from the
-   top edge so content at the top of the screen also has a fixed
-   layer to parallax against. Shorter and fainter than the floor —
-   the ceiling reads farther away and the wordmark/headings sit over
-   it. Lives on html::before because both body pseudos are taken
-   (glow, floor); same fixed, behind-everything stacking. */
+/* Ceiling grid: the floor's mirror. Fainter than the floor — the
+   ceiling reads farther away and the wordmark/headings sit over it.
+   Lives on html::before because both body pseudos are taken (glow,
+   floor); same fixed, behind-everything stacking. */
 html::before {
   content: '';
   position: fixed;
   left: -60%;
   right: -60%;
   top: -6%;
-  height: 60vh;
+  height: 160vh;
   z-index: -1;
   pointer-events: none;
   background:
@@ -203,6 +213,8 @@ html::before {
     );
   transform: perspective(520px) rotateX(-58deg);
   transform-origin: top center;
+  /* Element top sits at -6vh; origin lands at 50vh - 325px. */
+  perspective-origin: 50% calc(56vh - 325px);
   mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
   -webkit-mask-image: linear-gradient(
     to bottom,
