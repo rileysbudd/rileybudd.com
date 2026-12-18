@@ -83,6 +83,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         };
         const swap = (html, url, push) => {
           const doc = new DOMParser().parseFromString(html, 'text/html');
+          // Astro scopes component styles per page into <head>; sync
+          // them or swapped-in markup renders unstyled (ProfileCard
+          // photo square, left-aligned name).
+          document
+            .querySelectorAll('head style, head link[rel="stylesheet"]')
+            .forEach((el) => el.remove());
+          doc
+            .querySelectorAll('head style, head link[rel="stylesheet"]')
+            .forEach((el) =>
+              document.head.appendChild(document.importNode(el, true)),
+            );
           const take = (sel) => {
             const next = doc.querySelector(sel);
             const live = document.querySelector(sel);
