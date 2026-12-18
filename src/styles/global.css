@@ -88,6 +88,13 @@
     inset 0 1px 3px light-dark(rgb(22 22 26 / 0.14), rgb(0 0 0 / 0.45)),
     inset 0 -1px 0 var(--edge-highlight);
 
+  /* Flat-top hex tile for the floor/ceiling grids, used as a mask
+     over an accent-colored layer (an SVG background can't read
+     var(--accent), so the tile defines where lines are and the
+     layer underneath supplies the themed color). Hex radius 30px,
+     tile 90x52px, seamless: centers on a 45px/26px lattice. */
+  --grid-hex: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2790%27%20height%3D%2752%27%20viewBox%3D%270%200%2090%2052%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.25%27%3E%3Cpolygon%20points%3D%27-30%2C0.00%20-15%2C-25.98%2015%2C-25.98%2030%2C0.00%2015%2C25.98%20-15%2C25.98%27%2F%3E%3Cpolygon%20points%3D%2715%2C26.00%2030%2C0.02%2060%2C0.02%2075%2C26.00%2060%2C51.98%2030%2C51.98%27%2F%3E%3Cpolygon%20points%3D%2760%2C0.00%2075%2C-25.98%20105%2C-25.98%20120%2C0.00%20105%2C25.98%2075%2C25.98%27%2F%3E%3Cpolygon%20points%3D%27-30%2C52.00%20-15%2C26.02%2015%2C26.02%2030%2C52.00%2015%2C77.98%20-15%2C77.98%27%2F%3E%3Cpolygon%20points%3D%2760%2C52.00%2075%2C26.02%20105%2C26.02%20120%2C52.00%20105%2C77.98%2075%2C77.98%27%2F%3E%3Cpolygon%20points%3D%2715%2C-26.00%2030%2C-51.98%2060%2C-51.98%2075%2C-26.00%2060%2C-0.02%2030%2C-0.02%27%2F%3E%3Cpolygon%20points%3D%2715%2C78.00%2030%2C52.02%2060%2C52.02%2075%2C78.00%2060%2C103.98%2030%2C103.98%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+
   --measure: 68ch;
   --gutter: clamp(1rem, 5vw, 3rem);
 }
@@ -168,23 +175,28 @@ body::after {
   height: 200vh;
   z-index: -1;
   pointer-events: none;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      color-mix(in srgb, var(--accent) 55%, transparent) 0 1px,
-      transparent 1px 52px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--accent) 55%, transparent) 0 1px,
-      transparent 1px 52px
-    );
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
   transform: perspective(520px) rotateX(58deg);
   transform-origin: bottom center;
   /* Element top sits at -94vh; origin lands at 50vh + 325px. */
   perspective-origin: 50% calc(144vh + 325px);
-  mask-image: linear-gradient(to top, black 55%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, black 55%, transparent 100%);
+  /* Hex tile intersected with the horizon fade. */
+  mask-image:
+    var(--grid-hex),
+    linear-gradient(to top, black 55%, transparent 100%);
+  mask-size:
+    90px 52px,
+    100% 100%;
+  mask-repeat: repeat, no-repeat;
+  mask-composite: intersect;
+  -webkit-mask-image:
+    var(--grid-hex),
+    linear-gradient(to top, black 55%, transparent 100%);
+  -webkit-mask-size:
+    90px 52px,
+    100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
 }
 
 /* Ceiling grid: the floor's mirror. Fainter than the floor — the
@@ -200,27 +212,27 @@ html::before {
   height: 160vh;
   z-index: -1;
   pointer-events: none;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      color-mix(in srgb, var(--accent) 38%, transparent) 0 1px,
-      transparent 1px 52px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--accent) 38%, transparent) 0 1px,
-      transparent 1px 52px
-    );
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
   transform: perspective(520px) rotateX(-58deg);
   transform-origin: top center;
   /* Element top sits at -6vh; origin lands at 50vh - 325px. */
   perspective-origin: 50% calc(56vh - 325px);
-  mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 40%,
-    transparent 95%
-  );
+  mask-image:
+    var(--grid-hex),
+    linear-gradient(to bottom, black 40%, transparent 95%);
+  mask-size:
+    90px 52px,
+    100% 100%;
+  mask-repeat: repeat, no-repeat;
+  mask-composite: intersect;
+  -webkit-mask-image:
+    var(--grid-hex),
+    linear-gradient(to bottom, black 40%, transparent 95%);
+  -webkit-mask-size:
+    90px 52px,
+    100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
 }
 
 ::selection {
