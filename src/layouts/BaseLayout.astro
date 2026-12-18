@@ -66,6 +66,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
 
   <body>
+    <div class="bg" transition:persist="background" aria-hidden="true"><div class="bg-ceiling"></div></div>
     <Header />
     <main class="wrap">
       <slot />

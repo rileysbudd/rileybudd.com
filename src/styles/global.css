@@ -139,7 +139,7 @@ body {
 
 /* Static background layer: fixed to the viewport behind everything.
    Panels float over it as the page scrolls. */
-body::before {
+.bg::before {
   content: '';
   position: fixed;
   inset: 0;
@@ -178,7 +178,7 @@ a {
    the shared vanishing point, in opposite directions, which lands
    both vanishing points on 50svh. The planes are extra tall
    (200svh / 160svh) so their far edges reach toward the horizon. */
-body::after {
+.bg::after {
   content: '';
   position: fixed;
   left: -110%;
@@ -230,7 +230,7 @@ body::after {
    ceiling reads farther away and the wordmark/headings sit over it.
    Lives on html::before because both body pseudos are taken (glow,
    floor); same fixed, behind-everything stacking. */
-html::before {
+.bg-ceiling {
   content: '';
   position: fixed;
   left: -110%;
@@ -408,6 +408,13 @@ canvas {
   }
 }
 
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
 
 /* View transitions: no snapshot animation at all. Crossfading the
    root double-exposes the identical translucent grid/glow layers
