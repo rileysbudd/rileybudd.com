@@ -409,19 +409,13 @@ canvas {
 }
 
 
-/* View transitions: only <main> crossfades (transition:name in
-   BaseLayout). The root snapshot must not animate: it contains the
-   fixed grid/glow pseudo-elements, and crossfading old+new copies
-   of identical translucent lines double-exposes them into a bright
-   pulse on every navigation. */
+/* View transitions: no snapshot animation at all. Crossfading the
+   root double-exposes the identical translucent grid/glow layers
+   into a bright pulse, and crossfading <main> snapshots the glass
+   panels' backdrop-blur as solid cyan blocks (seen on Firefox
+   Android). Navigation is an instant DOM swap instead: no reload,
+   no white flash, dock persists, background never moves. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(page-content),
-  ::view-transition-new(page-content) {
-    animation: none;
-  }
 }
