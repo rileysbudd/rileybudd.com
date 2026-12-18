@@ -31,14 +31,15 @@
     0 8px 30px rgb(0 0 0 / 0.45)
   );
 
-  /* ControlPanel material: a translucent magenta overlay over a more
+  /* ControlPanel material: a translucent cyan overlay over a more
      opaque glass, a deeper shadow, and edge shading (lit top edge,
      shaded bottom) so the capsule has z-axis depth over the cards.
-     Magenta is the control/active color; cyan stays accent/highlight. */
+     Cyan is the panel material; magenta stays the active-state color
+     for the icons and toggle thumb inside it. */
   --glass-control:
     linear-gradient(
-      color-mix(in srgb, var(--accent-magenta) 11%, transparent),
-      color-mix(in srgb, var(--accent-magenta) 11%, transparent)
+      color-mix(in srgb, var(--accent-cyan) 11%, transparent),
+      color-mix(in srgb, var(--accent-cyan) 11%, transparent)
     ),
     color-mix(in srgb, var(--surface) 80%, transparent);
   --shadow-control: light-dark(
@@ -214,33 +215,20 @@ canvas {
     flex-direction: column;
     border-radius: 1.75rem;
     overflow: hidden;
-    /* Distinct material from ContentPanels: magenta-tinted, more
-       opaque, stronger blur, and border shading — lit top edge,
-       magenta-shaded bottom — over a deeper shadow, so it floats
-       above the cards instead of merging with them. */
+    /* Distinct material from ContentPanels: cyan-tinted, more
+       opaque, stronger blur, and no border — depth comes from the
+       shading alone: lit top edge, cyan-shaded bottom, deeper
+       shadow, so it floats above the cards instead of merging
+       with them. */
     background: var(--glass-control);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
     backdrop-filter: blur(18px) saturate(1.6);
-    border-color: color-mix(
-      in srgb,
-      var(--accent-magenta) 32%,
-      var(--rule)
-    );
-    border-top-color: color-mix(
-      in srgb,
-      var(--edge-highlight) 70%,
-      var(--accent-magenta)
-    );
-    border-bottom-color: color-mix(
-      in srgb,
-      var(--accent-magenta) 45%,
-      var(--rule)
-    );
+    border: none;
     box-shadow:
       var(--shadow-control),
       inset 0 1px 0 var(--edge-highlight),
       inset 0 -1px 0
-        color-mix(in srgb, var(--accent-magenta) 22%, transparent);
+        color-mix(in srgb, var(--accent-cyan) 22%, transparent);
   }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -252,11 +240,11 @@ canvas {
     }
 
     /* Keep the ControlPanel distinct without transparency: solid
-       magenta-tinted surface instead of plain --surface. */
+       cyan-tinted surface instead of plain --surface. */
     .control-panel {
       background: color-mix(
         in srgb,
-        var(--accent-magenta) 12%,
+        var(--accent-cyan) 12%,
         var(--surface)
       );
     }

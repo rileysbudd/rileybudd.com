@@ -263,17 +263,15 @@ const isActive = (href: string) =>
   }
 
   /* Integrated handle strip: part of the panel, not a separate tab.
-     A faintly darkened strip with a hairline under it, so the panel
-     reads as assembled chrome rather than one flat sheet. */
+     No divider line or strip shading — one continuous capsule, the
+     icon alone marks the handle. */
   #control-panel-handle {
     display: grid;
     place-items: center;
     height: 2rem;
     padding: 0;
     border: none;
-    border-bottom: 1px solid
-      color-mix(in srgb, var(--accent-magenta) 16%, transparent);
-    background: color-mix(in srgb, var(--fg) 4%, transparent);
+    background: none;
     color: var(--muted);
     cursor: pointer;
     transition: opacity 0.2s ease;
@@ -310,8 +308,8 @@ const isActive = (href: string) =>
   }
 
   /* Each nav button sits in a recessed well: darkened fill, inner
-     shadow, lit bottom lip. The active page's well takes a magenta
-     tint to match its icon. */
+     shadow, lit bottom lip. The active page's well takes a deeper
+     cyan tint; its icon stays magenta, the active-state color. */
   nav a {
     display: grid;
     place-items: center;
@@ -337,7 +335,7 @@ const isActive = (href: string) =>
     color: var(--accent-magenta);
     background: color-mix(
       in srgb,
-      var(--accent-magenta) 16%,
+      var(--accent-cyan) 18%,
       transparent
     );
   }
