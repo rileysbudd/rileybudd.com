@@ -191,11 +191,14 @@ body::after {
   /* Hex tile intersected with a radial distance fade centered
      on the viewer at the near edge, front and center: full
      brightness nearby, dissolving with distance in the plane
-     in every direction — horizon, sides, and corners alike. */
+     in every direction — horizon, sides, and corners alike.
+     Radius is min(svh, vw) based so the pool scales with aspect
+     ratio: on portrait screens the vw term wins and the pool
+     tightens instead of washing over the whole frame. */
   mask-image:
     var(--grid-pattern),
     radial-gradient(
-      circle 160svh at 50% 100%,
+      circle min(160svh, 190vw) at 50% 100%,
       black 40%,
       transparent 94%
     );
@@ -207,7 +210,7 @@ body::after {
   -webkit-mask-image:
     var(--grid-pattern),
     radial-gradient(
-      circle 160svh at 50% 100%,
+      circle min(160svh, 190vw) at 50% 100%,
       black 40%,
       transparent 94%
     );
@@ -239,7 +242,7 @@ html::before {
   mask-image:
     var(--grid-pattern),
     radial-gradient(
-      circle 132svh at 50% 0%,
+      circle min(132svh, 158vw) at 50% 0%,
       black 36%,
       transparent 92%
     );
@@ -251,7 +254,7 @@ html::before {
   -webkit-mask-image:
     var(--grid-pattern),
     radial-gradient(
-      circle 132svh at 50% 0%,
+      circle min(132svh, 158vw) at 50% 0%,
       black 36%,
       transparent 92%
     );
