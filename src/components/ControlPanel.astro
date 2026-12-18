@@ -42,7 +42,7 @@ const isActive = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
 
-<div class="dock" transition:persist="control-panel">
+<div class="dock">
   <div class="control-panel">
     <button
       id="control-panel-handle"
@@ -92,16 +92,17 @@ const isActive = (href: string) =>
 </div>
 
 <script>
-  // --- Show/hide -----------------------------------------------------
-  // State lives on <html data-control-panel>, set before first paint by
-  // the inline script in BaseLayout, persisted in localStorage.
-  const handle = document.getElementById('control-panel-handle');
-  const navRow = document.getElementById('control-panel-nav');
-
+  // The dock is re-rendered on every view-transition swap (persisting
+  // it made Firefox Android flash cyan blocks from the backdrop-blur
+  // stack), so init runs on astro:page-load — first load and every
+  // navigation — and binds to the fresh elements each time. The
+  // scroll listener is registered once and queries the live dock.
   const isHidden = () =>
     document.documentElement.dataset.controlPanel === 'hidden';
 
   const syncPanel = () => {
+    const handle = document.getElementById('control-panel-handle');
+    const navRow = document.getElementById('control-panel-nav');
     const hidden = isHidden();
     handle?.setAttribute('aria-expanded', String(!hidden));
     handle?.setAttribute(
@@ -111,43 +112,38 @@ const isActive = (href: string) =>
     if (navRow) navRow.inert = hidden;
   };
 
-  const dock = document.querySelector('.dock');
+  const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const effectiveTheme = () =>
+    document.documentElement.dataset.theme ??
+    (darkScheme.matches ? 'dark' : 'light');
 
-  handle?.addEventListener('click', () => {
-    if (dock?.dataset.autoHidden === 'true') {
-      dock.dataset.autoHidden = 'false';
-      return;
-    }
-    if (isHidden()) {
-      delete document.documentElement.dataset.controlPanel;
-      localStorage.setItem('control-panel', 'shown');
-    } else {
-      document.documentElement.dataset.controlPanel = 'hidden';
-      localStorage.setItem('control-panel', 'hidden');
-    }
-    syncPanel();
-  });
+  const syncThemeToggle = () => {
+    const theme = effectiveTheme();
+    document
+      .querySelectorAll('.theme-toggle [data-theme-choice]')
+      .forEach((button) =>
+        button.setAttribute(
+          'aria-pressed',
+          String(button.dataset.themeChoice === theme),
+        ),
+      );
+  };
+  darkScheme.addEventListener('change', syncThemeToggle);
 
-  // --- Scroll auto-hide ----------------------------------------------
-  // Like the X app's bottom bar: hide while scrolling down through
-  // content, reappear on scroll up. Small deltas are ignored so the
-  // panel doesn't flicker, and it always shows near the top.
+  // Scroll auto-hide: hide scrolling down, show scrolling up / at
+  // top / at page bottom. Accumulate distance per direction so
+  // jitter and mobile chrome resizes don't flip the state.
   let lastScrollY = window.scrollY;
   let accumulated = 0;
   let ticking = false;
-
-  // The panel is always visible when the bottom of the page is on
-  // screen — including pages too short to scroll at all.
   const atPageBottom = () =>
     window.scrollY + window.innerHeight >=
     document.documentElement.scrollHeight - 8;
-
   const onScroll = () => {
+    const dock = document.querySelector('.dock');
     const y = window.scrollY;
     const delta = y - lastScrollY;
     lastScrollY = y;
-    // Accumulate distance in one direction; reversing resets, so
-    // jitter and mobile browser-chrome resizes don't flip the state.
     if (Math.sign(delta) !== Math.sign(accumulated)) accumulated = 0;
     accumulated += delta;
     if (dock) {
@@ -164,9 +160,6 @@ const isActive = (href: string) =>
     }
     ticking = false;
   };
-
-  if (atPageBottom() && dock) dock.dataset.autoHidden = 'false';
-
   window.addEventListener(
     'scroll',
     () => {
@@ -178,85 +171,41 @@ const isActive = (href: string) =>
     { passive: true },
   );
 
-  syncPanel();
-
-  // --- Theme toggle --------------------------------------------------
-  // Segmented control: both options visible, the effective theme
-  // highlighted. Before any choice is stored it reflects the OS
-  // preference; clicking stores an explicit preference, which then
-  // wins. There is deliberately no reset-to-OS state.
-  //
-  // The thumb position and active icon color are pure CSS, keyed off
-  // <html data-theme> and prefers-color-scheme (see the styles below),
-  // so the toggle already shows the effective theme at first paint.
-  // This script only keeps aria-pressed in sync; it must not be what
-  // positions the thumb, or the toggle renders as light until the
-  // script runs and then slides over.
-  const themeToggle = document.querySelector('.theme-toggle');
-  const themeButtons = themeToggle?.querySelectorAll('[data-theme-choice]');
-  const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-  const effectiveTheme = () =>
-    document.documentElement.dataset.theme ??
-    (darkScheme.matches ? 'dark' : 'light');
-
-  const syncThemeToggle = () => {
-    const theme = effectiveTheme();
-    themeButtons?.forEach((button) =>
-      button.setAttribute(
-        'aria-pressed',
-        String(button.dataset.themeChoice === theme),
-      ),
-    );
-  };
-
-  // With no stored choice the page follows the OS live (light-dark()
-  // tokens and the toggle's CSS both react on their own); keep
-  // aria-pressed following too.
-  darkScheme.addEventListener('change', syncThemeToggle);
-
-  themeButtons?.forEach((button) =>
-    button.addEventListener('click', () => {
-      const next = button.dataset.themeChoice;
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem('theme', next);
-      syncThemeToggle();
-    }),
-  );
-
-  syncThemeToggle();
-
-  // --- View transitions ----------------------------------------------
-  // The dock is transition:persist, so this script and its listeners
-  // survive navigation instead of re-initializing per page. What does
-  // not survive is per-page state rendered into the dock: the active
-  // nav icon (aria-current) is computed at build time for the page
-  // that first loaded. Recompute it from the URL after every swap,
-  // and reset scroll auto-hide so a new page starts with the dock up.
-  const syncNavCurrent = () => {
-    const current = window.location.pathname
-      .replace(/\.html$/, '')
-      .replace(/(.)\/$/, '$1');
-    const path = current === '/index' ? '/' : current;
-    document.querySelectorAll('.dock nav a').forEach((link) => {
-      const href = link.getAttribute('href');
-      const active =
-        href === '/'
-          ? path === '/'
-          : path === href || path.startsWith(href + '/');
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-  };
-
-  document.addEventListener('astro:page-load', () => {
-    syncNavCurrent();
-    syncPanel();
-    syncThemeToggle();
+  const initDock = () => {
+    const dock = document.querySelector('.dock');
+    const handle = document.getElementById('control-panel-handle');
     if (dock) dock.dataset.autoHidden = 'false';
     lastScrollY = window.scrollY;
     accumulated = 0;
-  });
+    handle?.addEventListener('click', () => {
+      if (dock?.dataset.autoHidden === 'true') {
+        dock.dataset.autoHidden = 'false';
+        return;
+      }
+      if (isHidden()) {
+        delete document.documentElement.dataset.controlPanel;
+        localStorage.setItem('control-panel', 'shown');
+      } else {
+        document.documentElement.dataset.controlPanel = 'hidden';
+        localStorage.setItem('control-panel', 'hidden');
+      }
+      syncPanel();
+    });
+    document
+      .querySelectorAll('.theme-toggle [data-theme-choice]')
+      .forEach((button) =>
+        button.addEventListener('click', () => {
+          const next = button.dataset.themeChoice;
+          document.documentElement.dataset.theme = next;
+          localStorage.setItem('theme', next);
+          syncThemeToggle();
+        }),
+      );
+    syncPanel();
+    syncThemeToggle();
+  };
+
+  document.addEventListener('astro:page-load', initDock);
 </script>
 
 <style>
