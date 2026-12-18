@@ -195,9 +195,9 @@ body::after {
   mask-image:
     var(--grid-pattern),
     radial-gradient(
-      ellipse 122vw 220svh at 50% 100%,
-      black 45%,
-      transparent 95%
+      circle 160svh at 50% 100%,
+      black 40%,
+      transparent 94%
     );
   mask-size:
     69.28px 120px,
@@ -207,9 +207,9 @@ body::after {
   -webkit-mask-image:
     var(--grid-pattern),
     radial-gradient(
-      ellipse 122vw 220svh at 50% 100%,
-      black 45%,
-      transparent 95%
+      circle 160svh at 50% 100%,
+      black 40%,
+      transparent 94%
     );
   -webkit-mask-size:
     69.28px 120px,
@@ -239,8 +239,8 @@ html::before {
   mask-image:
     var(--grid-pattern),
     radial-gradient(
-      ellipse 122vw 180svh at 50% 0%,
-      black 40%,
+      circle 132svh at 50% 0%,
+      black 36%,
       transparent 92%
     );
   mask-size:
@@ -251,8 +251,8 @@ html::before {
   -webkit-mask-image:
     var(--grid-pattern),
     radial-gradient(
-      ellipse 122vw 180svh at 50% 0%,
-      black 40%,
+      circle 132svh at 50% 0%,
+      black 36%,
       transparent 92%
     );
   -webkit-mask-size:
