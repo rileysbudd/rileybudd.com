@@ -355,6 +355,7 @@ const isActive = (href: string) =>
   .theme-toggle {
     position: relative;
     display: flex;
+    flex: none;
     padding: 3px;
     border: 1px solid var(--well-border);
     border-radius: 999px;
@@ -402,7 +403,13 @@ const isActive = (href: string) =>
     z-index: 1;
     display: grid;
     place-items: center;
-    padding: 0.3rem 0.55rem;
+    /* Explicit size, matching the nav wells' height: the dock now
+       shrink-wraps, so the toggle has no definite width to size
+       against, and the global svg max-width: 100% would collapse
+       the icons to nothing inside auto-sized buttons. */
+    width: 2.375rem;
+    height: 2rem;
+    padding: 0;
     border: none;
     background: none;
     color: var(--muted);
