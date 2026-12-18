@@ -21,12 +21,43 @@
   --rule: light-dark(#e3e3e0, #26262c);
 
   /* Glass shell shared by panels: translucent surface over a blurred
-     backdrop. Derived from --surface so light/dark follow automatically. */
+     backdrop. Derived from --surface so light/dark follow automatically.
+     ContentPanels use --glass as-is; the ControlPanel gets its own
+     variants below so it reads as a distinct object floating over the
+     content, not another card in the stack. */
   --glass: color-mix(in srgb, var(--surface) 70%, transparent);
   --shadow: light-dark(
     0 8px 30px rgb(22 22 26 / 0.08),
     0 8px 30px rgb(0 0 0 / 0.45)
   );
+
+  /* ControlPanel material: a translucent magenta overlay over a more
+     opaque glass, a deeper shadow, and edge shading (lit top edge,
+     shaded bottom) so the capsule has z-axis depth over the cards.
+     Magenta is the control/active color; cyan stays accent/highlight. */
+  --glass-control:
+    linear-gradient(
+      color-mix(in srgb, var(--accent-magenta) 11%, transparent),
+      color-mix(in srgb, var(--accent-magenta) 11%, transparent)
+    ),
+    color-mix(in srgb, var(--surface) 80%, transparent);
+  --shadow-control: light-dark(
+    0 16px 40px rgb(22 22 26 / 0.16),
+    0 16px 40px rgb(0 0 0 / 0.55)
+  );
+  --edge-highlight: light-dark(
+    rgb(255 255 255 / 0.65),
+    rgb(255 255 255 / 0.14)
+  );
+
+  /* Recessed wells inside the ControlPanel: buttons sit in shallow
+     depressions (darkened fill, inner top shadow, lit bottom lip)
+     rather than on the flat glass. */
+  --well: color-mix(in srgb, var(--fg) 7%, transparent);
+  --well-border: color-mix(in srgb, var(--fg) 9%, transparent);
+  --well-shadow:
+    inset 0 1px 3px light-dark(rgb(22 22 26 / 0.14), rgb(0 0 0 / 0.45)),
+    inset 0 -1px 0 var(--edge-highlight);
 
   --measure: 68ch;
   --gutter: clamp(1rem, 5vw, 3rem);
@@ -183,6 +214,33 @@ canvas {
     flex-direction: column;
     border-radius: 1.75rem;
     overflow: hidden;
+    /* Distinct material from ContentPanels: magenta-tinted, more
+       opaque, stronger blur, and border shading — lit top edge,
+       magenta-shaded bottom — over a deeper shadow, so it floats
+       above the cards instead of merging with them. */
+    background: var(--glass-control);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    border-color: color-mix(
+      in srgb,
+      var(--accent-magenta) 32%,
+      var(--rule)
+    );
+    border-top-color: color-mix(
+      in srgb,
+      var(--edge-highlight) 70%,
+      var(--accent-magenta)
+    );
+    border-bottom-color: color-mix(
+      in srgb,
+      var(--accent-magenta) 45%,
+      var(--rule)
+    );
+    box-shadow:
+      var(--shadow-control),
+      inset 0 1px 0 var(--edge-highlight),
+      inset 0 -1px 0
+        color-mix(in srgb, var(--accent-magenta) 22%, transparent);
   }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -191,6 +249,16 @@ canvas {
       background: var(--surface);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
+    }
+
+    /* Keep the ControlPanel distinct without transparency: solid
+       magenta-tinted surface instead of plain --surface. */
+    .control-panel {
+      background: color-mix(
+        in srgb,
+        var(--accent-magenta) 12%,
+        var(--surface)
+      );
     }
   }
 }
