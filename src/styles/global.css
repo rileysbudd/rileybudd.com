@@ -124,6 +124,12 @@
   box-sizing: border-box;
 }
 
+html {
+  /* Paint the canvas the page color so navigation never flashes
+     white between loads. */
+  background: var(--bg);
+}
+
 body {
   margin: 0;
   min-height: 100dvh;
@@ -416,13 +422,3 @@ canvas {
   pointer-events: none;
 }
 
-/* View transitions: no snapshot animation at all. Crossfading the
-   root double-exposes the identical translucent grid/glow layers
-   into a bright pulse, and crossfading <main> snapshots the glass
-   panels' backdrop-blur as solid cyan blocks (seen on Firefox
-   Android). Navigation is an instant DOM swap instead: no reload,
-   no white flash, dock persists, background never moves. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-}

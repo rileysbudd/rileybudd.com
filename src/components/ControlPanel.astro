@@ -92,11 +92,8 @@ const isActive = (href: string) =>
 </div>
 
 <script>
-  // The dock is re-rendered on every view-transition swap (persisting
-  // it made Firefox Android flash cyan blocks from the backdrop-blur
-  // stack), so init runs on astro:page-load — first load and every
-  // navigation — and binds to the fresh elements each time. The
-  // scroll listener is registered once and queries the live dock.
+  // Plain navigation: this script runs once per page load. The
+  // scroll listener queries the live dock each time.
   const isHidden = () =>
     document.documentElement.dataset.controlPanel === 'hidden';
 
@@ -205,7 +202,7 @@ const isActive = (href: string) =>
     syncThemeToggle();
   };
 
-  document.addEventListener('astro:page-load', initDock);
+  initDock();
 </script>
 
 <style>

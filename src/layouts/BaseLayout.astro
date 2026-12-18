@@ -6,7 +6,6 @@ import '@fontsource-variable/jetbrains-mono';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ControlPanel from '../components/ControlPanel.astro';
-import { ClientRouter } from 'astro:transitions';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 interface Props {
@@ -23,6 +22,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="generator" content={Astro.generator} />
 
     {/* Apply a stored theme choice before first paint, or the page
@@ -37,20 +37,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       }
     </script>
 
-    <ClientRouter fallback="none" />
 
-    {/* View transitions swap in a fresh <html> with no data-theme /
-        data-control-panel; carry the live values over or the theme
-        and panel state reset on every navigation. */}
-    <script is:inline>
-      document.addEventListener('astro:before-swap', (event) => {
-        const next = event.newDocument.documentElement;
-        const theme = document.documentElement.dataset.theme;
-        if (theme) next.dataset.theme = theme;
-        const panel = document.documentElement.dataset.controlPanel;
-        if (panel) next.dataset.controlPanel = panel;
-      });
-    </script>
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -66,7 +53,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
 
   <body>
-    <div class="bg" transition:persist="background" aria-hidden="true"><div class="bg-ceiling"></div></div>
+    <div class="bg" aria-hidden="true"><div class="bg-ceiling"></div></div>
     <Header />
     <main class="wrap">
       <slot />
