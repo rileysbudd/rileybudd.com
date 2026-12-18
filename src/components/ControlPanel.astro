@@ -42,7 +42,7 @@ const isActive = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
 
-<div class="dock">
+<div class="dock" transition:persist="control-panel">
   <div class="control-panel">
     <button
       id="control-panel-handle"
@@ -225,6 +225,38 @@ const isActive = (href: string) =>
   );
 
   syncThemeToggle();
+
+  // --- View transitions ----------------------------------------------
+  // The dock is transition:persist, so this script and its listeners
+  // survive navigation instead of re-initializing per page. What does
+  // not survive is per-page state rendered into the dock: the active
+  // nav icon (aria-current) is computed at build time for the page
+  // that first loaded. Recompute it from the URL after every swap,
+  // and reset scroll auto-hide so a new page starts with the dock up.
+  const syncNavCurrent = () => {
+    const current = window.location.pathname
+      .replace(/\.html$/, '')
+      .replace(/(.)\/$/, '$1');
+    const path = current === '/index' ? '/' : current;
+    document.querySelectorAll('.dock nav a').forEach((link) => {
+      const href = link.getAttribute('href');
+      const active =
+        href === '/'
+          ? path === '/'
+          : path === href || path.startsWith(href + '/');
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  document.addEventListener('astro:page-load', () => {
+    syncNavCurrent();
+    syncPanel();
+    syncThemeToggle();
+    if (dock) dock.dataset.autoHidden = 'false';
+    lastScrollY = window.scrollY;
+    accumulated = 0;
+  });
 </script>
 
 <style>

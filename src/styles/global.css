@@ -407,3 +407,13 @@ canvas {
     }
   }
 }
+
+
+/* View transitions: honor reduced-motion by making navigation
+   instant instead of crossfading. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
