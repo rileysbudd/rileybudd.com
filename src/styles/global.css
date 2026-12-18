@@ -155,7 +155,7 @@ body::after {
   left: -60%;
   right: -60%;
   bottom: -6%;
-  height: 72vh;
+  height: 80vh;
   z-index: -1;
   pointer-events: none;
   background:
