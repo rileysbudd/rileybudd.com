@@ -192,13 +192,13 @@ body::after {
      on the viewer at the near edge, front and center: full
      brightness nearby, dissolving with distance in the plane
      in every direction — horizon, sides, and corners alike.
-     Radius is min(svh, vw) based so the pool scales with aspect
-     ratio: on portrait screens the vw term wins and the pool
-     tightens instead of washing over the whole frame. */
+     Radius scales inversely with viewport aspect ratio (see
+     the aspect-ratio bands below): landscape fades faster,
+     portrait fades later. */
   mask-image:
     var(--grid-pattern),
     radial-gradient(
-      circle min(160svh, 190vw) at 50% 100%,
+      circle 145svh at 50% 100%,
       black 40%,
       transparent 94%
     );
@@ -210,7 +210,7 @@ body::after {
   -webkit-mask-image:
     var(--grid-pattern),
     radial-gradient(
-      circle min(160svh, 190vw) at 50% 100%,
+      circle 145svh at 50% 100%,
       black 40%,
       transparent 94%
     );
@@ -242,7 +242,7 @@ html::before {
   mask-image:
     var(--grid-pattern),
     radial-gradient(
-      circle min(132svh, 158vw) at 50% 0%,
+      circle 120svh at 50% 0%,
       black 36%,
       transparent 92%
     );
@@ -254,7 +254,7 @@ html::before {
   -webkit-mask-image:
     var(--grid-pattern),
     radial-gradient(
-      circle min(132svh, 158vw) at 50% 0%,
+      circle 120svh at 50% 0%,
       black 36%,
       transparent 92%
     );
@@ -263,6 +263,64 @@ html::before {
     100% 100%;
   -webkit-mask-repeat: repeat, no-repeat;
   -webkit-mask-composite: source-in;
+}
+
+/* Light-pool radius ~ constant / aspect-ratio, stepped because
+   CSS calc can't divide lengths yet. Wide landscape fades fast;
+   portrait fades late so the grid keeps presence on phones. */
+@media (min-aspect-ratio: 8/5) {
+  body::after {
+    mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 125svh at 50% 100%, black 40%, transparent 94%);
+    -webkit-mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 125svh at 50% 100%, black 40%, transparent 94%);
+  }
+  html::before {
+    mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 104svh at 50% 0%, black 36%, transparent 92%);
+    -webkit-mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 104svh at 50% 0%, black 36%, transparent 92%);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  body::after {
+    mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 175svh at 50% 100%, black 40%, transparent 94%);
+    -webkit-mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 175svh at 50% 100%, black 40%, transparent 94%);
+  }
+  html::before {
+    mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 145svh at 50% 0%, black 36%, transparent 92%);
+    -webkit-mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 145svh at 50% 0%, black 36%, transparent 92%);
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  body::after {
+    mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 205svh at 50% 100%, black 40%, transparent 94%);
+    -webkit-mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 205svh at 50% 100%, black 40%, transparent 94%);
+  }
+  html::before {
+    mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 170svh at 50% 0%, black 36%, transparent 92%);
+    -webkit-mask-image:
+      var(--grid-pattern),
+      radial-gradient(circle 170svh at 50% 0%, black 36%, transparent 92%);
+  }
 }
 
 ::selection {
