@@ -175,6 +175,42 @@ body::after {
   -webkit-mask-image: linear-gradient(to top, black 55%, transparent 100%);
 }
 
+/* Perspective ceiling grid: the floor's mirror, tilted back from the
+   top edge so content at the top of the screen also has a fixed
+   layer to parallax against. Shorter and fainter than the floor —
+   the ceiling reads farther away and the wordmark/headings sit over
+   it. Lives on html::before because both body pseudos are taken
+   (glow, floor); same fixed, behind-everything stacking. */
+html::before {
+  content: '';
+  position: fixed;
+  left: -60%;
+  right: -60%;
+  top: -6%;
+  height: 60vh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--accent) 38%, transparent) 0 1px,
+      transparent 1px 52px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--accent) 38%, transparent) 0 1px,
+      transparent 1px 52px
+    );
+  transform: perspective(520px) rotateX(-58deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 40%,
+    transparent 95%
+  );
+}
+
 ::selection {
   background: color-mix(in srgb, var(--accent-cyan) 35%, transparent);
 }
