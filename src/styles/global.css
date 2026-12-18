@@ -20,24 +20,44 @@
   --accent-magenta: light-dark(#c2187a, #e12699);
   --rule: light-dark(#e3e3e0, #26262c);
 
-  /* Glass shell shared by panels: translucent surface over a blurred
-     backdrop. Derived from --surface so light/dark follow automatically.
-     ContentPanels use --glass as-is; the ControlPanel gets its own
-     variants below so it reads as a distinct object floating over the
-     content, not another card in the stack. */
+  /* Panel materials. Both panel types share one depth language —
+     a surface shaded like a convex object lit from above (sheen
+     across the top, shaded underside), inset bevel bands, and a
+     layered cast shadow, borderless — and differ in color and
+     elevation: ContentPanels stay neutral and sit lower, the
+     ControlPanel is magenta-tinted, more opaque, and levitates
+     above them. Derived from --surface so light/dark follow. */
   --glass: color-mix(in srgb, var(--surface) 70%, transparent);
   --shadow: light-dark(
     0 8px 30px rgb(22 22 26 / 0.08),
     0 8px 30px rgb(0 0 0 / 0.45)
   );
+  --sheen: light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.1));
+  --shade: light-dark(rgb(22 22 26 / 0.08), rgb(0 0 0 / 0.3));
 
-  /* ControlPanel material: magenta-tinted glass with real z-axis
-     weight, not a flat card. The surface itself is shaded like a
-     convex object lit from above — sheen across the top, deepening
-     magenta toward the bottom — over a more opaque glass. The
+  /* ContentPanel material: neutral glass, same shading as the
+     ControlPanel. Gradient stops are fixed lengths, not percentages,
+     so the sheen and underside stay edge bands on tall cards
+     (ProfileCard) instead of washing over the whole surface. The
+     shadow is layered like the ControlPanel's but smaller and with
+     no colored cast, keeping it lower in the stack. */
+  --glass-content:
+    linear-gradient(
+      180deg,
+      var(--sheen),
+      transparent 64px,
+      transparent calc(100% - 64px),
+      var(--shade)
+    ),
+    var(--glass);
+  --shadow-content:
+    0 2px 6px light-dark(rgb(22 22 26 / 0.14), rgb(0 0 0 / 0.45)),
+    0 14px 36px light-dark(rgb(22 22 26 / 0.14), rgb(0 0 0 / 0.5));
+
+  /* ControlPanel material: magenta-tinted, more opaque, and the
      shadow stacks a tight contact shadow, a broad ambient one, and
      a magenta cast, so the capsule levitates over the cards. */
-  --sheen: light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.1));
+
   --glass-control:
     linear-gradient(
       180deg,
@@ -195,21 +215,39 @@ canvas {
   padding-inline: var(--gutter);
 }
 
-/* Panel system. ContentPanels hold content (essay cards, prose);
-   ControlPanels hold controls (navigation, theme toggle). Both share
-   the glass shell; they differ in shape. Component-scoped styles are
+/* Panel system. ContentPanels hold content (essay cards, profile
+   card, prose); ControlPanels hold controls (navigation, theme
+   toggle). Both share the depth treatment — borderless, inset bevel
+   bands (lit top, shaded underside) over a layered cast shadow —
+   parameterized by --panel-shadow / --panel-underside, which each
+   panel type sets along with its material. They differ in color,
+   opacity, blur, elevation, and shape. Component-scoped styles are
    unlayered and therefore win over these defaults. See AGENTS.md. */
 @layer components {
   .content-panel,
   .control-panel {
-    background: var(--glass);
-    -webkit-backdrop-filter: blur(14px) saturate(1.5);
-    backdrop-filter: blur(14px) saturate(1.5);
-    border: 1px solid var(--rule);
-    box-shadow: var(--shadow);
+    border: none;
+    box-shadow:
+      var(--panel-shadow),
+      inset 0 1px 0 var(--edge-highlight),
+      inset 0 12px 18px -10px var(--sheen),
+      inset 0 -14px 22px -10px var(--panel-underside),
+      inset 0 -1px 0 var(--panel-underside-edge);
   }
 
   .content-panel {
+    --panel-shadow: var(--shadow-content);
+    --panel-underside: light-dark(
+      rgb(22 22 26 / 0.16),
+      rgb(0 0 0 / 0.45)
+    );
+    --panel-underside-edge: light-dark(
+      rgb(22 22 26 / 0.12),
+      rgb(0 0 0 / 0.35)
+    );
+    background: var(--glass-content);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
     border-radius: 0.75rem;
   }
 
@@ -219,39 +257,48 @@ canvas {
      in the ControlPanel component; the shell lives here. Header and
      footer are ordinary in-flow page elements, not panels. */
   .control-panel {
+    --panel-shadow: var(--shadow-control);
+    --panel-underside: color-mix(
+      in srgb,
+      var(--accent-magenta) 38%,
+      transparent
+    );
+    --panel-underside-edge: color-mix(
+      in srgb,
+      var(--accent-magenta) 30%,
+      transparent
+    );
     display: flex;
     flex-direction: column;
     border-radius: 1.75rem;
     overflow: hidden;
-    /* Distinct material from ContentPanels: magenta-tinted, more
-       opaque, stronger blur, and no border — depth comes from the
-       shading alone. Inset bands bevel the capsule (lit top,
-       magenta-shaded underside) over the layered cast shadow. */
     background: var(--glass-control);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
     backdrop-filter: blur(18px) saturate(1.6);
-    border: none;
-    box-shadow:
-      var(--shadow-control),
-      inset 0 1px 0 var(--edge-highlight),
-      inset 0 12px 18px -10px var(--sheen),
-      inset 0 -14px 22px -10px
-        color-mix(in srgb, var(--accent-magenta) 38%, transparent),
-      inset 0 -1px 0
-        color-mix(in srgb, var(--accent-magenta) 30%, transparent);
   }
 
   @media (prefers-reduced-transparency: reduce) {
     .content-panel,
     .control-panel {
-      background: var(--surface);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
-    /* Keep the ControlPanel distinct without transparency: solid
-       magenta-tinted surface, keeping the top sheen and shaded
-       underside so the depth shading survives without glass. */
+    /* Keep the depth shading without transparency: sheen and shaded
+       underside over a solid surface, neutral for content and
+       magenta-tinted for controls. */
+    .content-panel {
+      background:
+        linear-gradient(
+          180deg,
+          var(--sheen),
+          transparent 64px,
+          transparent calc(100% - 64px),
+          var(--shade)
+        ),
+        var(--surface);
+    }
+
     .control-panel {
       background:
         linear-gradient(
