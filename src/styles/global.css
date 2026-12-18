@@ -15,9 +15,13 @@
   --muted: light-dark(#63636b, #9a9aa4);
   /* The accent is the cyan. Light variant deepened for legibility
      on the light background; dark is the original bright. */
-  --accent: light-dark(#0a9db8, #10defa);
-  --accent-cyan: light-dark(#0a9db8, #10defa);
+  --accent: light-dark(#06738c, #10defa);
+  --accent-cyan: light-dark(#06738c, #10defa);
   --accent-magenta: light-dark(#c2187a, #e12699);
+  /* ControlPanel material magenta: muted in light mode so the dock
+     doesn't out-shout the pale page; active-state magenta (icons,
+     toggle thumb) keeps the full-strength token above. */
+  --control-magenta: light-dark(#c05a8e, #e12699);
   --rule: light-dark(#e3e3e0, #26262c);
 
   /* Panel materials. Both panel types share one depth language —
@@ -63,17 +67,17 @@
       180deg,
       var(--sheen),
       transparent 42%,
-      color-mix(in srgb, var(--accent-magenta) 13%, transparent)
+      color-mix(in srgb, var(--control-magenta) 13%, transparent)
     ),
     linear-gradient(
-      color-mix(in srgb, var(--accent-magenta) 9%, transparent),
-      color-mix(in srgb, var(--accent-magenta) 9%, transparent)
+      color-mix(in srgb, var(--control-magenta) 9%, transparent),
+      color-mix(in srgb, var(--control-magenta) 9%, transparent)
     ),
     color-mix(in srgb, var(--surface) 80%, transparent);
   --shadow-control:
     0 2px 6px light-dark(rgb(22 22 26 / 0.18), rgb(0 0 0 / 0.5)),
     0 18px 44px light-dark(rgb(22 22 26 / 0.2), rgb(0 0 0 / 0.55)),
-    0 12px 32px color-mix(in srgb, var(--accent-magenta) 26%, transparent);
+    0 12px 32px color-mix(in srgb, var(--control-magenta) 26%, transparent);
   --edge-highlight: light-dark(
     rgb(255 255 255 / 0.65),
     rgb(255 255 255 / 0.14)
@@ -352,12 +356,12 @@ canvas {
     --panel-shadow: var(--shadow-control);
     --panel-underside: color-mix(
       in srgb,
-      var(--accent-magenta) 38%,
+      var(--control-magenta) 38%,
       transparent
     );
     --panel-underside-edge: color-mix(
       in srgb,
-      var(--accent-magenta) 30%,
+      var(--control-magenta) 30%,
       transparent
     );
     display: flex;
@@ -397,9 +401,9 @@ canvas {
           180deg,
           var(--sheen),
           transparent 42%,
-          color-mix(in srgb, var(--accent-magenta) 13%, transparent)
+          color-mix(in srgb, var(--control-magenta) 13%, transparent)
         ),
-        color-mix(in srgb, var(--accent-magenta) 12%, var(--surface));
+        color-mix(in srgb, var(--control-magenta) 12%, var(--surface));
     }
   }
 }
