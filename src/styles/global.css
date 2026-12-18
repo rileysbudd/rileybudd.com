@@ -409,11 +409,19 @@ canvas {
 }
 
 
-/* View transitions: honor reduced-motion by making navigation
-   instant instead of crossfading. */
+/* View transitions: only <main> crossfades (transition:name in
+   BaseLayout). The root snapshot must not animate: it contains the
+   fixed grid/glow pseudo-elements, and crossfading old+new copies
+   of identical translucent lines double-exposes them into a bright
+   pulse on every navigation. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
     animation: none;
   }
 }
