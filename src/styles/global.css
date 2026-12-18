@@ -160,12 +160,12 @@ a {
 
    Both grids vanish to the SAME point: screen center (50vw, 50svh).
    A tilted plane's depth lines converge to a vanishing point offset
-   from the transform-origin by f * cot(tilt) = 520px * cot(58deg)
-   = 325px, above the origin for the floor and below it for the
+   from the transform-origin by f * cot(tilt) = 900px * cot(58deg)
+   = 562px, above the origin for the floor and below it for the
    ceiling. (The perspective() function takes its origin from
    transform-origin; the perspective-origin property only applies
    to the perspective property on a parent, so it does nothing
-   here.) So each plane's transform-origin is pushed 325px past
+   here.) So each plane's transform-origin is pushed 562px past
    the shared vanishing point, in opposite directions, which lands
    both vanishing points on 50svh. The planes are extra tall
    (200svh / 160svh) so their far edges reach toward the horizon. */
@@ -179,10 +179,10 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background: color-mix(in srgb, var(--accent) 50%, transparent);
-  transform: perspective(520px) rotateX(58deg);
-  /* Element top sits at -94svh; origin lands at 50svh + 325px,
+  transform: perspective(900px) rotateX(58deg);
+  /* Element top sits at -94svh; origin lands at 50svh + 562px,
      putting the vanishing point at screen center. */
-  transform-origin: 50% calc(144svh + 325px);
+  transform-origin: 50% calc(144svh + 562px);
   /* Hex tile intersected with the horizon and side fades. */
   mask-image:
     var(--grid-pattern),
@@ -220,10 +220,10 @@ html::before {
   z-index: -1;
   pointer-events: none;
   background: color-mix(in srgb, var(--accent) 34%, transparent);
-  transform: perspective(520px) rotateX(-58deg);
-  /* Element top sits at -6svh; origin lands at 50svh - 325px,
+  transform: perspective(900px) rotateX(-58deg);
+  /* Element top sits at -6svh; origin lands at 50svh - 562px,
      putting the vanishing point at screen center. */
-  transform-origin: 50% calc(56svh - 325px);
+  transform-origin: 50% calc(56svh - 562px);
   mask-image:
     var(--grid-pattern),
     linear-gradient(to bottom, black 34%, transparent 95%),
