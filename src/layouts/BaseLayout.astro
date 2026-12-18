@@ -60,6 +60,75 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <Footer />
     <ControlPanel />
+    {/* Mini-router: intercept internal links, fetch the next page,
+        swap header/main/footer/dock, pushState. No View Transition
+        snapshot (Chrome composites the grid/glass stack into cyan
+        blocks) and no full navigation (no loading bar, background
+        never repaints). Falls back to plain navigation on any
+        failure, modifier click, external or hash-only link. */}
+    <script is:inline>
+      (() => {
+        const cache = new Map();
+        const fetchPage = (url) => {
+          if (!cache.has(url)) {
+            cache.set(
+              url,
+              fetch(url, { headers: { Accept: 'text/html' } }).then((r) => {
+                if (!r.ok) throw new Error(r.status);
+                return r.text();
+              }),
+            );
+          }
+          return cache.get(url);
+        };
+        const swap = (html, url, push) => {
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const take = (sel) => {
+            const next = doc.querySelector(sel);
+            const live = document.querySelector(sel);
+            if (next && live) live.replaceWith(document.importNode(next, true));
+          };
+          take('header');
+          take('main');
+          take('footer');
+          take('.dock');
+          document.title = doc.title;
+          if (push) history.pushState(null, '', url);
+          window.scrollTo(0, 0);
+          window.__initDock?.();
+        };
+        const go = async (url, push = true) => {
+          try {
+            swap(await fetchPage(url), url, push);
+          } catch {
+            location.href = url;
+          }
+        };
+        const internal = (a) => {
+          if (!a || a.target === '_blank' || a.hasAttribute('download')) return null;
+          const url = new URL(a.href, location.href);
+          if (url.origin !== location.origin) return null;
+          if (url.pathname === location.pathname && url.hash) return null;
+          return url.pathname + url.search;
+        };
+        document.addEventListener('click', (e) => {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const url = internal(e.target.closest('a'));
+          if (!url) return;
+          e.preventDefault();
+          if (url !== location.pathname + location.search) go(url);
+        });
+        const prefetch = (e) => {
+          const url = internal(e.target.closest?.('a'));
+          if (url) fetchPage(url).catch(() => cache.delete(url));
+        };
+        document.addEventListener('pointerover', prefetch);
+        document.addEventListener('touchstart', prefetch, { passive: true });
+        window.addEventListener('popstate', () =>
+          go(location.pathname + location.search, false),
+        );
+      })();
+    </script>
   </body>
 </html>
 
