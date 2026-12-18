@@ -37,7 +37,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       }
     </script>
 
-    <ClientRouter />
+    <ClientRouter fallback="none" />
 
     {/* View transitions swap in a fresh <html> with no data-theme /
         data-control-panel; carry the live values over or the theme
