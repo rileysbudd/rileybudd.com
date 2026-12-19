@@ -139,7 +139,7 @@ body {
   font-family: var(--font-serif);
   /* Garamond has a small x-height; bump size so body text reads
      at the same optical size as the old sans. */
-  font-size: 1.1875rem;
+  font-size: 1.25rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
