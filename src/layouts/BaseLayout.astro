@@ -81,7 +81,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           }
           return cache.get(url);
         };
-        const swap = (html, url, push) => {
+        history.scrollRestoration = 'manual';
+        const swap = (html, url, push, scrollY = 0) => {
           const doc = new DOMParser().parseFromString(html, 'text/html');
           // Astro scopes component styles per page into <head>; sync
           // them or swapped-in markup renders unstyled (ProfileCard
@@ -104,13 +105,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           take('footer');
           take('.dock');
           document.title = doc.title;
-          if (push) history.pushState(null, '', url);
-          window.scrollTo(0, 0);
+          if (push) {
+            history.replaceState({ scrollY: window.scrollY }, '');
+            history.pushState({ scrollY: 0 }, '', url);
+          }
+          window.scrollTo(0, scrollY);
           window.__initDock?.();
+          // Extension point: any component with client JS listens
+          // for page:load and (re)initializes against the swapped
+          // DOM. Scripts inside swapped markup never execute.
+          document.dispatchEvent(new CustomEvent('page:load'));
         };
-        const go = async (url, push = true) => {
+        const go = async (url, push = true, scrollY = 0) => {
           try {
-            swap(await fetchPage(url), url, push);
+            swap(await fetchPage(url), url, push, scrollY);
           } catch {
             location.href = url;
           }
@@ -135,9 +143,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         };
         document.addEventListener('pointerover', prefetch);
         document.addEventListener('touchstart', prefetch, { passive: true });
-        window.addEventListener('popstate', () =>
-          go(location.pathname + location.search, false),
+        window.addEventListener('popstate', (e) =>
+          go(location.pathname + location.search, false, e.state?.scrollY ?? 0),
         );
+        document.dispatchEvent(new CustomEvent('page:load'));
       })();
     </script>
   </body>
