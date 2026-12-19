@@ -87,14 +87,37 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           // Astro scopes component styles per page into <head>; sync
           // them or swapped-in markup renders unstyled (ProfileCard
           // photo square, left-aligned name).
+          // Keep stylesheet links already present (same href):
+          // removing and re-adding collapses layout until the CSS
+          // reloads, which clamps scroll restoration to the top.
+          const liveHrefs = new Set(
+            [...document.querySelectorAll('head link[rel="stylesheet"]')].map(
+              (el) => el.getAttribute('href'),
+            ),
+          );
+          const nextHrefs = new Set(
+            [...doc.querySelectorAll('head link[rel="stylesheet"]')].map((el) =>
+              el.getAttribute('href'),
+            ),
+          );
           document
-            .querySelectorAll('head style, head link[rel="stylesheet"]')
+            .querySelectorAll('head style')
             .forEach((el) => el.remove());
+          document
+            .querySelectorAll('head link[rel="stylesheet"]')
+            .forEach((el) => {
+              if (!nextHrefs.has(el.getAttribute('href'))) el.remove();
+            });
           doc
             .querySelectorAll('head style, head link[rel="stylesheet"]')
-            .forEach((el) =>
-              document.head.appendChild(document.importNode(el, true)),
-            );
+            .forEach((el) => {
+              if (
+                el.tagName === 'LINK' &&
+                liveHrefs.has(el.getAttribute('href'))
+              )
+                return;
+              document.head.appendChild(document.importNode(el, true));
+            });
           const take = (sel) => {
             const next = doc.querySelector(sel);
             const live = document.querySelector(sel);
@@ -110,6 +133,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             history.pushState({ scrollY: 0 }, '', url);
           }
           window.scrollTo(0, scrollY);
+          requestAnimationFrame(() => window.scrollTo(0, scrollY));
           window.__initDock?.();
           // Extension point: any component with client JS listens
           // for page:load and (re)initializes against the swapped
