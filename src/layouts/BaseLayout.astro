@@ -82,7 +82,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           return cache.get(url);
         };
         history.scrollRestoration = 'manual';
-        const swap = (html, url, push, scrollY = 0) => {
+        const swap = (html, url, push, scrollY = 0, fromScrollY = 0) => {
           const doc = new DOMParser().parseFromString(html, 'text/html');
           // Astro scopes component styles per page into <head>; sync
           // them or swapped-in markup renders unstyled (ProfileCard
@@ -129,7 +129,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           take('.dock');
           document.title = doc.title;
           if (push) {
-            history.replaceState({ scrollY: window.scrollY }, '');
+            history.replaceState({ scrollY: fromScrollY }, '');
             history.pushState({ scrollY: 0 }, '', url);
           }
           window.scrollTo(0, scrollY);
@@ -141,8 +141,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           document.dispatchEvent(new CustomEvent('page:load'));
         };
         const go = async (url, push = true, scrollY = 0) => {
+          // Capture before the swap: replacing <main> changes page
+          // height and the browser clamps scrollY, so reading it
+          // inside swap() saves the clamped value, not the depth.
+          const fromScrollY = window.scrollY;
           try {
-            swap(await fetchPage(url), url, push, scrollY);
+            swap(await fetchPage(url), url, push, scrollY, fromScrollY);
           } catch {
             location.href = url;
           }
