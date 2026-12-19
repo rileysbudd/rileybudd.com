@@ -82,6 +82,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           return cache.get(url);
         };
         history.scrollRestoration = 'manual';
+        let suppressSaveUntil = 0;
         const swap = (html, url, push, scrollY = 0, fromScrollY = 0) => {
           const doc = new DOMParser().parseFromString(html, 'text/html');
           // Astro scopes component styles per page into <head>; sync
@@ -132,8 +133,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             history.replaceState({ scrollY: fromScrollY }, '');
             history.pushState({ scrollY: 0 }, '', url);
           }
-          window.scrollTo(0, scrollY);
-          requestAnimationFrame(() => window.scrollTo(0, scrollY));
+          // Restore over several frames: swapped-in layout (fonts,
+          // charts) may not reach full height immediately, and an
+          // early scrollTo clamps. Suppress depth-saving meanwhile
+          // so the clamped position never overwrites the saved one.
+          suppressSaveUntil = Date.now() + 600;
+          const restore = () => window.scrollTo(0, scrollY);
+          restore();
+          requestAnimationFrame(restore);
+          setTimeout(restore, 120);
+          setTimeout(restore, 350);
           window.__initDock?.();
           // Extension point: any component with client JS listens
           // for page:load and (re)initializes against the swapped
@@ -183,6 +192,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             scrollTick = true;
             requestAnimationFrame(() => {
               scrollTick = false;
+              if (Date.now() < suppressSaveUntil) return;
               history.replaceState({ scrollY: window.scrollY }, '');
             });
           },
