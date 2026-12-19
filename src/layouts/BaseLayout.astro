@@ -171,6 +171,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         };
         document.addEventListener('pointerover', prefetch);
         document.addEventListener('touchstart', prefetch, { passive: true });
+        // Keep the current history entry's saved depth continuously
+        // up to date, so forward restores depth too, not just back
+        // (popstate fires after the entry changes, too late to save
+        // the position of the page being left).
+        let scrollTick = false;
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (scrollTick) return;
+            scrollTick = true;
+            requestAnimationFrame(() => {
+              scrollTick = false;
+              history.replaceState({ scrollY: window.scrollY }, '');
+            });
+          },
+          { passive: true },
+        );
         window.addEventListener('popstate', (e) =>
           go(location.pathname + location.search, false, e.state?.scrollY ?? 0),
         );
