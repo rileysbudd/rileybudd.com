@@ -82,10 +82,7 @@ const {
     aspect-ratio: 16 / 10;
     min-height: 280px;
     overflow: hidden;
-    /* Dark stage in both themes: the scene's additive cyan/magenta
-       washes out on a light card. */
-    background:
-      radial-gradient(120% 90% at 50% 0%, #12222e 0%, #0a1118 55%, #070b10 100%);
+    background: transparent;
   }
   .stage :global(canvas) {
     display: block;
@@ -95,6 +92,11 @@ const {
   .sim-card {
     overflow: hidden;
     padding: 0;
+    /* The sim card stays dark in both site themes: the scene's
+       additive cyan/magenta washes out on a light card. */
+    background:
+      radial-gradient(120% 60% at 50% 0%, #12222e 0%, #0a1118 55%, #070b10 100%);
+    color: #d7eef7;
   }
   .control-bar {
     display: flex;
@@ -691,10 +693,7 @@ const {
         });
         g.stroke();
       }
-      const dark = document.documentElement.dataset.theme === 'dark' ||
-        (!document.documentElement.dataset.theme &&
-          matchMedia('(prefers-color-scheme: dark)').matches);
-      g.strokeStyle = dark ? '#ffffff' : '#334155';
+      g.strokeStyle = '#ffffff';
       g.lineWidth = 2;
       g.beginPath();
       sim.history.forEach((pt, i) => {
@@ -708,7 +707,7 @@ const {
       g.fillText('DEMAND', 8, 14);
       g.fillStyle = '#10defa';
       g.fillText('GENERATOR', 70, 14);
-      g.fillStyle = dark ? '#ffffff' : '#334155';
+      g.fillStyle = '#ffffff';
       g.fillText('CHARGE', 150, 14);
     }
 
