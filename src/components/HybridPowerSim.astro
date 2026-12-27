@@ -703,7 +703,7 @@ const {
     // ---- trace graph --------------------------------------------------
     function drawTrace() {
       const dpr = Math.min(devicePixelRatio, 2);
-      const w = trace.clientWidth, h = 90;
+      const w = trace.clientWidth, h = 118;
       if (trace.width !== w * dpr) {
         trace.width = w * dpr;
         trace.height = h * dpr;
@@ -712,7 +712,7 @@ const {
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
       const maxKw = 950, minKw = -500;
-      const y = (kw) => h - 6 - ((kw - minKw) / (maxKw - minKw)) * (h - 16);
+      const y = (kw) => h - 6 - ((kw - minKw) / (maxKw - minKw)) * (h - 40);
       g.strokeStyle = 'rgb(140 190 210 / 0.25)';
       g.beginPath();
       g.moveTo(0, y(genRated));
