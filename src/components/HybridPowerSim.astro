@@ -127,8 +127,9 @@ const {
     border: 0;
     border-radius: 999px;
     background: transparent;
-    color: rgb(255 255 255 / 0.75);
+    color: rgb(180 220 235 / 0.6);
     cursor: pointer;
+    transition: color 0.2s ease;
   }
   .view-toggle button svg { width: 1.05rem; height: 1.05rem; }
   .view-toggle button[aria-pressed='true'] {
@@ -215,8 +216,8 @@ const {
   }
   @media (max-width: 640px) {
     .stage {
-      aspect-ratio: 4 / 5;
-      min-height: 420px;
+      aspect-ratio: 1 / 1;
+      min-height: 340px;
     }
     .readouts {
       grid-template-columns: repeat(2, 1fr);
