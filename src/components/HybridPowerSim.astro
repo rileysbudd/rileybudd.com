@@ -485,8 +485,14 @@ const {
         new THREE.BufferGeometry().setFromPoints(outline), borderMat));
       // Chevron: outline of a > with transparent infill.
       const chevShape = new THREE.Shape();
-      chevShape.moveTo(-0.16, 0.2); chevShape.lineTo(0.14, 0);
-      chevShape.lineTo(-0.16, -0.2); chevShape.lineTo(-0.04, 0);
+      // Six-sided chevron: 3 pairs of parallel edges (outer V,
+      // inner V, end caps parallel to travel), fits the ribbon.
+      chevShape.moveTo(0.2, 0);
+      chevShape.lineTo(-0.05, 0.13);
+      chevShape.lineTo(-0.2, 0.13);
+      chevShape.lineTo(0.05, 0);
+      chevShape.lineTo(-0.2, -0.13);
+      chevShape.lineTo(-0.05, -0.13);
       chevShape.closePath();
       const chevGeo = new THREE.ShapeGeometry(chevShape);
       const chevrons = [];
@@ -506,7 +512,15 @@ const {
         chevrons.push(holder);
       }
       scene.add(group);
-      const path = { segs, total, chevrons, fillMat, borderMat, phase: 0 };
+      const sampleLens = [0];
+      for (let i = 1; i < samples.length; i++) {
+        sampleLens.push(sampleLens[i - 1] + Math.hypot(
+          samples[i][0] - samples[i - 1][0],
+          samples[i][1] - samples[i - 1][1]));
+      }
+      const path = { segs, total, samples, sampleLens,
+        sampleTotal: sampleLens[sampleLens.length - 1],
+        chevrons, fillMat, borderMat, phase: 0 };
       flowPaths.push(path);
       return path;
     };
@@ -523,13 +537,17 @@ const {
       path.fillMat.color.setHex(color);
       path.borderMat.color.setHex(color);
       path.chevrons.forEach((holder, i) => {
-        const d = ((path.phase + i / path.chevrons.length) % 1) * path.total;
-        const seg = path.segs.find((s) => d <= s.start + s.len) ||
-          path.segs[path.segs.length - 1];
-        const f = seg.len ? (d - seg.start) / seg.len : 0;
-        holder.position.x = seg.x1 + (seg.x2 - seg.x1) * f;
-        holder.position.z = seg.z1 + (seg.z2 - seg.z1) * f;
-        const ang = Math.atan2(seg.z2 - seg.z1, seg.x2 - seg.x1) +
+        const d = ((path.phase + i / path.chevrons.length) % 1) *
+          path.sampleTotal;
+        let j = path.sampleLens.findIndex((l) => l >= d);
+        if (j < 1) j = 1;
+        const l0 = path.sampleLens[j - 1], l1 = path.sampleLens[j];
+        const f = l1 > l0 ? (d - l0) / (l1 - l0) : 0;
+        const [x0, z0] = path.samples[j - 1];
+        const [x1, z1] = path.samples[j];
+        holder.position.x = x0 + (x1 - x0) * f;
+        holder.position.z = z0 + (z1 - z0) * f;
+        const ang = Math.atan2(z1 - z0, x1 - x0) +
           (dir < 0 ? Math.PI : 0);
         holder.rotation.z = -ang;
         holder.children.forEach((c) => c.material.color.setHex(color));
