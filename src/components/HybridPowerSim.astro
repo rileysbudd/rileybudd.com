@@ -417,7 +417,7 @@ const {
       const v = pts.map(([x, z]) => new THREE.Vector3(x, 0.03, z));
       const curve = new THREE.CatmullRomCurve3(v, false, 'catmullrom', 0.08);
       const tube = new THREE.Mesh(
-        new THREE.TubeGeometry(curve, 64, 0.035, 8),
+        new THREE.TubeGeometry(curve, 64, 0.075, 10),
         new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }));
       scene.add(tube);
     };
@@ -427,6 +427,25 @@ const {
     floorPath([[-0.72, 2.5], [1.25, 2.5]], CYAN);
     // Power electronics -> down -> turn into load.
     floorPath([[-1.7, 3.22], [-1.7, 4.18], [-1.62, 4.42], [-1.38, 4.5], [1.28, 4.5]], MAGENTA);
+
+    const arrowHead = (x, z, angle, color) => {
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(0.17, 0.42, 12),
+        new THREE.MeshBasicMaterial({ color }));
+      cone.position.set(x, 0.05, z);
+      cone.rotation.set(Math.PI / 2, 0, angle);
+      scene.add(cone);
+      return cone;
+    };
+    // Generator -> PE: down the left edge, then right into the box.
+    arrowHead(-3.9, 0.9, Math.PI, CYAN);
+    arrowHead(-3.05, 2.5, -Math.PI / 2, CYAN);
+    // PE -> load: down, then right into the orb.
+    arrowHead(-1.7, 3.85, Math.PI, MAGENTA);
+    arrowHead(0.2, 4.5, -Math.PI / 2, MAGENTA);
+    // PE <-> battery: chevrons travel with the actual power flow.
+    // Charging (batKw < 0): PE -> battery. Discharging: reverse.
+    const batArrows = [0, 1, 2].map(() => arrowHead(0, 2.5, -Math.PI / 2, CYAN));
 
     // Floor: hex-ish grid disc echoing the site background.
     const grid = new THREE.PolarGridHelper(6.4, 12, 6, 64, CYAN, 0x1d4b5c);
@@ -563,6 +582,17 @@ const {
       read.load.textContent = `${Math.round(load)} kW`;
       read.soc.textContent = `${Math.round(sim.soc * 100)}%`;
 
+      {
+        const dir = state.batKw > 5 ? -1 : 1;
+        const speed = Math.min(1, Math.abs(state.batKw) / 200);
+        batArrows.forEach((cone, i) => {
+          const phase = ((now * 0.00012 * (0.3 + speed) + i / 3) % 1 + 1) % 1;
+          cone.position.x = dir > 0 ? -0.55 + phase * 1.65 : 1.1 - phase * 1.65;
+          cone.rotation.z = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+          cone.material.color.setHex(state.batKw > 25 ? MAGENTA : CYAN);
+          cone.visible = Math.abs(state.batKw) > 5;
+        });
+      }
       renderer.render(scene, camera);
     }
     raf = requestAnimationFrame(frame);
