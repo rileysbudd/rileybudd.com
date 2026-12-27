@@ -488,8 +488,9 @@ const {
       const w = stage.clientWidth, h = stage.clientHeight;
       renderer.setSize(w, h);
       camera.aspect = w / h;
-      // Narrow screens: pull back so the whole system stays in frame.
-      camera.position.z = camera.aspect < 1.2 ? 15.5 : 11.5;
+      // Pull back as the stage narrows so the whole system (turbine
+      // intake to demand orb, ~11 units wide) stays in frame.
+      camera.position.z = Math.max(11.5, 17.5 / camera.aspect);
       camera.updateProjectionMatrix();
     };
     resize();
