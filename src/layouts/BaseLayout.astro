@@ -167,12 +167,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
               if (--pending === 0) dispatchLoad();
             };
             newScripts.forEach((el) => {
-              const script = document.createElement('script');
-              script.type = el.type || 'text/javascript';
-              script.src = el.getAttribute('src');
-              script.onload = done;
-              script.onerror = done;
-              document.head.appendChild(script);
+              // import() rather than appending a script tag: module
+              // scripts appended dynamically do not reliably execute
+              // (and their load event does not mean the module ran).
+              import(el.getAttribute('src')).then(done, done);
             });
           }
         };
