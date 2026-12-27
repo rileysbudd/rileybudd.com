@@ -110,18 +110,19 @@ const {
   .readouts {
     position: absolute;
     inset: 0.75rem 0.75rem auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    gap: 0.5rem 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    gap: 0.5rem;
     font-family: var(--font-mono);
     pointer-events: none;
     z-index: 2;
   }
   .readouts span {
     display: block;
-    font-size: 0.65rem;
-    letter-spacing: 0.14em;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
     color: rgb(180 220 235 / 0.75);
   }
   .readouts strong {
