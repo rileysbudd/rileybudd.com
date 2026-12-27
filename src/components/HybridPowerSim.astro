@@ -257,7 +257,8 @@ const {
     };
     placeCamera();
 
-    scene.add(new THREE.AmbientLight(0x8fb8cc, 1.1));
+    scene.add(new THREE.AmbientLight(0xbfe3f2, 1.7));
+    scene.add(new THREE.HemisphereLight(0xcfefff, 0x1a2430, 0.9));
     const key = new THREE.DirectionalLight(0xffffff, 2.2);
     key.position.set(4, 7, 6);
     scene.add(key);
@@ -271,14 +272,17 @@ const {
     const CYAN = 0x10defa;
     const MAGENTA = 0xe12699;
     const glass = new THREE.MeshPhysicalMaterial({
-      color: 0x9fd8e8, transparent: true, opacity: 0.22,
-      roughness: 0.15, metalness: 0.1, side: THREE.DoubleSide,
+      color: 0x9fd8e8, transparent: true, opacity: 0.3,
+      roughness: 0.15, metalness: 0.05, side: THREE.DoubleSide,
+      emissive: 0x0d3442, emissiveIntensity: 0.55,
     });
     const metal = new THREE.MeshStandardMaterial({
-      color: 0x5a6b7a, roughness: 0.35, metalness: 0.85,
+      color: 0x9db4c4, roughness: 0.4, metalness: 0.25,
+      emissive: 0x16222c, emissiveIntensity: 0.5,
     });
     const darkMetal = new THREE.MeshStandardMaterial({
-      color: 0x2c3644, roughness: 0.45, metalness: 0.8,
+      color: 0x54687c, roughness: 0.45, metalness: 0.25,
+      emissive: 0x101a24, emissiveIntensity: 0.5,
     });
     const glowCyan = new THREE.MeshBasicMaterial({ color: CYAN });
     const glowMagenta = new THREE.MeshBasicMaterial({ color: MAGENTA });
