@@ -681,6 +681,7 @@ const {
       const series = [
         ['load', '#e12699'],
         ['gen', '#10defa'],
+        ['bat', '#ffffff'],
       ];
       for (const [keyName, color] of series) {
         g.strokeStyle = color;
@@ -693,22 +694,13 @@ const {
         });
         g.stroke();
       }
-      g.strokeStyle = '#ffffff';
-      g.lineWidth = 2;
-      g.beginPath();
-      sim.history.forEach((pt, i) => {
-        const x = (i / 239) * w;
-        const yy = h - 6 - (pt.soc ?? 0.6) * (h - 16);
-        i === 0 ? g.moveTo(x, yy) : g.lineTo(x, yy);
-      });
-      g.stroke();
       g.font = '10px "JetBrains Mono", monospace';
       g.fillStyle = '#e12699';
-      g.fillText('DEMAND', 8, 14);
+      g.fillText('POWER DEMAND', 8, 14);
       g.fillStyle = '#10defa';
-      g.fillText('GENERATOR', 70, 14);
+      g.fillText('GENERATOR POWER', 92, 14);
       g.fillStyle = '#ffffff';
-      g.fillText('CHARGE', 150, 14);
+      g.fillText('BATTERY POWER', 192, 14);
     }
 
     // ---- main loop -----------------------------------------------------
