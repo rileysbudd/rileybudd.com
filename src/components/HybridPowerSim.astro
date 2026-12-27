@@ -254,7 +254,7 @@ const {
 
     // Turbine (left): glass nacelle, spinning fan, magenta exhaust.
     const turbine = new THREE.Group();
-    turbine.position.set(-3.7, 0.9, -0.7);
+    turbine.position.set(-0.9, 0.9, -0.7);
     const nacelle = new THREE.Mesh(
       new THREE.CylinderGeometry(0.95, 0.78, 2.5, 40, 1, true), glass);
     nacelle.rotation.z = Math.PI / 2;
@@ -295,18 +295,18 @@ const {
     exhaust.position.x = 2.0;
     turbine.add(exhaust);
     scene.add(turbine);
-    label('TURBINE', -3.7, 2.45, -0.7);
+    label('TURBINE', -0.9, 2.45, -0.7);
 
     // Shaft turbine -> generator.
     const shaft = new THREE.Mesh(
       new THREE.CylinderGeometry(0.11, 0.11, 1.5, 16), metal);
     shaft.rotation.z = Math.PI / 2;
-    shaft.position.set(-1.85, 0.9, -0.7);
+    shaft.position.set(-2.45, 0.9, -0.7);
     scene.add(shaft);
 
     // Generator (center-left): finned cylinder, glowing rotor.
     const generator = new THREE.Group();
-    generator.position.set(-0.7, 0.9, -0.7);
+    generator.position.set(-3.9, 0.9, -0.7);
     const genBody = new THREE.Mesh(
       new THREE.CylinderGeometry(0.72, 0.72, 1.5, 36, 1, true), glass);
     genBody.rotation.z = Math.PI / 2;
@@ -330,7 +330,7 @@ const {
     }
     generator.add(rotor);
     scene.add(generator);
-    label('GENERATOR', -0.7, 2.45, -0.7);
+    label('GENERATOR', -3.9, 2.45, -0.7);
 
     // Battery (center-right): glass block, fill = state of charge.
     const battery = new THREE.Group();
