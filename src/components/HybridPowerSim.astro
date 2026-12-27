@@ -191,7 +191,7 @@ const {
     white-space: nowrap;
     width: 4.6rem;
     flex: none;
-    text-align: right;
+    text-align: left;
     font-variant-numeric: tabular-nums;
   }
   .readouts {
@@ -736,13 +736,24 @@ const {
         });
         g.stroke();
       }
-      g.font = '10px "JetBrains Mono", monospace';
-      g.fillStyle = '#e12699';
-      g.fillText('POWER DELIVERED', 8, 14);
-      g.fillStyle = '#10defa';
-      g.fillText('GENERATOR POWER', 104, 14);
-      g.fillStyle = '#ffffff';
-      g.fillText('BATTERY POWER', 204, 14);
+      g.font = '600 11px "JetBrains Mono", monospace';
+      const legend = [
+        ['POWER DELIVERED', '#e12699'],
+        ['GENERATOR POWER', '#10defa'],
+        ['BATTERY POWER', '#ffffff'],
+      ];
+      let lx = 8;
+      for (const [text, color] of legend) {
+        const tw = g.measureText(text).width;
+        g.fillStyle = 'rgb(7 11 16 / 0.72)';
+        g.beginPath();
+        g.roundRect(lx - 5, 3, tw + 22, 17, 8);
+        g.fill();
+        g.fillStyle = color;
+        g.fillRect(lx, 10, 10, 3);
+        g.fillText(text, lx + 14, 15);
+        lx += tw + 30;
+      }
     }
 
     // ---- main loop -----------------------------------------------------
