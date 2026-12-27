@@ -363,14 +363,14 @@ const {
     const loadGroup = new THREE.Group();
     loadGroup.position.set(1.6, 0, 4.5);
     const pylon = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.09, 0.16, 2.2, 10), metal);
-    pylon.position.y = 0.35;
+      new THREE.CylinderGeometry(0.09, 0.16, 1.55, 10), metal);
+    pylon.position.y = 0.55;
     loadGroup.add(pylon);
     const orbMat = new THREE.MeshBasicMaterial({
       color: MAGENTA, transparent: true, opacity: 0.9,
     });
     const orb = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), orbMat);
-    orb.position.y = 1.75;
+    orb.position.y = 1.38;
     loadGroup.add(orb);
     const orbHalo = new THREE.Mesh(
       new THREE.SphereGeometry(0.62, 32, 24),
@@ -378,16 +378,17 @@ const {
         color: MAGENTA, transparent: true, opacity: 0.16,
         blending: THREE.AdditiveBlending, depthWrite: false,
       }));
-    orbHalo.position.y = 1.75;
+    orbHalo.position.y = 1.38;
     loadGroup.add(orbHalo);
     scene.add(loadGroup);
-    label('DEMAND', 1.6, 2.85, 4.5);
+    label('DEMAND', 1.6, 2.45, 4.5);
 
     // Power electronics (bottom-left quadrant): the inverter/
     // converter stage between generator, battery, and load.
     const powerElectronics = new THREE.Group();
     powerElectronics.position.set(-2.05, 0.3, 2.5);
     powerElectronics.scale.setScalar(0.8);
+    powerElectronics.rotation.y = Math.PI / 2;
     const peShell = new THREE.Mesh(
       new THREE.BoxGeometry(1.9, 0.95, 1.35), glass);
     powerElectronics.add(peShell);
@@ -525,10 +526,10 @@ const {
       return path;
     };
     const genPath = makeFlowPath(
-      [[-3.9, -0.7], [-3.9, 2.5], [-2.85, 2.5]], CYAN);
-    const batPath = makeFlowPath([[-1.25, 2.5], [1.45, 2.5]], CYAN);
+      [[-3.9, -0.7], [-3.9, 2.5], [-2.3, 2.5]], CYAN);
+    const batPath = makeFlowPath([[-2.05, 2.5], [1.85, 2.5]], CYAN);
     const loadPath = makeFlowPath(
-      [[-2.05, 3.05], [-2.05, 4.5], [1.32, 4.5]], MAGENTA);
+      [[-2.05, 2.5], [-2.05, 4.5], [1.6, 4.5]], MAGENTA);
     // Advance chevrons along a path; speed scales with |power|.
     const advancePath = (path, powerKw, dt, color) => {
       const dir = powerKw < 0 ? -1 : 1;
