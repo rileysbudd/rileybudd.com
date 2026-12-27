@@ -199,7 +199,9 @@ const {
     // Rotated ~90 degrees CCW (from above) from a side view so the
     // turbine intake faces the camera; the system now recedes in
     // depth: intake -> generator -> battery -> demand.
-    const CAM_DIR = new THREE.Vector3(-0.82, 0.42, 0.82).normalize();
+    // TEMPORARY top-down view for layout direction (2026-12-27);
+    // restore (-0.82, 0.42, 0.82) afterward.
+    const CAM_DIR = new THREE.Vector3(0, 1, 0.02).normalize();
     let camDist = 14.5;
     const placeCamera = (driftX = 0, driftY = 0) => {
       camera.position.copy(CAM_DIR).multiplyScalar(camDist);
