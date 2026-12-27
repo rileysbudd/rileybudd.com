@@ -37,6 +37,9 @@ const {
       <div><span>BATTERY CHARGE</span><strong data-read-soc>—</strong></div>
     </div>
   </div>
+  <div class="trace-card">
+    <canvas class="trace" data-trace height="90"></canvas>
+  </div>
   <div class="control-bar">
     <div class="view-toggle" role="group" aria-label="Camera view">
       <button type="button" data-view-btn="persp" aria-pressed="true"
@@ -50,9 +53,6 @@ const {
         data-demand aria-label="Power demand in kilowatts" />
       <strong data-demand-label></strong>
     </label>
-  </div>
-  <div class="trace-card">
-    <canvas class="trace" data-trace height="90"></canvas>
   </div>
   </div>
   <p class="caption">
