@@ -212,6 +212,9 @@ const {
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(0x060810, 14, 26);
     const camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.1, 60);
+    // True orthographic camera for top view (no perspective taper).
+    const orthoCamera = new THREE.OrthographicCamera(-8, 8, 5, -5, 0.1, 60);
+    let activeCamera = camera;
     // 3/4 view: off-axis and above, near-isometric. The system runs
     // left-to-right (turbine -> demand) but we see into the scene —
     // fan face, battery depth, grid disc — instead of a flat profile.
@@ -235,6 +238,8 @@ const {
       camera.position.x += driftX;
       camera.position.y += driftY;
       camera.lookAt(0, 0.35, 0);
+      orthoCamera.position.copy(camera.position);
+      orthoCamera.lookAt(0, 0.35, 0);
     };
     placeCamera();
 
@@ -648,6 +653,12 @@ const {
       camDist = Math.max(14.5, 21 / camera.aspect);
       placeCamera();
       camera.updateProjectionMatrix();
+      const halfH = Math.tan(THREE.MathUtils.degToRad(19)) * camDist;
+      orthoCamera.top = halfH;
+      orthoCamera.bottom = -halfH;
+      orthoCamera.left = -halfH * camera.aspect;
+      orthoCamera.right = halfH * camera.aspect;
+      orthoCamera.updateProjectionMatrix();
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -723,11 +734,14 @@ const {
       if (CAM_DIR.distanceTo(camTarget) > 0.001) {
         CAM_DIR.lerp(camTarget, Math.min(1, dt * 3.2)).normalize();
         placeCamera();
+        activeCamera = camera;
+      } else if (camTarget === CAM_TOP) {
+        activeCamera = orthoCamera;
       }
       advancePath(genPath, sim.gen, dt, CYAN);
       advancePath(batPath, -sim.batKw, dt, sim.batKw > 25 ? MAGENTA : CYAN);
       advancePath(loadPath, load, dt, MAGENTA);
-      renderer.render(scene, camera);
+      renderer.render(scene, activeCamera);
     }
     raf = requestAnimationFrame(frame);
   }
