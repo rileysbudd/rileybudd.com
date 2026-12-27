@@ -30,12 +30,6 @@ const {
 >
   <div class="sim-card content-panel">
   <div class="stage" data-stage>
-    <div class="readouts" aria-live="off">
-      <div><span>GENERATOR POWER</span><strong data-read-gen>—</strong></div>
-      <div><span>BATTERY POWER</span><strong data-read-bat>—</strong></div>
-      <div><span>POWER DELIVERED</span><strong data-read-load>—</strong></div>
-      <div><span>BATTERY CHARGE</span><strong data-read-soc>—</strong></div>
-    </div>
     <div class="view-toggle" role="group" aria-label="Camera view">
       <button type="button" data-view-btn="persp" aria-pressed="true"
         aria-label="3/4 view" title="3/4 view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></button>
@@ -43,6 +37,12 @@ const {
         aria-label="Top view" title="Top view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg></button>
     </div>
   </div>
+    <div class="readouts" aria-live="off">
+      <div><span>GENERATOR POWER</span><strong data-read-gen>—</strong></div>
+      <div><span>BATTERY POWER</span><strong data-read-bat>—</strong></div>
+      <div><span>POWER DELIVERED</span><strong data-read-load>—</strong></div>
+      <div><span>BATTERY CHARGE</span><strong data-read-soc>—</strong></div>
+    </div>
   <div class="trace-card">
     <canvas class="trace" data-trace height="90"></canvas>
   </div>
@@ -107,7 +107,7 @@ const {
   .view-toggle {
     position: absolute;
     right: 0.75rem;
-    bottom: 0.75rem;
+    top: 0.75rem;
     z-index: 2;
     display: flex;
     gap: 0.25rem;
@@ -191,8 +191,7 @@ const {
     white-space: nowrap;
   }
   .readouts {
-    position: absolute;
-    inset: 0.75rem 0.75rem auto;
+    margin: 0.9rem 1rem 0.25rem;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     justify-items: start;
