@@ -210,7 +210,10 @@ const {
     // 3/4 view: off-axis and above, near-isometric. The system runs
     // left-to-right (turbine -> demand) but we see into the scene —
     // fan face, battery depth, grid disc — instead of a flat profile.
-    const CAM_DIR = new THREE.Vector3(0.52, 0.42, 1).normalize();
+    // Rotated ~90 degrees CCW (from above) from a side view so the
+    // turbine intake faces the camera; the system now recedes in
+    // depth: intake -> generator -> battery -> demand.
+    const CAM_DIR = new THREE.Vector3(-1, 0.42, 0.52).normalize();
     let camDist = 13;
     const placeCamera = (driftX = 0, driftY = 0) => {
       camera.position.copy(CAM_DIR).multiplyScalar(camDist);
