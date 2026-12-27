@@ -705,9 +705,10 @@ const {
       batFill.position.y = -0.77 + fillH / 2;
       batFillMat.color.setHex(sim.batKw > 25 ? MAGENTA : CYAN);
       const loadFrac = load / 900;
-      orb.scale.setScalar(0.65 + loadFrac * 0.75);
+      // Solid orb: fixed size, color heats magenta -> white.
+      orbMat.color.setHex(MAGENTA).lerp(
+        new THREE.Color(0xffffff), loadFrac);
       orbHalo.scale.setScalar(0.65 + loadFrac * 0.95);
-      orbMat.opacity = 0.55 + loadFrac * 0.45;
 
 
       // Camera and components are stationary; only the machinery
