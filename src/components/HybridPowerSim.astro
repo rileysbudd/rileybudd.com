@@ -398,7 +398,7 @@ const {
     const orbMat = new THREE.MeshBasicMaterial({
       color: MAGENTA, transparent: true, opacity: 0.9,
     });
-    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), orbMat);
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 32, 24), orbMat);
     orb.position.y = 1.05;
     loadGroup.add(orb);
     const orbHalo = new THREE.Mesh(
@@ -409,6 +409,14 @@ const {
       }));
     orbHalo.position.y = 1.05;
     loadGroup.add(orbHalo);
+    const orbHalo2 = new THREE.Mesh(
+      new THREE.SphereGeometry(0.95, 32, 24),
+      new THREE.MeshBasicMaterial({
+        color: MAGENTA, transparent: true, opacity: 0.07,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      }));
+    orbHalo2.position.y = 1.05;
+    loadGroup.add(orbHalo2);
     scene.add(loadGroup);
     label('DEMAND', 1.05, 2.1, 5.05);
 
@@ -709,6 +717,7 @@ const {
       orbMat.color.setHex(MAGENTA).lerp(
         new THREE.Color(0xffffff), loadFrac);
       orbHalo.scale.setScalar(0.65 + loadFrac * 0.95);
+      orbHalo2.scale.setScalar(0.65 + loadFrac * 1.1);
 
 
       // Camera and components are stationary; only the machinery
