@@ -411,6 +411,23 @@ const {
     scene.add(powerElectronics);
     label('POWER ELECTRONICS', -1.7, 1.75, 2.5);
 
+    // Orthogonal energy-flow lines on the floor (y just above grid).
+    // Rounded corners via a curve through near-corner points.
+    const floorPath = (pts, color) => {
+      const v = pts.map(([x, z]) => new THREE.Vector3(x, 0.03, z));
+      const curve = new THREE.CatmullRomCurve3(v, false, 'catmullrom', 0.08);
+      const tube = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 64, 0.035, 8),
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+      scene.add(tube);
+    };
+    // Generator -> down -> turn into power electronics (left edge).
+    floorPath([[-3.9, -0.7], [-3.9, 2.18], [-3.82, 2.42], [-3.58, 2.5], [-2.7, 2.5]], CYAN);
+    // Power electronics -> horizontal -> battery.
+    floorPath([[-0.72, 2.5], [0.82, 2.5]], CYAN);
+    // Power electronics -> down -> turn into load.
+    floorPath([[-1.7, 3.22], [-1.7, 4.18], [-1.62, 4.42], [-1.38, 4.5], [1.28, 4.5]], MAGENTA);
+
     // Floor: hex-ish grid disc echoing the site background.
     const grid = new THREE.PolarGridHelper(6.4, 12, 6, 64, CYAN, 0x1d4b5c);
     grid.position.y = -0.85;
