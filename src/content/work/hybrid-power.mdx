@@ -4,10 +4,28 @@ description: 'A jet engine, a generator, and a battery that acts as a capacitor 
 publishedDate: 2026-12-26
 tags: ['energy', 'simulation', '3d']
 order: 1
-draft: true
+draft: false
 ---
 
-{/* Draft: the interactive 3D simulation component lands here.
-    Concept: turbine drives a generator held at near-constant output;
-    the battery buffers the difference between generation and load,
-    charging on surplus and discharging into demand spikes. */}
+import HybridPowerSim from '../../components/HybridPowerSim.astro';
+
+A turbine wants to run at one speed. It's most efficient at a steady,
+designed operating point, and it spools up and down slowly. Electrical
+demand wants the opposite: it spikes, sags, and changes its mind in
+milliseconds.
+
+The hybrid architecture splits the difference. The turbine drives a
+generator held at near-constant output. Between the generator and the
+load sits a battery, acting less like storage and more like a
+capacitor: it absorbs surplus power when demand sags and dumps power
+back when demand spikes. The generator sees a calm, steady load. The
+demand sees whatever it asks for. The battery takes the argument
+between them.
+
+<HybridPowerSim generatorKw={500} batteryKwh={400} initialDemandKw={420} />
+
+Drag the demand around, or hit the spike button. The generator trace
+barely moves; the battery's power flow reverses direction to cover the
+difference, and its charge level is the running integral of every
+mismatch it has absorbed. Size the battery for the fluctuations, size
+the turbine for the average — neither has to be sized for the peak.
