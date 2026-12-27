@@ -28,7 +28,7 @@ const {
   data-battery-kwh={batteryKwh}
   data-initial-demand-kw={initialDemandKw}
 >
-  <div class="stage" data-stage>
+  <div class="stage content-panel" data-stage>
     <div class="readouts" aria-live="off">
       <div><span>GENERATOR</span><strong data-read-gen>—</strong></div>
       <div><span>BATTERY</span><strong data-read-bat>—</strong></div>
@@ -79,8 +79,8 @@ const {
     aspect-ratio: 16 / 10;
     min-height: 280px;
     overflow: hidden;
-    /* No card, no backdrop: the model floats on the page, over the
-       site's own hex-grid background. */
+    /* The sim sits on its own glass card, like the graph and slider
+       cards below it. */
   }
   .stage :global(canvas) {
     display: block;
