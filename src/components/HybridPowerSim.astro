@@ -30,10 +30,10 @@ const {
 >
   <div class="stage content-panel" data-stage>
     <div class="readouts" aria-live="off">
-      <div><span>GENERATOR</span><strong data-read-gen>—</strong></div>
-      <div><span>BATTERY</span><strong data-read-bat>—</strong></div>
-      <div><span>DEMAND</span><strong data-read-load>—</strong></div>
-      <div><span>CHARGE</span><strong data-read-soc>—</strong></div>
+      <div><span>GENERATOR OUTPUT</span><strong data-read-gen>—</strong></div>
+      <div><span>BATTERY POWER</span><strong data-read-bat>—</strong></div>
+      <div><span>POWER DEMAND</span><strong data-read-load>—</strong></div>
+      <div><span>BATTERY CHARGE</span><strong data-read-soc>—</strong></div>
     </div>
     <button type="button" class="view-toggle" data-view-toggle
       aria-pressed="false">Top view</button>
@@ -112,6 +112,7 @@ const {
     inset: 0.75rem 0.75rem auto;
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-evenly;
     gap: 0.5rem 1.25rem;
     font-family: var(--font-mono);
     pointer-events: none;
