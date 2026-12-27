@@ -234,7 +234,9 @@ const {
       camera.position.copy(CAM_DIR).multiplyScalar(camDist);
       camera.position.x += driftX;
       camera.position.y += driftY;
-      camera.lookAt(0, 0.35, 0);
+      // Offset target: shifts the whole system up-right in frame
+      // so its visual center sits on the grid center.
+      camera.lookAt(-0.55, 0.35, 0.75);
     };
     placeCamera();
 
