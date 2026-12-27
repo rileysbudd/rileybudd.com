@@ -28,32 +28,32 @@ const {
   data-battery-kwh={batteryKwh}
   data-initial-demand-kw={initialDemandKw}
 >
-  <div class="stage content-panel" data-stage>
+  <div class="sim-card content-panel">
+  <div class="stage" data-stage>
     <div class="readouts" aria-live="off">
       <div><span>GENERATOR POWER</span><strong data-read-gen>—</strong></div>
       <div><span>BATTERY POWER</span><strong data-read-bat>—</strong></div>
       <div><span>POWER DEMAND</span><strong data-read-load>—</strong></div>
       <div><span>BATTERY CHARGE</span><strong data-read-soc>—</strong></div>
     </div>
-    <button type="button" class="view-toggle" data-view-toggle
-      aria-pressed="false">Top view</button>
   </div>
-  <div class="trace-card content-panel">
+  <div class="control-bar">
+    <div class="view-toggle" role="group" aria-label="Camera view">
+      <button type="button" data-view-btn="persp" aria-pressed="true"
+        aria-label="3/4 view" title="3/4 view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></button>
+      <button type="button" data-view-btn="top" aria-pressed="false"
+        aria-label="Top view" title="Top view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg></button>
+    </div>
+    <label class="demand-control">
+      <span class="zap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+      <input type="range" min="0" max="900" step="10" value={initialDemandKw}
+        data-demand aria-label="Power demand in kilowatts" />
+      <strong data-demand-label></strong>
+    </label>
+  </div>
+  <div class="trace-card">
     <canvas class="trace" data-trace height="90"></canvas>
   </div>
-  <div class="controls content-panel">
-    <label>
-      <span>Power demand <strong data-demand-label></strong></span>
-      <input
-        type="range"
-        min="0"
-        max="900"
-        step="10"
-        value={initialDemandKw}
-        data-demand
-        aria-label="Power demand in kilowatts"
-      />
-    </label>
   </div>
   <p class="caption">
     The generator barely moves. The battery absorbs the difference —
@@ -92,22 +92,64 @@ const {
     width: 100%;
     height: 100%;
   }
-  .view-toggle {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    z-index: 2;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.35rem 0.7rem;
+  .sim-card {
+    overflow: hidden;
+    padding: 0;
+  }
+  .control-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.75rem;
+    padding: 0.5rem 0.75rem;
     border-radius: 999px;
-    border: 1px solid var(--accent, #10defa);
-    background: color-mix(in srgb, var(--bg, #0a0e14) 55%, transparent);
-    color: var(--accent, #10defa);
+    background: color-mix(in srgb, var(--control-magenta, #e12699) 78%, transparent);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 10px 28px rgb(225 38 153 / 0.35);
+    font-family: var(--font-mono);
+  }
+  .view-toggle {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.22);
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.35);
+  }
+  .view-toggle button {
+    display: grid;
+    place-items: center;
+    width: 2.375rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgb(255 255 255 / 0.75);
     cursor: pointer;
-    backdrop-filter: blur(6px);
+  }
+  .view-toggle button svg { width: 1.05rem; height: 1.05rem; }
+  .view-toggle button[aria-pressed='true'] {
+    background: rgb(255 255 255 / 0.92);
+    color: var(--accent-magenta, #e12699);
+  }
+  .demand-control {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    color: #fff;
+  }
+  .demand-control .zap { display: grid; place-items: center; }
+  .demand-control .zap svg { width: 1.1rem; height: 1.1rem; }
+  .demand-control input[type='range'] {
+    flex: 1;
+    min-width: 0;
+    accent-color: #fff;
+  }
+  .demand-control strong {
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
   .readouts {
     position: absolute;
@@ -149,30 +191,12 @@ const {
     font-weight: 600;
   }
   .trace-card {
-    padding: 0.75rem 1rem;
+    padding: 0.25rem 1rem 0.9rem;
   }
   .trace {
     display: block;
     width: 100%;
     max-width: 100%;
-  }
-  .controls {
-    padding: 1rem 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-  }
-  .controls label {
-    flex: 1;
-    display: grid;
-    gap: 0.4rem;
-    color: var(--muted);
-  }
-  .controls strong {
-    color: var(--accent-cyan);
-  }
-  .controls input[type='range'] {
-    width: 100%;
-    accent-color: var(--accent-magenta);
   }
   .caption {
     color: var(--muted);
@@ -242,12 +266,14 @@ const {
     const CAM_TOP = new THREE.Vector3(0, 1, 0).normalize();
     const CAM_DIR = CAM_34.clone();
     let camTarget = CAM_34;
-    const viewToggle = root.querySelector('[data-view-toggle]');
-    viewToggle?.addEventListener('click', () => {
-      const top = camTarget === CAM_34;
-      camTarget = top ? CAM_TOP : CAM_34;
-      viewToggle.textContent = top ? '3/4 view' : 'Top view';
-      viewToggle.setAttribute('aria-pressed', String(top));
+    root.querySelectorAll('[data-view-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const top = btn.dataset.viewBtn === 'top';
+        camTarget = top ? CAM_TOP : CAM_34;
+        root.querySelectorAll('[data-view-btn]').forEach((b) =>
+          b.setAttribute('aria-pressed',
+            String((b.dataset.viewBtn === 'top') === top)));
+      });
     });
     let camDist = 14.5;
     const placeCamera = (driftX = 0, driftY = 0) => {
