@@ -431,13 +431,6 @@ const {
       fin.position.set(0, 0.56, -0.48 + i * 0.24);
       powerElectronics.add(fin);
     }
-    for (let i = 0; i < 3; i++) {
-      const busBar = new THREE.Mesh(
-        new THREE.BoxGeometry(1.55, 0.07, 0.14),
-        i === 1 ? glowMagenta : glowCyan);
-      busBar.position.set(0, -0.18 + i * 0.2, 0.3);
-      powerElectronics.add(busBar);
-    }
     scene.add(powerElectronics);
     label('POWER ELECTRONICS', -2.05, 1.3, 2.5);
 
