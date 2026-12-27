@@ -144,10 +144,37 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           setTimeout(restore, 120);
           setTimeout(restore, 350);
           window.__initDock?.();
-          // Extension point: any component with client JS listens
-          // for page:load and (re)initializes against the swapped
-          // DOM. Scripts inside swapped markup never execute.
-          document.dispatchEvent(new CustomEvent('page:load'));
+          // Component scripts are external modules; a page reached
+          // via swap never executed its script tags, so its
+          // page:load listener does not exist yet. Load any script
+          // the fetched page carries that this session has not run,
+          // then dispatch page:load once they are in.
+          const loadedSrcs = new Set(
+            [...document.querySelectorAll('script[src]')].map((el) =>
+              el.getAttribute('src'),
+            ),
+          );
+          const newScripts = [...doc.querySelectorAll('script[src]')].filter(
+            (el) => !loadedSrcs.has(el.getAttribute('src')),
+          );
+          const dispatchLoad = () =>
+            document.dispatchEvent(new CustomEvent('page:load'));
+          if (newScripts.length === 0) {
+            dispatchLoad();
+          } else {
+            let pending = newScripts.length;
+            const done = () => {
+              if (--pending === 0) dispatchLoad();
+            };
+            newScripts.forEach((el) => {
+              const script = document.createElement('script');
+              script.type = el.type || 'text/javascript';
+              script.src = el.getAttribute('src');
+              script.onload = done;
+              script.onerror = done;
+              document.head.appendChild(script);
+            });
+          }
         };
         const go = async (url, push = true, scrollY = 0) => {
           // Capture before the swap: replacing <main> changes page
