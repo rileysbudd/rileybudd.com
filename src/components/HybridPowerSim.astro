@@ -387,7 +387,8 @@ const {
     // Power electronics (bottom-left quadrant): the inverter/
     // converter stage between generator, battery, and load.
     const powerElectronics = new THREE.Group();
-    powerElectronics.position.set(-1.7, 0.35, 2.5);
+    powerElectronics.position.set(-2.05, 0.3, 2.5);
+    powerElectronics.scale.setScalar(0.8);
     const peShell = new THREE.Mesh(
       new THREE.BoxGeometry(1.9, 0.95, 1.35), glass);
     powerElectronics.add(peShell);
@@ -409,7 +410,7 @@ const {
       powerElectronics.add(busBar);
     }
     scene.add(powerElectronics);
-    label('POWER ELECTRONICS', -1.7, 1.75, 2.5);
+    label('POWER ELECTRONICS', -2.05, 1.55, 2.5);
 
     // Planar energy-flow ribbons on the floor: bordered strip with
     // transparent infill; bordered transparent chevrons travel in
@@ -525,10 +526,10 @@ const {
       return path;
     };
     const genPath = makeFlowPath(
-      [[-3.9, -0.7], [-3.9, 2.5], [-2.62, 2.5]], CYAN);
-    const batPath = makeFlowPath([[-0.72, 2.5], [1.3, 2.5]], CYAN);
+      [[-3.9, -0.7], [-3.9, 2.5], [-2.85, 2.5]], CYAN);
+    const batPath = makeFlowPath([[-1.25, 2.5], [1.3, 2.5]], CYAN);
     const loadPath = makeFlowPath(
-      [[-1.7, 3.2], [-1.7, 4.5], [1.32, 4.5]], MAGENTA);
+      [[-2.05, 3.05], [-2.05, 4.5], [1.32, 4.5]], MAGENTA);
     // Advance chevrons along a path; speed scales with |power|.
     const advancePath = (path, powerKw, dt, color) => {
       const dir = powerKw < 0 ? -1 : 1;
