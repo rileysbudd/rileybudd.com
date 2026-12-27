@@ -64,11 +64,21 @@ const {
     margin-block: 2rem;
     display: grid;
     gap: 1.25rem;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .sim > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .stage {
     position: relative;
+    width: 100%;
     aspect-ratio: 16 / 10;
     min-height: 280px;
+    overflow: hidden;
     /* No card, no backdrop: the model floats on the page, over the
        site's own hex-grid background. */
   }
@@ -104,6 +114,7 @@ const {
   .trace {
     display: block;
     width: 100%;
+    max-width: 100%;
   }
   .controls {
     padding: 1rem 1.25rem;
