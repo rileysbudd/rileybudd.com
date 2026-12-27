@@ -388,46 +388,8 @@ const {
     grid.material.opacity = 0.35;
     scene.add(grid);
 
-    // Power-flow particle streams along curves.
-    function makeStream(points, color, count = 90) {
-      const curve = new THREE.CatmullRomCurve3(
-        points.map((p) => new THREE.Vector3(...p)));
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position',
-        new THREE.BufferAttribute(new Float32Array(count * 3), 3));
-      const pointsObj = new THREE.Points(geo, new THREE.PointsMaterial({
-        color, size: 0.11, transparent: true, opacity: 0.95,
-        blending: THREE.AdditiveBlending, depthWrite: false,
-      }));
-      scene.add(pointsObj);
-      return {
-        curve, geo, count,
-        offsets: Array.from({ length: count }, (_, i) => i / count),
-        phase: 0,
-        update(dt, flowKw, maxKw) {
-          // Signed flow: negative reverses particle direction.
-          const speed = THREE.MathUtils.clamp(flowKw / maxKw, -1.4, 1.4);
-          this.phase = (this.phase + dt * 0.22 * speed) % 1;
-          const pos = this.geo.attributes.position;
-          const visible = Math.abs(flowKw) > 4;
-          pointsObj.visible = visible;
-          if (!visible) return;
-          for (let i = 0; i < this.count; i++) {
-            const t = ((this.offsets[i] + this.phase) % 1 + 1) % 1;
-            const p = this.curve.getPoint(t);
-            pos.setXYZ(i, p.x, p.y, p.z);
-          }
-          pos.needsUpdate = true;
-        },
-      };
-    }
-    // Generator -> bus -> demand; battery <-> bus.
-    const genStream = makeStream(
-      [[0.05, 0.9, 0], [0.7, 1.25, 0], [1.55, 1.9, 0]], CYAN);
-    const batStream = makeStream(
-      [[1.55, 1.55, 0], [1.55, 1.9, 0]], CYAN, 40);
-    const loadStream = makeStream(
-      [[1.55, 1.9, 0], [2.7, 2.15, 0], [3.9, 1.9, 0]], MAGENTA);
+    // Particle power-flow streams removed 2026-12-27 (read as lines);
+    // to be re-added in a different form later.
 
     // ---- trace graph --------------------------------------------------
     function drawTrace() {
@@ -542,10 +504,6 @@ const {
       orbHalo.scale.setScalar(0.65 + loadFrac * 0.95);
       orbMat.opacity = 0.55 + loadFrac * 0.45;
 
-      genStream.update(dt, sim.gen, genRated);
-      // Battery stream: discharge flows up to the bus, charge flows down.
-      batStream.update(dt, sim.batKw, 450);
-      loadStream.update(dt, load, 900);
 
       // Camera and components are stationary; only the machinery
       // itself (fan, rotor, particles) moves.
