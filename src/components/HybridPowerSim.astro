@@ -229,7 +229,7 @@ const {
     stage.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x060810, 14, 26);
+    // No fog: it was crushing the scene to black at camera distance.
     const camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.1, 60);
     // 3/4 view: off-axis and above, near-isometric. The system runs
     // left-to-right (turbine -> demand) but we see into the scene —
@@ -257,7 +257,7 @@ const {
     };
     placeCamera();
 
-    scene.add(new THREE.AmbientLight(0xbfe3f2, 1.7));
+    scene.add(new THREE.AmbientLight(0xbfe3f2, 2.6));
     scene.add(new THREE.HemisphereLight(0xcfefff, 0x1a2430, 0.9));
     const key = new THREE.DirectionalLight(0xffffff, 2.2);
     key.position.set(4, 7, 6);
@@ -274,15 +274,15 @@ const {
     const glass = new THREE.MeshPhysicalMaterial({
       color: 0x9fd8e8, transparent: true, opacity: 0.3,
       roughness: 0.15, metalness: 0.05, side: THREE.DoubleSide,
-      emissive: 0x0d3442, emissiveIntensity: 0.55,
+      emissive: 0x155e75, emissiveIntensity: 0.9,
     });
     const metal = new THREE.MeshStandardMaterial({
       color: 0x9db4c4, roughness: 0.4, metalness: 0.25,
-      emissive: 0x16222c, emissiveIntensity: 0.5,
+      emissive: 0x2c4256, emissiveIntensity: 0.9,
     });
     const darkMetal = new THREE.MeshStandardMaterial({
       color: 0x54687c, roughness: 0.45, metalness: 0.25,
-      emissive: 0x101a24, emissiveIntensity: 0.5,
+      emissive: 0x22384c, emissiveIntensity: 0.9,
     });
     const glowCyan = new THREE.MeshBasicMaterial({ color: CYAN });
     const glowMagenta = new THREE.MeshBasicMaterial({ color: MAGENTA });
