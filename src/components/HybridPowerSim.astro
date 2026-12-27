@@ -33,7 +33,7 @@ const {
     <div class="readouts" aria-live="off">
       <div><span>GENERATOR POWER</span><strong data-read-gen>—</strong></div>
       <div><span>BATTERY POWER</span><strong data-read-bat>—</strong></div>
-      <div><span>POWER DEMAND</span><strong data-read-load>—</strong></div>
+      <div><span>POWER DELIVERED</span><strong data-read-load>—</strong></div>
       <div><span>BATTERY CHARGE</span><strong data-read-soc>—</strong></div>
     </div>
     <div class="view-toggle" role="group" aria-label="Camera view">
@@ -681,7 +681,7 @@ const {
       g.lineTo(w, y(0));
       g.stroke();
       const series = [
-        ['load', '#e12699'],
+        ['delivered', '#e12699'],
         ['gen', '#10defa'],
         ['bat', '#ffffff'],
       ];
@@ -698,11 +698,11 @@ const {
       }
       g.font = '10px "JetBrains Mono", monospace';
       g.fillStyle = '#e12699';
-      g.fillText('POWER DEMAND', 8, 14);
+      g.fillText('POWER DELIVERED', 8, 14);
       g.fillStyle = '#10defa';
-      g.fillText('GENERATOR POWER', 92, 14);
+      g.fillText('GENERATOR POWER', 104, 14);
       g.fillStyle = '#ffffff';
-      g.fillText('BATTERY POWER', 192, 14);
+      g.fillText('BATTERY POWER', 204, 14);
     }
 
     // ---- main loop -----------------------------------------------------
@@ -759,7 +759,7 @@ const {
         sim.soc - (sim.batKw * (dt / 60)) / batCapacity, 0, 1);
 
       if (++traceTick % 6 === 0) {
-        sim.history.push({ gen: sim.gen, bat: sim.batKw, load, soc: sim.soc });
+        sim.history.push({ gen: sim.gen, bat: sim.batKw, load, delivered: sim.gen + sim.batKw, soc: sim.soc });
         if (sim.history.length > 240) sim.history.shift();
         drawTrace();
       }
@@ -791,7 +791,7 @@ const {
       read.bat.textContent =
         `${sim.batKw >= 0 ? '+' : ''}${Math.round(sim.batKw)} kW`;
       read.bat.style.color = sim.batKw > 25 ? '#e12699' : '#10defa';
-      read.load.textContent = `${Math.round(load)} kW`;
+      read.load.textContent = `${Math.round(sim.gen + sim.batKw)} kW`;
       read.soc.textContent = `${Math.round(sim.soc * 100)}%`;
 
       if (CAM_DIR.distanceTo(camTarget) > 0.001) {
