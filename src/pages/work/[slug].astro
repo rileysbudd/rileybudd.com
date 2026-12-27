@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import WorkLayout from '../../layouts/WorkLayout.astro';
+
+// One page per published work piece, generated at build time. The
+// filename in src/content/work/ becomes the slug: hybrid-power.mdx
+// is served at /work/hybrid-power.
+export async function getStaticPaths() {
+  const work = await getCollection('work', ({ data }) => !data.draft);
+  return work.map((piece) => ({
+    params: { slug: piece.id },
+    props: { piece },
+  }));
+}
+
+const { piece } = Astro.props;
+const { Content } = await render(piece);
+---
+
+<WorkLayout {...piece.data}>
+  <Content />
+</WorkLayout>

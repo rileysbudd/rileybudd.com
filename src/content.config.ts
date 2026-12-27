@@ -25,4 +25,22 @@ const essays = defineCollection({
   }),
 });
 
-export const collections = { essays };
+// Work pieces mirror essays: MDX files in src/content/work/, filename
+// becomes the slug (/work/<filename>). MDX matters here — a work page
+// can embed interactive components (simulations, charts) in prose.
+const work = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/work' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    publishedDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    // Work is curated, not chronological: lower order sorts first on
+    // the index. Date breaks ties.
+    order: z.number().default(0),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { essays, work };
