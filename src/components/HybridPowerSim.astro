@@ -637,11 +637,25 @@ const {
         });
         g.stroke();
       }
+      const dark = document.documentElement.dataset.theme === 'dark' ||
+        (!document.documentElement.dataset.theme &&
+          matchMedia('(prefers-color-scheme: dark)').matches);
+      g.strokeStyle = dark ? '#ffffff' : '#334155';
+      g.lineWidth = 2;
+      g.beginPath();
+      sim.history.forEach((pt, i) => {
+        const x = (i / 239) * w;
+        const yy = h - 6 - (pt.soc ?? 0.6) * (h - 16);
+        i === 0 ? g.moveTo(x, yy) : g.lineTo(x, yy);
+      });
+      g.stroke();
       g.font = '10px "JetBrains Mono", monospace';
       g.fillStyle = '#e12699';
       g.fillText('DEMAND', 8, 14);
       g.fillStyle = '#10defa';
       g.fillText('GENERATOR', 70, 14);
+      g.fillStyle = dark ? '#ffffff' : '#334155';
+      g.fillText('CHARGE', 150, 14);
     }
 
     // ---- main loop -----------------------------------------------------
@@ -685,7 +699,9 @@ const {
       // Simulation step. Time is accelerated: 1 real second = 1 sim
       // minute for energy bookkeeping, so charge visibly moves.
       const load = effectiveDemand();
-      const setpoint = THREE.MathUtils.clamp(load, genRated * 0.35, genRated);
+      const rechargeKw = (0.6 - sim.soc) * 600;
+      const setpoint = THREE.MathUtils.clamp(
+        load + rechargeKw, genRated * 0.35, genRated);
       // Slow tracking: ~2% of the gap per second.
       sim.gen += (setpoint - sim.gen) * Math.min(1, dt * 0.02 * 8);
       sim.batKw = load - sim.gen;
@@ -696,7 +712,7 @@ const {
         sim.soc - (sim.batKw * (dt / 60)) / batCapacity, 0, 1);
 
       if (++traceTick % 6 === 0) {
-        sim.history.push({ gen: sim.gen, bat: sim.batKw, load });
+        sim.history.push({ gen: sim.gen, bat: sim.batKw, load, soc: sim.soc });
         if (sim.history.length > 240) sim.history.shift();
         drawTrace();
       }
