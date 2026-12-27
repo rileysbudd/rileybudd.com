@@ -336,7 +336,7 @@ const {
 
     // Battery (center-right): glass block, fill = state of charge.
     const battery = new THREE.Group();
-    battery.position.set(1.6, 0.55, 2.0);
+    battery.position.set(1.6, 0.55, 2.5);
     const batShell = new THREE.Mesh(
       new THREE.BoxGeometry(1.25, 1.7, 1.0), glass);
     battery.add(batShell);
@@ -358,11 +358,11 @@ const {
       battery.add(terminal);
     }
     scene.add(battery);
-    label('BATTERY', 1.6, 2.45, 2.0);
+    label('BATTERY', 1.6, 2.45, 2.5);
 
     // Load (right): pylon with glowing orb; orb scales with demand.
     const loadGroup = new THREE.Group();
-    loadGroup.position.set(1.6, 0, 4.1);
+    loadGroup.position.set(1.6, 0, 4.5);
     const pylon = new THREE.Mesh(
       new THREE.CylinderGeometry(0.09, 0.16, 2.2, 10), metal);
     pylon.position.y = 0.35;
@@ -382,12 +382,12 @@ const {
     orbHalo.position.y = 1.75;
     loadGroup.add(orbHalo);
     scene.add(loadGroup);
-    label('DEMAND', 1.6, 2.85, 4.1);
+    label('DEMAND', 1.6, 2.85, 4.5);
 
     // Power electronics (bottom-left quadrant): the inverter/
     // converter stage between generator, battery, and load.
     const powerElectronics = new THREE.Group();
-    powerElectronics.position.set(-2.3, 0.35, 2.5);
+    powerElectronics.position.set(-1.7, 0.35, 2.5);
     const peShell = new THREE.Mesh(
       new THREE.BoxGeometry(1.9, 0.95, 1.35), glass);
     powerElectronics.add(peShell);
@@ -409,7 +409,7 @@ const {
       powerElectronics.add(busBar);
     }
     scene.add(powerElectronics);
-    label('POWER ELECTRONICS', -2.3, 1.75, 2.5);
+    label('POWER ELECTRONICS', -1.7, 1.75, 2.5);
 
     // Floor: hex-ish grid disc echoing the site background.
     const grid = new THREE.PolarGridHelper(6.4, 12, 6, 64, CYAN, 0x1d4b5c);
