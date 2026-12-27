@@ -392,14 +392,14 @@ const {
     const loadGroup = new THREE.Group();
     loadGroup.position.set(1.05, 0, 5.05);
     const pylon = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.09, 0.16, 1.55, 10), metal);
-    pylon.position.y = 0.415;
+      new THREE.CylinderGeometry(0.09, 0.16, 1.2, 10), metal);
+    pylon.position.y = 0.24;
     loadGroup.add(pylon);
     const orbMat = new THREE.MeshBasicMaterial({
       color: MAGENTA, transparent: true, opacity: 0.9,
     });
     const orb = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), orbMat);
-    orb.position.y = 1.38;
+    orb.position.y = 1.05;
     loadGroup.add(orb);
     const orbHalo = new THREE.Mesh(
       new THREE.SphereGeometry(0.62, 32, 24),
@@ -407,10 +407,10 @@ const {
         color: MAGENTA, transparent: true, opacity: 0.16,
         blending: THREE.AdditiveBlending, depthWrite: false,
       }));
-    orbHalo.position.y = 1.38;
+    orbHalo.position.y = 1.05;
     loadGroup.add(orbHalo);
     scene.add(loadGroup);
-    label('DEMAND', 1.05, 2.45, 5.05);
+    label('DEMAND', 1.05, 2.1, 5.05);
 
     // Power electronics (bottom-left quadrant): the inverter/
     // converter stage between generator, battery, and load.
@@ -555,10 +555,10 @@ const {
       return path;
     };
     const genPath = makeFlowPath(
-      [[-3.9, -0.7], [-3.9, 2.5], [-2.3, 2.5]], CYAN);
-    const batPath = makeFlowPath([[-2.05, 2.5], [1.85, 2.5]], CYAN);
+      [[-3.9, -0.7], [-3.9, 2.5], [-2.59, 2.5]], CYAN);
+    const batPath = makeFlowPath([[-1.51, 2.5], [1.13, 2.5]], CYAN);
     const loadPath = makeFlowPath(
-      [[-2.05, 2.5], [-2.05, 5.05], [1.05, 5.05]], MAGENTA);
+      [[-2.05, 3.26], [-2.05, 5.05], [0.89, 5.05]], MAGENTA);
     // Advance chevrons along a path; speed scales with |power|.
     const advancePath = (path, powerKw, dt, color) => {
       const dir = powerKw < 0 ? -1 : 1;
@@ -597,7 +597,7 @@ const {
     [...scene.children].forEach((child) => {
       if (child !== grid && !child.isLight) world.add(child);
     });
-    world.position.set(0.55, 0, -0.75);
+    world.position.set(0.55, 0, -1.05);
     scene.add(world);
 
     // Particle power-flow streams removed 2026-12-27 (read as lines);
