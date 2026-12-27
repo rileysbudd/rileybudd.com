@@ -583,14 +583,14 @@ const {
       read.soc.textContent = `${Math.round(sim.soc * 100)}%`;
 
       {
-        const dir = state.batKw > 5 ? -1 : 1;
-        const speed = Math.min(1, Math.abs(state.batKw) / 200);
+        const dir = sim.batKw > 5 ? -1 : 1;
+        const speed = Math.min(1, Math.abs(sim.batKw) / 200);
         batArrows.forEach((cone, i) => {
           const phase = ((now * 0.00012 * (0.3 + speed) + i / 3) % 1 + 1) % 1;
           cone.position.x = dir > 0 ? -0.55 + phase * 1.65 : 1.1 - phase * 1.65;
           cone.rotation.z = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
-          cone.material.color.setHex(state.batKw > 25 ? MAGENTA : CYAN);
-          cone.visible = Math.abs(state.batKw) > 5;
+          cone.material.color.setHex(sim.batKw > 25 ? MAGENTA : CYAN);
+          cone.visible = Math.abs(sim.batKw) > 5;
         });
       }
       renderer.render(scene, camera);
