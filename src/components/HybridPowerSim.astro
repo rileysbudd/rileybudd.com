@@ -423,7 +423,7 @@ const {
     powerElectronics.add(peShell);
     const peEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(peShell.geometry),
-      new THREE.LineBasicMaterial({ color: MAGENTA }));
+      new THREE.LineBasicMaterial({ color: CYAN }));
     powerElectronics.add(peEdges);
     for (let i = 0; i < 5; i++) {
       const fin = new THREE.Mesh(
