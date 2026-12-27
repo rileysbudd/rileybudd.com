@@ -119,6 +119,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
                 return;
               document.head.appendChild(document.importNode(el, true));
             });
+          // Capture loaded scripts BEFORE swapping: afterward the
+          // document contains the destination's inert script tags,
+          // which would masquerade as already-loaded.
+          const loadedSrcs = new Set(
+            [...document.querySelectorAll('script[src]')].map((el) =>
+              el.getAttribute('src'),
+            ),
+          );
           const take = (sel) => {
             const next = doc.querySelector(sel);
             const live = document.querySelector(sel);
@@ -149,11 +157,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           // page:load listener does not exist yet. Load any script
           // the fetched page carries that this session has not run,
           // then dispatch page:load once they are in.
-          const loadedSrcs = new Set(
-            [...document.querySelectorAll('script[src]')].map((el) =>
-              el.getAttribute('src'),
-            ),
-          );
           const newScripts = [...doc.querySelectorAll('script[src]')].filter(
             (el) => !loadedSrcs.has(el.getAttribute('src')),
           );
