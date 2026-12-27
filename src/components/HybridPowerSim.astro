@@ -206,9 +206,19 @@ const {
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(0x060810, 14, 26);
-    const camera = new THREE.PerspectiveCamera(42, 16 / 10, 0.1, 60);
-    camera.position.set(0, 2.6, 11.5);
-    camera.lookAt(0, 0.4, 0);
+    const camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.1, 60);
+    // 3/4 view: off-axis and above, near-isometric. The system runs
+    // left-to-right (turbine -> demand) but we see into the scene —
+    // fan face, battery depth, grid disc — instead of a flat profile.
+    const CAM_DIR = new THREE.Vector3(0.52, 0.42, 1).normalize();
+    let camDist = 13;
+    const placeCamera = (driftX = 0, driftY = 0) => {
+      camera.position.copy(CAM_DIR).multiplyScalar(camDist);
+      camera.position.x += driftX;
+      camera.position.y += driftY;
+      camera.lookAt(0, 0.35, 0);
+    };
+    placeCamera();
 
     scene.add(new THREE.AmbientLight(0x8fb8cc, 1.1));
     const key = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -489,8 +499,9 @@ const {
       renderer.setSize(w, h);
       camera.aspect = w / h;
       // Pull back as the stage narrows so the whole system (turbine
-      // intake to demand orb, ~11 units wide) stays in frame.
-      camera.position.z = Math.max(11.5, 17.5 / camera.aspect);
+      // intake to demand orb) stays in frame.
+      camDist = Math.max(13, 19.5 / camera.aspect);
+      placeCamera();
       camera.updateProjectionMatrix();
     };
     resize();
@@ -560,9 +571,7 @@ const {
       if (!reduced) {
         // Subtle idle drift; framing stays art-directed, no orbit.
         const t = now / 1000;
-        camera.position.x = Math.sin(t * 0.14) * 0.55;
-        camera.position.y = 2.6 + Math.sin(t * 0.1) * 0.22;
-        camera.lookAt(0, 0.45, 0);
+        placeCamera(Math.sin(t * 0.14) * 0.55, Math.sin(t * 0.1) * 0.22);
         turbine.position.y = 0.9 + Math.sin(t * 0.7) * 0.035;
         generator.position.y = 0.9 + Math.sin(t * 0.7 + 0.4) * 0.035;
         battery.position.y = 0.55 + Math.sin(t * 0.7 + 0.8) * 0.035;
