@@ -361,19 +361,6 @@ const {
     scene.add(generator);
     label('GENERATOR', -3.9, 2.25, -0.7);
 
-    // Support cradles: turbine/generator mass rests on the grid.
-    for (const [sx, sw] of [[-3.9, 0.9], [-1.35, 0.7], [-0.35, 0.7]]) {
-      const cradle = new THREE.Mesh(
-        new THREE.BoxGeometry(sw, 0.42, 0.5), darkMetal);
-      cradle.position.set(sx, -0.15, -0.7);
-      scene.add(cradle);
-      const cradleEdge = new THREE.LineSegments(
-        new THREE.EdgesGeometry(cradle.geometry),
-        new THREE.LineBasicMaterial({ color: CYAN }));
-      cradleEdge.position.copy(cradle.position);
-      scene.add(cradleEdge);
-    }
-
     // Battery (center-right): glass block, fill = state of charge.
     const battery = new THREE.Group();
     battery.position.set(1.85, 0.62, 2.5);
