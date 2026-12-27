@@ -671,12 +671,14 @@ const {
       const g = trace.getContext('2d');
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
-      const maxKw = 950;
-      const y = (kw) => h - 6 - (kw / maxKw) * (h - 16);
+      const maxKw = 950, minKw = -500;
+      const y = (kw) => h - 6 - ((kw - minKw) / (maxKw - minKw)) * (h - 16);
       g.strokeStyle = 'rgb(140 190 210 / 0.25)';
       g.beginPath();
       g.moveTo(0, y(genRated));
       g.lineTo(w, y(genRated));
+      g.moveTo(0, y(0));
+      g.lineTo(w, y(0));
       g.stroke();
       const series = [
         ['load', '#e12699'],
