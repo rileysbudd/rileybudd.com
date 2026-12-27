@@ -545,14 +545,8 @@ const {
       batStream.update(dt, sim.batKw, 450);
       loadStream.update(dt, load, 900);
 
-      if (!reduced) {
-        // Subtle idle drift; framing stays art-directed, no orbit.
-        const t = now / 1000;
-        placeCamera(Math.sin(t * 0.14) * 0.55, Math.sin(t * 0.1) * 0.22);
-        turbine.position.y = 0.9 + Math.sin(t * 0.7) * 0.035;
-        generator.position.y = 0.9 + Math.sin(t * 0.7 + 0.4) * 0.035;
-        battery.position.y = 0.55 + Math.sin(t * 0.7 + 0.8) * 0.035;
-      }
+      // Camera and components are stationary; only the machinery
+      // itself (fan, rotor, particles) moves.
 
       demandLabel.textContent = `${Math.round(load)} kW`;
       read.gen.textContent = `${Math.round(sim.gen)} kW`;
