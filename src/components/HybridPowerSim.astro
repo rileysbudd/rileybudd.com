@@ -390,7 +390,7 @@ const {
 
     // Load (right): pylon with glowing orb; orb scales with demand.
     const loadGroup = new THREE.Group();
-    loadGroup.position.set(1.6, 0, 4.5);
+    loadGroup.position.set(1.25, 0, 4.85);
     const pylon = new THREE.Mesh(
       new THREE.CylinderGeometry(0.09, 0.16, 1.55, 10), metal);
     pylon.position.y = 0.55;
@@ -410,7 +410,7 @@ const {
     orbHalo.position.y = 1.38;
     loadGroup.add(orbHalo);
     scene.add(loadGroup);
-    label('DEMAND', 1.6, 2.45, 4.5);
+    label('DEMAND', 1.25, 2.45, 4.85);
 
     // Power electronics (bottom-left quadrant): the inverter/
     // converter stage between generator, battery, and load.
@@ -558,7 +558,7 @@ const {
       [[-3.9, -0.7], [-3.9, 2.5], [-2.3, 2.5]], CYAN);
     const batPath = makeFlowPath([[-2.05, 2.5], [1.85, 2.5]], CYAN);
     const loadPath = makeFlowPath(
-      [[-2.05, 2.5], [-2.05, 4.5], [1.6, 4.5]], MAGENTA);
+      [[-2.05, 2.5], [-2.05, 4.85], [1.25, 4.85]], MAGENTA);
     // Advance chevrons along a path; speed scales with |power|.
     const advancePath = (path, powerKw, dt, color) => {
       const dir = powerKw < 0 ? -1 : 1;
