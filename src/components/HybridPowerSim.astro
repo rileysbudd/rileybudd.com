@@ -82,8 +82,10 @@ const {
     aspect-ratio: 16 / 10;
     min-height: 280px;
     overflow: hidden;
-    /* The sim sits on its own glass card, like the graph and slider
-       cards below it. */
+    /* Dark stage in both themes: the scene's additive cyan/magenta
+       washes out on a light card. */
+    background:
+      radial-gradient(120% 90% at 50% 0%, #12222e 0%, #0a1118 55%, #070b10 100%);
   }
   .stage :global(canvas) {
     display: block;
