@@ -1,6 +1,6 @@
 ---
 title: 'Hybrid Power System'
-description: 'A jet engine, a generator, and a battery that acts as a capacitor — absorbing demand fluctuations so the generator can run at a constant, efficient output. Interactive 3D simulation.'
+description: 'A jet engine, a generator, and a battery that acts as a capacitor, absorbing demand fluctuations so the generator can run at a constant, efficient output. Interactive 3D simulation.'
 publishedDate: 2026-12-26
 tags: ['energy', 'simulation', '3d']
 order: 1
@@ -24,8 +24,8 @@ between them.
 
 <HybridPowerSim generatorKw={500} batteryKwh={400} initialDemandKw={420} />
 
-Drag the demand around — spike it, drop it to nothing. The generator trace
+Drag the demand around. Spike it, drop it to nothing. The generator trace
 barely moves; the battery's power flow reverses direction to cover the
 difference, and its charge level is the running integral of every
 mismatch it has absorbed. Size the battery for the fluctuations, size
-the turbine for the average — neither has to be sized for the peak.
+the turbine for the average. Neither has to be sized for the peak.
