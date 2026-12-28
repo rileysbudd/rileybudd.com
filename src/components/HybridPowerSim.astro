@@ -187,12 +187,12 @@ const {
     box-shadow: 0 1px 4px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.14);
   }
 
-  .slider-wrap { position: relative; margin-top: 1.9rem; }
+  .slider-wrap { position: relative; }
   .move-tag {
     position: absolute;
-    bottom: calc(100% + 0.55rem);
-    left: var(--fill, 47%);
-    transform: translateX(-50%);
+    top: 50%;
+    left: calc(var(--fill, 47%) + 1.7rem);
+    transform: translateY(-50%);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.06em;
@@ -207,12 +207,12 @@ const {
   .move-tag::after {
     content: '';
     position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
     border: 0.38rem solid transparent;
-    border-top-color: #10defa;
-    border-bottom: 0;
+    border-right-color: #10defa;
+    border-left: 0;
   }
   .move-tag.gone { opacity: 0; }
   .demand-label {
