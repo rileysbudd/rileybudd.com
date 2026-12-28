@@ -38,11 +38,12 @@ const {
     </div>
   </div>
   <div class="control-bar">
-    <strong class="demand-label" data-demand-label></strong> <span class="move-hint" data-move-hint>move me</span>
+    <strong class="demand-label" data-demand-label></strong>
+    <div class="slider-wrap"><span class="move-tag" data-move-hint>move me</span>
     <label class="demand-control">
       <input type="range" min="0" max="900" step="10" value={initialDemandKw}
         data-demand aria-label="Power demand in kilowatts" />
-    </label>
+    </label></div>
   </div>
     <div class="readouts" aria-live="off">
       <div><span>GENERATOR POWER</span><strong data-read-gen>—</strong></div>
@@ -186,13 +187,34 @@ const {
     box-shadow: 0 1px 4px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.14);
   }
 
-  .move-hint {
+  .slider-wrap { position: relative; margin-top: 1.9rem; }
+  .move-tag {
+    position: absolute;
+    bottom: calc(100% + 0.55rem);
+    left: var(--fill, 47%);
+    transform: translateX(-50%);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: rgb(180 220 235 / 0.55);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: #0a1118;
+    background: #10defa;
+    padding: 0.18rem 0.55rem;
+    border-radius: 0.45rem;
+    white-space: nowrap;
+    pointer-events: none;
     transition: opacity 0.4s ease;
   }
-  .move-hint.gone { opacity: 0; }
+  .move-tag::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 0.38rem solid transparent;
+    border-top-color: #10defa;
+    border-bottom: 0;
+  }
+  .move-tag.gone { opacity: 0; }
   .demand-label {
     display: inline-block;
     font-family: var(--font-mono);
@@ -293,8 +315,11 @@ const {
     };
     const effectiveDemand = () => sim.demand;
 
-    const paintSlider = () => demandInput.style.setProperty(
-      '--fill', `${(Number(demandInput.value) / 900) * 100}%`);
+    const paintSlider = () => {
+      const pct = `${(Number(demandInput.value) / 900) * 100}%`;
+      demandInput.style.setProperty('--fill', pct);
+      root.querySelector('.slider-wrap')?.style.setProperty('--fill', pct);
+    };
     paintSlider();
     demandInput.addEventListener('input', () => {
       sim.demand = Number(demandInput.value);
