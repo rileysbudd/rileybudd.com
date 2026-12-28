@@ -198,21 +198,13 @@ const {
     letter-spacing: 0.06em;
     color: #0a1118;
     background: #10defa;
-    padding: 0.18rem 0.55rem;
-    border-radius: 0.45rem;
+    padding: 0.32rem 0.7rem 0.32rem 1.15rem;
+    clip-path: polygon(0 50%, 0.65rem 0, calc(100% - 0.35rem) 0,
+      100% 0.35rem, 100% calc(100% - 0.35rem),
+      calc(100% - 0.35rem) 100%, 0.65rem 100%);
     white-space: nowrap;
     pointer-events: none;
     transition: opacity 0.4s ease;
-  }
-  .move-tag::after {
-    content: '';
-    position: absolute;
-    right: 100%;
-    top: 50%;
-    transform: translateY(-50%);
-    border: 0.38rem solid transparent;
-    border-right-color: #10defa;
-    border-left: 0;
   }
   .move-tag.gone { opacity: 0; }
   .demand-label {
