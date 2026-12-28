@@ -37,6 +37,13 @@ const {
         aria-label="Top view" title="Top view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg></button>
     </div>
   </div>
+  <div class="control-bar">
+    <label class="demand-control">
+      <input type="range" min="0" max="900" step="10" value={initialDemandKw}
+        data-demand aria-label="Power demand in kilowatts" />
+      <strong data-demand-label></strong>
+    </label>
+  </div>
     <div class="readouts" aria-live="off">
       <div><span>GENERATOR POWER</span><strong data-read-gen>—</strong></div>
       <div><span>BATTERY POWER</span><strong data-read-bat>—</strong></div>
@@ -45,13 +52,6 @@ const {
     </div>
   <div class="trace-card">
     <canvas class="trace" data-trace height="90"></canvas>
-  </div>
-  <div class="control-bar">
-    <label class="demand-control">
-      <input type="range" min="0" max="900" step="10" value={initialDemandKw}
-        data-demand aria-label="Power demand in kilowatts" />
-      <strong data-demand-label></strong>
-    </label>
   </div>
   </div>
   <p class="caption">
@@ -101,7 +101,7 @@ const {
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin: 0 0.75rem 0.75rem;
+    margin: 0.75rem;
     font-family: var(--font-mono);
   }
   .view-toggle {
