@@ -189,6 +189,8 @@ const {
 
   .demand-label {
     display: block;
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
     margin-top: 0.45rem;
     font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
@@ -837,7 +839,7 @@ const {
       // Camera and components are stationary; only the machinery
       // itself (fan, rotor, particles) moves.
 
-      demandLabel.textContent = `Power demand: ${Math.round(load)} kW`;
+      demandLabel.textContent = `POWER DEMAND: ${Math.round(load)} kW`;
       read.gen.textContent = `${Math.round(sim.gen)} kW`;
       read.bat.textContent =
         `${sim.batKw >= 0 ? '+' : ''}${Math.round(sim.batKw)} kW`;
