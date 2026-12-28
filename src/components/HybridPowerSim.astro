@@ -830,7 +830,7 @@ const {
       batFill.scale.y = fillH;
       batFill.position.y = -0.77 + fillH / 2;
       batFillMat.color.setHex(sim.batKw > 25 ? MAGENTA : CYAN);
-      const loadFrac = load / 900;
+      const loadFrac = Math.max(0, sim.gen + sim.batKw) / 900; // delivered, not demanded
       // Solid orb: fixed size, color heats magenta -> white.
       orbMat.color.setHex(MAGENTA).lerp(
         new THREE.Color(0xffffff), loadFrac);
