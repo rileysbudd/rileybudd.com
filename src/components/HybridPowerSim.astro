@@ -192,17 +192,24 @@ const {
     position: absolute;
     top: 50%;
     left: calc(var(--fill, 47%) + 1.7rem);
-    transform: translateY(-50%);
+    animation: tag-bounce 1.1s ease-in-out infinite;
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.74rem;
     letter-spacing: 0.06em;
     color: #0a1118;
-    padding: 0.34rem 0.65rem 0.34rem 1.3rem;
+    padding: 0.2rem 0.6rem 0.2rem 1.25rem;
     white-space: nowrap;
     pointer-events: none;
     transition: opacity 0.4s ease;
   }
-  .move-tag.gone { opacity: 0; }
+  .move-tag.gone { opacity: 0; animation: none; }
+  @keyframes tag-bounce {
+    0%, 100% { transform: translate(0, -50%); }
+    50% { transform: translate(0.45rem, -50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .move-tag { animation: none; transform: translateY(-50%); }
+  }
   .move-tag .tag-shape {
     position: absolute;
     inset: 0;
