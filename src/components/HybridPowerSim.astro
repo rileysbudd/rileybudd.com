@@ -41,8 +41,8 @@ const {
     <label class="demand-control">
       <input type="range" min="0" max="900" step="10" value={initialDemandKw}
         data-demand aria-label="Power demand in kilowatts" />
-      <strong data-demand-label></strong>
     </label>
+    <strong class="demand-label" data-demand-label></strong>
   </div>
     <div class="readouts" aria-live="off">
       <div><span>GENERATOR POWER</span><strong data-read-gen>—</strong></div>
@@ -99,8 +99,7 @@ const {
     color: #d7eef7;
   }
   .control-bar {
-    display: flex;
-    align-items: center;
+    display: block;
     gap: 1rem;
     margin: 0.75rem;
     font-family: var(--font-mono);
@@ -188,12 +187,10 @@ const {
     box-shadow: 0 1px 4px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.14);
   }
 
-  .demand-control strong {
+  .demand-label {
+    display: block;
+    margin-top: 0.45rem;
     font-size: 0.85rem;
-    white-space: nowrap;
-    width: 4.6rem;
-    flex: none;
-    text-align: left;
     font-variant-numeric: tabular-nums;
     color: #10defa;
   }
@@ -841,7 +838,7 @@ const {
       // Camera and components are stationary; only the machinery
       // itself (fan, rotor, particles) moves.
 
-      demandLabel.textContent = `${Math.round(load)} kW`;
+      demandLabel.textContent = `Power demand: ${Math.round(load)} kW`;
       read.gen.textContent = `${Math.round(sim.gen)} kW`;
       read.bat.textContent =
         `${sim.batKw >= 0 ? '+' : ''}${Math.round(sim.batKw)} kW`;
