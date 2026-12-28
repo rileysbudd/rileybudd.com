@@ -38,11 +38,11 @@ const {
     </div>
   </div>
   <div class="control-bar">
+    <strong class="demand-label" data-demand-label></strong>
     <label class="demand-control">
       <input type="range" min="0" max="900" step="10" value={initialDemandKw}
         data-demand aria-label="Power demand in kilowatts" />
     </label>
-    <strong class="demand-label" data-demand-label></strong>
   </div>
     <div class="readouts" aria-live="off">
       <div><span>GENERATOR POWER</span><strong data-read-gen>—</strong></div>
@@ -191,7 +191,7 @@ const {
     display: block;
     font-family: var(--font-mono);
     letter-spacing: 0.08em;
-    margin-top: 0.45rem;
+    margin-bottom: 0.45rem;
     font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
     color: #10defa;
