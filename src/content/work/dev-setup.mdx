@@ -8,6 +8,8 @@ order: 2
 draft: false
 ---
 
+import LoopDiagram from '../../components/LoopDiagram.astro';
+
 Fast iteration is valuable in development. The loop from "I have an idea" to "I am looking at it live on my phone" should be short enough that you actually run it, dozens of times, instead of batching changes and hoping.
 
 The devops flow for this site is set up to make that loop as short as possible with existing, low-friction agent tools. It's important to note: I still read documentation, and I code, which helps produce better work product. But most of the coding here is done by Muse from Meta, which has a connector into GitHub. When I ask for a change to the site via the chat interface, Muse can read the GitHub repo for this site, make changes, commit them, and verify the result.
@@ -17,6 +19,8 @@ Muse is not the "best" coding agent on the market. Claude Code is arguably bette
 A typical change looks like this: I describe what I want, usually from my phone. Muse edits the code and pushes to GitHub. GitHub Actions builds and deploys to Fly.io automatically on every commit to the dev branch. A minute or two later I am looking at the change on the live dev page from Chrome. From there I can iterate as needed.
 
 That's the whole loop. Muse + GitHub + Fly.io and my phone's Chrome browser.
+
+<LoopDiagram />
 
 Things like the control panel behavior and the hybrid power visualizer on this site went through dozens (hundreds?) of iterations in a few days: camera angles, animations, styling, light mode palette, etc. None of those iterations cost much. They were cheap enough to throw away, which is why the finished result is good. When iteration is expensive, you defend the first draft. When iteration is cheap, you keep going till you get what you want.
 

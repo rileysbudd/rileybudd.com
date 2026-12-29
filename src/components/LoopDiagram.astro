@@ -1,0 +1,125 @@
+---
+// The dev loop: human -> Muse -> GitHub -> Fly.io -> live site -> human.
+// Hand-drawn SVG in the RadarChart spirit: Caveat labels, theme tokens,
+// roughened strokes via feTurbulence displacement. Zero client JS.
+const nodes = [
+  { label: 'Human', sub: 'idea, judgment', x: 450, y: 92, icon: 'user' },
+  { label: 'Muse', sub: 'writes the code', x: 716, y: 268, icon: 'sparkle' },
+  { label: 'GitHub', sub: 'commit lands', x: 612, y: 552, icon: 'branch' },
+  { label: 'Fly.io', sub: 'Actions deploys', x: 288, y: 552, icon: 'plane' },
+  { label: 'Live site', sub: 'review on phone', x: 184, y: 268, icon: 'globe' },
+];
+const icons = {
+  user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  sparkle: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  branch: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6"/><path d="M18 11a9 9 0 0 1-9 7"/>',
+  plane: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+};
+// Arc between consecutive nodes, trimmed so arrowheads clear the circles.
+function arc(a, b) {
+  const cx = 450, cy = 340;
+  const ang = (p) => Math.atan2(p.y - cy, p.x - cx);
+  const r = 262;
+  const a0 = ang(a) + 0.30, a1 = ang(b) - 0.30;
+  const p0 = [cx + r * Math.cos(a0), cy + r * Math.sin(a0)];
+  const p1 = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)];
+  return `M ${p0[0].toFixed(1)} ${p0[1].toFixed(1)} A ${r} ${r} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;
+}
+const arcs = nodes.map((n, i) => arc(n, nodes[(i + 1) % nodes.length]));
+---
+
+<figure class="loop">
+  <svg viewBox="0 0 900 680" role="img"
+    aria-label="Diagram of the development loop: human to Muse to GitHub to Fly.io to live site and back to human">
+    <defs>
+      <filter id="roughen">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="7" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" />
+      </filter>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
+        markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead" />
+      </marker>
+    </defs>
+    <g filter="url(#roughen)">
+      {arcs.map((d) => (
+        <path d={d} class="arc" marker-end="url(#arrow)" />
+      ))}
+      {nodes.map((n) => (
+        <g>
+          <circle cx={n.x} cy={n.y} r="72" class="node" />
+          <g transform={`translate(${n.x - 30} ${n.y - 52}) scale(2.5)`}
+            class="icon" set:html={icons[n.icon]} />
+        </g>
+      ))}
+    </g>
+    {nodes.map((n) => (
+      <g>
+        <text x={n.x} y={n.y + 34} class="label">{n.label}</text>
+        <text x={n.x} y={n.y + 62} class="sub">{n.sub}</text>
+      </g>
+    ))}
+    <text x="450" y="332" class="center">the loop</text>
+    <text x="450" y="368" class="center-sub">minutes, not days</text>
+  </svg>
+</figure>
+
+<style>
+  .loop {
+    margin: 2rem 0;
+  }
+  .loop svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .arc {
+    fill: none;
+    stroke: var(--accent-magenta);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    opacity: 0.85;
+  }
+  .arrowhead {
+    fill: var(--accent-magenta);
+  }
+  .node {
+    fill: color-mix(in srgb, var(--accent) 8%, transparent);
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+  .icon {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .label {
+    font-family: 'Caveat Variable', cursive;
+    font-size: 40px;
+    font-weight: 700;
+    fill: var(--fg);
+    text-anchor: middle;
+  }
+  .sub {
+    font-family: 'Caveat Variable', cursive;
+    font-size: 27px;
+    fill: var(--muted);
+    text-anchor: middle;
+  }
+  .center {
+    font-family: 'Caveat Variable', cursive;
+    font-size: 52px;
+    font-weight: 700;
+    fill: var(--accent-magenta);
+    text-anchor: middle;
+  }
+  .center-sub {
+    font-family: 'Caveat Variable', cursive;
+    font-size: 30px;
+    fill: var(--muted);
+    text-anchor: middle;
+  }
+</style>
