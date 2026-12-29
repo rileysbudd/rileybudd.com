@@ -21,6 +21,8 @@ const essays = defineCollection({
     tags: z.array(z.string()).default([]),
     // Drafts are excluded from the build entirely, preview included.
     // Flip to false (or remove) to publish.
+    // Social preview image: 1200x630 JPG under public/images/og/.
+    image: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
@@ -39,6 +41,8 @@ const work = defineCollection({
     // Work is curated, not chronological: lower order sorts first on
     // the index. Date breaks ties.
     order: z.number().default(0),
+    // Social preview image: 1200x630 JPG under public/images/og/.
+    image: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
