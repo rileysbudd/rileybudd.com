@@ -9,7 +9,7 @@
   --font-serif: "EB Garamond Variable", Garamond, Georgia, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --bg: light-dark(#e7e7e3, #23232c);
+  --bg: light-dark(#dde8ee, #10161e);
   --surface: light-dark(#ffffff, #17171c);
   --fg: light-dark(#16161a, #ececf0);
   --muted: light-dark(#63636b, #9a9aa4);
