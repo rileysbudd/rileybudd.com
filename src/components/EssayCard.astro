@@ -11,7 +11,7 @@ const { title, description, publishedDate } = essay.data;
 ---
 
 <li class="content-panel card">
-  <a href={`/essays/${essay.id}`}>{title}</a>
+  <a href={`/writing/${essay.id}`}>{title}</a>
   <time datetime={publishedDate.toISOString()}>{formatDate(publishedDate)}</time>
   <p>{description}</p>
 </li>

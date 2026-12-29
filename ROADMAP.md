@@ -6,16 +6,16 @@ Settled decisions live in `AGENTS.md`; this file is for what is not settled yet.
 ## Now
 
 - **Hybrid home page** (decided 2026-12-26): home (`/`) becomes one scrolling
-  page with hash-anchored sections (`/#home`, `/#work`, `/#essays`,
-  `/#contact`); deeper content stays on real pages (`/work`, `/essays`,
-  `/essays/<slug>`). Dock buttons smooth-scroll on home, navigate to the
+  page with hash-anchored sections (`/#home`, `/#work`, `/#writing`,
+  `/#contact`); deeper content stays on real pages (`/work`, `/writing`,
+  `/writing/<slug>`). Dock buttons smooth-scroll on home, navigate to the
   anchored section from other pages; active icon follows scroll position
   (scroll-spy) on home. Essays keep their own URLs and flat reading layout.
   - Gated on: what goes in the home sections (see conversion goal below).
 
 ## Next
 
-- **Essays pipeline**: finish and publish real essays (currently test essays
+- **Writing pipeline**: finish and publish real essays (currently test essays
   only). Drafts live in Notion under Writing → "Articles that should exist:";
   "Poker Table Economics" and "The Great Dick Measuring Contest" are the
   active ones. Essays are markdown/MDX in `src/content/essays/`.
@@ -32,7 +32,7 @@ Settled decisions live in `AGENTS.md`; this file is for what is not settled yet.
 - **Surfacing post-2024 work** on the home page (resume ends in 2024;
   National Review GTM/GA4, Digital Will Ads, agent-memory research are not
   on it).
-- **Essays nav icon**: `pen-tool` (current) vs `edit-2` (clearer at small
+- **Writing nav icon**: `pen-tool` (current) vs `edit-2` (clearer at small
   size). Undecided.
 - **Code-style header tags** (e.g. `<name>Riley Budd</name>`): sparing
   signature recommended; placement (wordmark / ProfileCard / all h1s)
