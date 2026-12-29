@@ -319,7 +319,7 @@ import Hint from './controls/Hint.astro';
       const g = c.getContext('2d');
       g.font = '600 44px "JetBrains Mono", monospace';
       g.textAlign = 'center';
-      g.fillStyle = '#aee9f7';
+      g.fillStyle = document.documentElement.dataset.theme === 'light' ? '#0b4a5c' : '#aee9f7';
       g.fillText(text, 256, 60);
       const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
         map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false,
@@ -699,7 +699,7 @@ import Hint from './controls/Hint.astro';
       let lx = 8, ly = 3;
       for (const [text, color] of legend) {
         const tw = g.measureText(text).width;
-        g.fillStyle = 'rgb(7 11 16 / 0.72)';
+        g.fillStyle = document.documentElement.dataset.theme === 'light' ? 'rgb(238 246 250 / 0.85)' : 'rgb(7 11 16 / 0.72)';
         g.beginPath();
         g.roundRect(lx - 5, ly, tw + 22, 17, 8);
         g.fill();
@@ -795,7 +795,7 @@ import Hint from './controls/Hint.astro';
       read.gen.textContent = `${Math.round(sim.gen)} kW`;
       read.bat.textContent =
         `${sim.batKw >= 0 ? '+' : ''}${Math.round(sim.batKw)} kW`;
-      read.bat.style.color = sim.batKw > 25 ? '#e12699' : '#10defa';
+      read.bat.style.color = sim.batKw > 25 ? 'var(--accent-magenta)' : 'var(--accent)';
       read.load.textContent = `${Math.round(sim.gen + sim.batKw)} kW`;
       read.soc.textContent = `${Math.round(sim.soc * 100)}%`;
 
