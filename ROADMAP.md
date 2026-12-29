@@ -41,6 +41,10 @@ Settled decisions live in `AGENTS.md`; this file is for what is not settled yet.
   big-site neutrality. No tone-down decision; current direction kept.
 - **Leftover Vercel project**: kill not yet confirmed done.
 - **Supabase**: connection purpose not yet stated.
+- **Social/OG images** (raised 2026-12-28): site-wide consideration — shared
+  links should unfurl with a real image (e.g. sim screenshot for
+  /work/hybrid-power, which could double as the /work card thumbnail).
+  Needs a default OG image plus per-page overrides in the layout.
 
 ## Parked / declined
 
