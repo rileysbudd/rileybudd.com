@@ -109,8 +109,8 @@ entries come from.
 
 ## Social preview images
 
-Preview (OG/Twitter) images are **1200x630 JPG**, kept under `public/`
-(e.g. `public/work/hybrid-power-og.jpg`), referenced from content
+Preview (OG/Twitter) images are **1200x630 JPG**, kept under `public/images/og/`
+(e.g. `public/images/og/hybrid-power.jpg`), referenced from content
 frontmatter `image:` and emitted as both `og:image` and `twitter:image`
 (Open Graph covers Facebook/LinkedIn/Slack/iMessage/WhatsApp/etc.;
 twitter: tags cover X). JPG under ~300KB keeps WhatsApp happy. The same
