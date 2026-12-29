@@ -31,7 +31,7 @@ import Hint from './controls/Hint.astro';
   data-battery-kwh={batteryKwh}
   data-initial-demand-kw={initialDemandKw}
 >
-  <div class="sim-card content-panel on-dark">
+  <div class="sim-card content-panel">
   <div class="stage" data-stage>
     <Toggle class="view-toggle" label="Camera view" active="persp"
       dataAttr="data-view-btn"
@@ -94,11 +94,7 @@ import Hint from './controls/Hint.astro';
   .sim-card {
     overflow: hidden;
     padding: 0;
-    /* The sim card stays dark in both site themes: the scene's
-       additive cyan/magenta washes out on a light card. */
-    background:
-      radial-gradient(120% 60% at 50% 0%, #12222e 0%, #0a1118 55%, #070b10 100%);
-    color: #d7eef7;
+    color: var(--fg);
   }
   .control-bar {
     display: block;
@@ -139,7 +135,7 @@ import Hint from './controls/Hint.astro';
     margin-bottom: 0.45rem;
     font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
-    color: #10defa;
+    color: var(--accent);
   }
   .readouts {
     margin: 0.9rem 1rem 0.25rem;
@@ -157,7 +153,7 @@ import Hint from './controls/Hint.astro';
     letter-spacing: 0.08em;
     text-align: left;
     line-height: 1.25;
-    color: rgb(180 220 235 / 0.75);
+    color: var(--muted);
   }
   @media (max-width: 640px) {
     .stage {
@@ -175,7 +171,7 @@ import Hint from './controls/Hint.astro';
   }
   .readouts strong {
     font-size: 1.05rem;
-    color: #10defa;
+    color: var(--accent);
     font-weight: 600;
   }
   .trace-card {
@@ -191,7 +187,7 @@ import Hint from './controls/Hint.astro';
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.05em;
-    color: rgb(180 220 235 / 0.55);
+    color: var(--muted);
   }
   .caption {
     color: var(--muted);
@@ -681,7 +677,7 @@ import Hint from './controls/Hint.astro';
       const series = [
         ['delivered', '#e12699'],
         ['gen', '#10defa'],
-        ['bat', '#ffffff'],
+        ['bat', document.documentElement.dataset.theme === 'light' ? '#16161a' : '#ffffff'],
       ];
       for (const [keyName, color] of series) {
         g.strokeStyle = color;
@@ -698,7 +694,7 @@ import Hint from './controls/Hint.astro';
       const legend = [
         ['POWER DELIVERED', '#e12699'],
         ['GENERATOR POWER', '#10defa'],
-        ['BATTERY POWER', '#ffffff'],
+        ['BATTERY POWER', document.documentElement.dataset.theme === 'light' ? '#16161a' : '#ffffff'],
       ];
       let lx = 8, ly = 3;
       for (const [text, color] of legend) {
