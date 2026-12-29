@@ -1,0 +1,41 @@
+---
+title: 'The Dev Setup: Building This Site With an Agent'
+description: 'How this site gets built: Muse as the agent, GitHub as the source of truth, GitHub Actions deploying to Fly.io on every commit, and Astro, Caddy, and Docker underneath. Fast iteration, mobile-first by circumstance.'
+publishedDate: 2026-12-28
+tags: ['meta', 'astro', 'agents', 'mobile']
+order: 2
+draft: false
+---
+
+The most valuable thing in web development is fast iteration. Not fast typing, not a fast framework. The loop from "I have an idea" to "I am looking at it live on my phone" being short enough that you actually run it, dozens of times, instead of batching changes and hoping.
+
+This site is built to make that loop as short as I can make it, and the biggest reason it works is that I am not writing most of the code by hand. I work with Muse, an agent that can read the repo, make changes, commit them, and verify the result. A typical change here goes: I describe what I want, often from my phone. Muse edits the code and pushes to GitHub. GitHub Actions builds and deploys to Fly.io automatically on every commit to the dev branch. A minute or two later I am looking at the change on the live preview, and I either approve it or say what is wrong with it.
+
+That loop is the whole game. The hybrid power visualizer on this site went through dozens of iterations in a few days: camera angles, flow ribbons, control styling, light mode palette, exhaust cone geometry. None of those iterations were precious. Each one was cheap enough to throw away, which is exactly why the final version is good. When iteration is expensive, you defend your first draft. When it is cheap, you keep going until it is right.
+
+## The agent does the work, I keep the decisions
+
+There is a catch, and it matters. Delegating to an agent only works if you understand the thing you are delegating. I know how Astro routes pages, what a content collection is, why the site is static, what Caddy does with a request, and where the deploy pipeline can break. That understanding is what lets me direct the agent instead of just prompting it and hoping.
+
+The division of labor that works: the agent handles implementation, verification, and the thousand small details. I retain architecture, design judgment, and final say on anything visible. When the agent suggests something, I can evaluate it, because I know what the tradeoffs actually are. An agent amplifies the judgment of the person directing it. It does not replace that judgment, and pretending otherwise is how you end up with a site nobody understands, including its owner.
+
+## The stack, and why
+
+Underneath, the site is deliberately boring:
+
+- **Astro** builds a static site. Pages are files, content is markdown and MDX in the repo, validated against a schema at build time. No CMS, no database, no server to babysit. Interactive pieces like the visualizer are components dropped into prose.
+- **Caddy** serves the static files. Simple configuration, automatic HTTPS in production, clean URLs.
+- **Docker** packages the build and the server together, so what deploys is exactly what was tested.
+- **GitHub** is the source of truth. Every change is a commit with history, whether I made it or the agent did.
+- **GitHub Actions** deploys on commit. Push to dev, preview updates. No manual deploy step to forget.
+- **Fly.io** hosts the preview, scaling to zero when idle.
+
+None of this is exotic, and that is the point. Boring infrastructure means the interesting problems get to be the content and the design, not the plumbing. Static output means there is almost nothing to break, hack, or pay for. Content in git means diffs, history, and rollback for free.
+
+## Built on mobile, for mobile
+
+Here is a statistic the industry keeps ignoring: somewhere between 50% and 90% of real website traffic is on mobile, depending on the site. And yet companies routinely design and build on desktop, then check mobile at the end, if at all. The result is sites that technically work on phones and feel like an afterthought, because they were one.
+
+This setup inverts that by circumstance. Most of the work on this site has been directed from my phone, reviewing changes on my phone, on the same kind of device most visitors will use. Bugs that only exist on mobile, tap targets that are too small, layouts that overflow, animations that jank, get caught immediately because mobile is the primary review surface, not the final checkbox. Desktop gets checked too, and it matters. But the default experience, the one that gets the iteration budget, is the phone.
+
+That is an advantage I did not plan, and now would not give up. If most of your traffic is mobile, your development loop should be mobile too.
