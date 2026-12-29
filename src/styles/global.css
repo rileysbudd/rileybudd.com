@@ -423,3 +423,113 @@ canvas {
   pointer-events: none;
 }
 
+
+/* ---- Controls: one styling system for buttons, toggles, sliders ----
+   Recessed well + raised magenta-tint thumb, shared by the dock and
+   in-page controls. Components in src/components/controls/ wrap these. */
+.well {
+  border: 1px solid var(--well-border);
+  border-radius: 999px;
+  background: var(--well);
+  box-shadow: var(--well-shadow);
+}
+.on-dark {
+  --well: rgb(255 255 255 / 0.07);
+  --well-border: rgb(255 255 255 / 0.09);
+  --well-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.45),
+    inset 0 -1px 0 rgb(255 255 255 / 0.14);
+  --control-muted: rgb(180 220 235 / 0.6);
+}
+.ctl-toggle {
+  display: flex;
+  gap: 0.25rem;
+  padding: 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+.ctl-toggle button {
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--control-muted, var(--muted));
+  cursor: pointer;
+  transition: color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ctl-toggle button svg { width: 1.05rem; height: 1.05rem; }
+.ctl-toggle button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent-magenta) 26%, transparent);
+  box-shadow:
+    0 1px 4px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 var(--edge-highlight);
+  color: var(--accent-magenta);
+}
+.ctl-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: calc(2rem + 6px);
+  padding: 3px;
+  border: 1px solid var(--well-border);
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--accent-magenta) 26%, transparent) var(--fill, 50%),
+      var(--well) var(--fill, 50%));
+  box-shadow: var(--well-shadow);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ctl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2.375rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 0;
+  background:
+    var(--thumb-icon, none) center / 1.05rem no-repeat,
+    linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent),
+      color-mix(in srgb, var(--accent-magenta) 26%, transparent)),
+    #141c24;
+  box-shadow:
+    0 1px 4px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 var(--edge-highlight);
+}
+.ctl-slider::-moz-range-thumb {
+  width: 2.375rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 0;
+  background:
+    var(--thumb-icon, none) center / 1.05rem no-repeat,
+    linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent),
+      color-mix(in srgb, var(--accent-magenta) 26%, transparent)),
+    #141c24;
+  box-shadow:
+    0 1px 4px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 var(--edge-highlight);
+}
+.ctl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--well-border);
+  background: color-mix(in srgb, var(--accent-magenta) 26%, transparent);
+  box-shadow:
+    0 1px 4px rgb(0 0 0 / 0.35),
+    inset 0 1px 0 var(--edge-highlight);
+  color: var(--accent-magenta);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ctl-btn svg { width: 1.05rem; height: 1.05rem; }

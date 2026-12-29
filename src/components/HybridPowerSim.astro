@@ -19,6 +19,8 @@ const {
   batteryKwh = 400,
   initialDemandKw = 420,
 } = Astro.props;
+import Toggle from './controls/Toggle.astro';
+import Slider from './controls/Slider.astro';
 ---
 
 <div
@@ -28,21 +30,21 @@ const {
   data-battery-kwh={batteryKwh}
   data-initial-demand-kw={initialDemandKw}
 >
-  <div class="sim-card content-panel">
+  <div class="sim-card content-panel on-dark">
   <div class="stage" data-stage>
-    <div class="view-toggle" role="group" aria-label="Camera view">
-      <button type="button" data-view-btn="persp" aria-pressed="true"
-        aria-label="3/4 view" title="3/4 view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></button>
-      <button type="button" data-view-btn="top" aria-pressed="false"
-        aria-label="Top view" title="Top view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg></button>
-    </div>
+    <Toggle class="view-toggle" label="Camera view" active="persp"
+      dataAttr="data-view-btn"
+      options={[
+        { value: 'persp', icon: 'box', label: '3/4 view' },
+        { value: 'top', icon: 'square', label: 'Top view' },
+      ]} />
   </div>
   <div class="control-bar">
     <strong class="demand-label" data-demand-label></strong>
     <div class="slider-wrap"><span class="move-tag" data-move-hint><svg class="tag-shape" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="M4.5 12.5 Q1 16 4.5 19.5 L17 30.5 Q19 32 22 32 L94 32 Q100 32 100 26 L100 6 Q100 0 94 0 L22 0 Q19 0 17 1.5 Z" fill="#10defa"/></svg><span>move me</span></span>
     <label class="demand-control">
-      <input type="range" min="0" max="900" step="10" value={initialDemandKw}
-        data-demand aria-label="Power demand in kilowatts" />
+      <Slider min={0} max={900} step={10} value={initialDemandKw}
+        icon="zap" label="Power demand in kilowatts" dataAttr="data-demand" />
     </label></div>
   </div>
     <div class="readouts" aria-live="off">
@@ -109,35 +111,6 @@ const {
     right: 0.75rem;
     top: 0.75rem;
     z-index: 2;
-    display: flex;
-    gap: 0.25rem;
-    padding: 3px;
-    border: 1px solid rgb(255 255 255 / 0.09);
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.07);
-    box-shadow:
-      inset 0 1px 3px rgb(0 0 0 / 0.45),
-      inset 0 -1px 0 rgb(255 255 255 / 0.14);
-  }
-  .view-toggle button {
-    display: grid;
-    place-items: center;
-    width: 2.375rem;
-    height: 2rem;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: rgb(180 220 235 / 0.6);
-    cursor: pointer;
-    transition: color 0.2s ease;
-  }
-  .view-toggle button svg { width: 1.05rem; height: 1.05rem; }
-  .view-toggle button[aria-pressed='true'] {
-    background: color-mix(in srgb, #e12699 26%, transparent);
-    box-shadow:
-      0 1px 4px rgb(0 0 0 / 0.5),
-      inset 0 1px 0 rgb(255 255 255 / 0.14);
-    color: #e12699;
   }
   .demand-control {
     flex: 1;
@@ -149,43 +122,6 @@ const {
   }
   .demand-control .zap { display: grid; place-items: center; }
   .demand-control .zap svg { width: 1.1rem; height: 1.1rem; }
-  .demand-control input[type='range'] {
-    flex: 1;
-    min-width: 0;
-  }
-  .demand-control input[type='range'] {
-    -webkit-appearance: none;
-    appearance: none;
-    height: calc(2rem + 6px);
-    padding: 3px;
-    border: 1px solid rgb(255 255 255 / 0.09);
-    border-radius: 999px;
-    background:
-      linear-gradient(90deg,
-        color-mix(in srgb, #e12699 26%, transparent) var(--fill, 47%),
-        rgb(255 255 255 / 0.07) var(--fill, 47%));
-    box-shadow:
-      inset 0 1px 3px rgb(0 0 0 / 0.45),
-      inset 0 -1px 0 rgb(255 255 255 / 0.14);
-    cursor: pointer;
-  }
-  .demand-control input[type='range']::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 2.375rem;
-    height: 2rem;
-    border-radius: 999px;
-    border: 0;
-    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23e12699%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpolygon%20points%3D%2713%202%203%2014%2012%2014%2011%2022%2021%2010%2012%2010%2013%202%27/%3E%3C/svg%3E") center / 1.05rem no-repeat, linear-gradient(color-mix(in srgb, #e12699 26%, transparent), color-mix(in srgb, #e12699 26%, transparent)), #141c24;
-    box-shadow: 0 1px 4px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.14);
-  }
-  .demand-control input[type='range']::-moz-range-thumb {
-    width: 2.375rem;
-    height: 2rem;
-    border-radius: 999px;
-    border: 0;
-    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23e12699%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpolygon%20points%3D%2713%202%203%2014%2012%2014%2011%2022%2021%2010%2012%2010%2013%202%27/%3E%3C/svg%3E") center / 1.05rem no-repeat, linear-gradient(color-mix(in srgb, #e12699 26%, transparent), color-mix(in srgb, #e12699 26%, transparent)), #141c24;
-    box-shadow: 0 1px 4px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.14);
-  }
 
   .slider-wrap { position: relative; }
   .move-tag {

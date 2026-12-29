@@ -1,0 +1,10 @@
+---
+// Raised magenta-tint button/link with optional Feather icon.
+import { iconSvg } from './icons';
+interface Props { href?: string; icon?: string; label: string; class?: string }
+const { href, icon, label, class: cls = '' } = Astro.props;
+const inner = `${icon ? iconSvg(icon) : ''}<span>${label}</span>`;
+---
+{href
+  ? <a class={`ctl-btn ${cls}`} href={href} set:html={inner} />
+  : <button type="button" class={`ctl-btn ${cls}`} set:html={inner} />}

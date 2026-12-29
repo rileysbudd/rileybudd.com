@@ -1,0 +1,16 @@
+---
+// Range slider in a recessed well with fill highlight and icon thumb.
+// Caller wires the input event; set --fill on input to move the fill.
+import { iconDataUri } from './icons';
+interface Props {
+  min?: number; max?: number; step?: number; value: number;
+  icon?: string; label: string; dataAttr?: string; class?: string;
+}
+const { min = 0, max = 100, step = 1, value, icon = 'zap', label,
+  dataAttr = 'data-slider', class: cls = '' } = Astro.props;
+const fill = `${((value - min) / (max - min)) * 100}%`;
+---
+<input type="range" class={`ctl-slider ${cls}`} min={min} max={max}
+  step={step} value={value} aria-label={label}
+  {...{ [dataAttr]: '' }}
+  style={`--fill:${fill};--thumb-icon:${iconDataUri(icon)}`} />
