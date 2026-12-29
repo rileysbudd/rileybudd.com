@@ -1,4 +1,5 @@
 ---
+
 title: 'The Dev Setup: Building This Site With an Agent'
 description: 'How this site gets built: Muse as the agent, GitHub as the source of truth, GitHub Actions deploying to Fly.io on every commit, and Astro, Caddy, and Docker underneath. Fast iteration, mobile-first by circumstance.'
 publishedDate: 2026-12-28
@@ -7,11 +8,17 @@ order: 2
 draft: false
 ---
 
-The most valuable thing in web development is fast iteration. Not fast typing, not a fast framework. The loop from "I have an idea" to "I am looking at it live on my phone" being short enough that you actually run it, dozens of times, instead of batching changes and hoping.
+Fast iteration is valuable in development. The loop from "I have an idea" to "I am looking at it live on my phone" should be short enough that you actually run it, dozens of times, instead of batching changes and hoping.
 
-This site is built to make that loop as short as I can make it, and the biggest reason it works is that I am not writing most of the code by hand. I work with Muse, an agent that can read the repo, make changes, commit them, and verify the result. A typical change here goes: I describe what I want, often from my phone. Muse edits the code and pushes to GitHub. GitHub Actions builds and deploys to Fly.io automatically on every commit to the dev branch. A minute or two later I am looking at the change on the live preview, and I either approve it or say what is wrong with it.
+The devops flow for this site is set up to make that loop as short as possible with existing, low-friction agent tools. It's important to note: I still read documentation, and I code, which helps produce better work product. But most of the coding here is done by Muse from Meta, which has a connector into GitHub. When I ask for a change to the site via the chat interface, Muse can read the GitHub repo for this site, make changes, commit them, and verify the result.
 
-That loop is the whole game. The hybrid power visualizer on this site went through dozens of iterations in a few days: camera angles, flow ribbons, control styling, light mode palette, exhaust cone geometry. None of those iterations were precious. Each one was cheap enough to throw away, which is exactly why the final version is good. When iteration is expensive, you defend your first draft. When it is cheap, you keep going until it is right.
+Muse is not the "best" coding agent on the market. Claude Code is arguably better at coding, and I have not yet tried Grok Bot, Codex, or Hermes agents. But Muse has an easy-to-use interface and a browser feature that comes in handy. I may try other setups in the future.
+
+A typical change looks like this: I describe what I want, usually from my phone. Muse edits the code and pushes to GitHub. GitHub Actions builds and deploys to Fly.io automatically on every commit to the dev branch. A minute or two later I am looking at the change on the live dev page from Chrome. From there I can iterate as needed.
+
+That's the whole loop. Muse + GitHub + Fly.io and my phone's Chrome browser.
+
+Things like the control panel behavior and the hybrid power visualizer on this site went through dozens (hundreds?) of iterations in a few days: camera angles, animations, styling, light mode palette, etc. None of those iterations cost much. They were cheap enough to throw away, which is why the finished result is good. When iteration is expensive, you defend the first draft. When iteration is cheap, you keep going till you get what you want.
 
 ## The agent does the work, I keep the decisions
 
