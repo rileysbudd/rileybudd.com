@@ -6,7 +6,10 @@ import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://rileybudd.com',
+  // Absolute URLs (canonical, OG images, sitemap) derive from this.
+  // Preview deploys set SITE_URL to their own domain (fly.toml build
+  // args) so dev pages link back to dev; production defaults here.
+  site: process.env.SITE_URL || 'https://rileybudd.com',
 
   // Static output: `astro build` emits plain files into dist/, which Caddy
   // serves directly. If this ever needs SSR, swap to `output: 'server'` plus

@@ -9,6 +9,8 @@ primary_region = "sjc"
 
 [build]
   dockerfile = "Dockerfile"
+  [build.args]
+    SITE_URL = "https://rileybudd-com-dev.fly.dev"
 
 [http_service]
   internal_port = 8080
