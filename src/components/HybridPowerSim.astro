@@ -39,6 +39,8 @@ import Hint from './controls/Hint.astro';
         { value: 'persp', icon: 'box', label: '3/4 view' },
         { value: 'top', icon: 'square', label: 'Top view' },
       ]} />
+    <Hint id="hybrid-view" text="toggle me!" direction="right"
+      dismissOn="[data-view-btn]" class="view-hint" />
   </div>
   <div class="control-bar">
     <strong class="demand-label" data-demand-label></strong>
@@ -125,6 +127,10 @@ import Hint from './controls/Hint.astro';
   .demand-control .zap svg { width: 1.1rem; height: 1.1rem; }
 
   .slider-wrap { position: relative; }
+  :global(.view-hint) {
+    top: calc(0.75rem + 1.19rem);
+    right: calc(0.75rem + 5.6rem);
+  }
   :global(.sim-hint) {
     top: 50%;
     left: calc(var(--fill, 47%) + 1.7rem);

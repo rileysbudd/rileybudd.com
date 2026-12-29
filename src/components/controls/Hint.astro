@@ -6,7 +6,7 @@
 interface Props {
   id: string;
   text: string;
-  direction?: 'left' | 'down';
+  direction?: 'left' | 'right' | 'down';
   dismissOn?: string;
   timeoutMs?: number;
   class?: string;
@@ -14,7 +14,9 @@ interface Props {
 }
 const { id, text, direction = 'left', dismissOn, timeoutMs = 0,
   class: cls = '', style } = Astro.props;
-const shape = direction === 'down'
+const shape = direction === 'right'
+  ? 'M95.5 12.5 Q99 16 95.5 19.5 L83 30.5 Q81 32 78 32 L6 32 Q0 32 0 26 L0 6 Q0 0 6 0 L78 0 Q81 0 83 1.5 Z'
+  : direction === 'down'
   ? 'M6 0 L94 0 Q100 0 100 6 L100 62 Q100 68 94 68 L62 68 L52 94 Q50 98 48 94 L38 68 L6 68 Q0 68 0 62 L0 6 Q0 0 6 0 Z'
   : 'M4.5 12.5 Q1 16 4.5 19.5 L17 30.5 Q19 32 22 32 L94 32 Q100 32 100 26 L100 6 Q100 0 94 0 L22 0 Q19 0 17 1.5 Z';
 const viewBox = direction === 'down' ? '0 0 100 100' : '0 0 100 32';
