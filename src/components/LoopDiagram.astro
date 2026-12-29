@@ -58,7 +58,7 @@ const arcs = nodes.map((n, i) => arc(n, nodes[(i + 1) % nodes.length]));
       ))}
       {nodes.map((n) => (
         <g>
-          <circle cx={n.x} cy={n.y} r="72" class="node" />
+          <circle cx={n.x} cy={n.y} r="78" class="node" />
           {logos[n.icon] ? (
             <svg x={n.x - 34} y={n.y - 56} width="68" height="52"
               viewBox={logos[n.icon].viewBox} preserveAspectRatio="xMidYMid meet">
