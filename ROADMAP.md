@@ -6,16 +6,38 @@ Settled decisions live in `AGENTS.md`; this file is for what is not settled yet.
 ## Now
 
 - **Hybrid home page** (decided 2026-12-26): home (`/`) becomes one scrolling
-  page with hash-anchored sections (`/#home`, `/#work`, `/#writing`,
-  `/#contact`); deeper content stays on real pages (`/work`, `/writing`,
-  `/writing/<slug>`). Dock buttons smooth-scroll on home, navigate to the
+  page with hash-anchored sections (`/#home`, `/#work`, `/#essays`,
+  `/#contact`); deeper content stays on real pages (`/work`, `/essays`,
+  `/essays/<slug>`). Dock buttons smooth-scroll on home, navigate to the
   anchored section from other pages; active icon follows scroll position
   (scroll-spy) on home. Essays keep their own URLs and flat reading layout.
   - Gated on: what goes in the home sections (see conversion goal below).
+    Needs more home content to scroll through before a scroll rail makes
+    sense (2026-12-28).
+  - Navigation design discussion (2026-12-28): bottom dock stays global
+    and invariant; contextual controls enter as a second panel.
+    Candidates: left vertical rail (scroll-position metaphor, avoids
+    scrollbar/right thumb; mobile text is edge-to-edge so needs content
+    padding or translucency), top-right cluster (zero interference,
+    worst thumb reach; controls are low-frequency so maybe fine), or
+    rail on desktop + top-right on mobile. Side panel disappears
+    off-screen completely when the dock is manually pushed down (one
+    hide state, two panels); scroll auto-hide maybe dock-only so the
+    rail stays as position indicator. Contextual sets: home = section
+    toggle with scroll-spy; /writing index = category toggles when
+    categories exist; /writing/<essay> = home + back-to-/writing +
+    prev/next essay (stop at ends, no wrap); /work mirrors writing.
+    Alternative considered: contextual buttons inside the dock itself
+    (home button invariant leftmost). Prototype placements and judge
+    on Pixel before committing.
+  - **/about** may return as in-depth bio (2026-12-28): home top
+    section is the short ProfileCard version linking to /about long
+    version (career arc, resume material). Keeps home from becoming
+    a CV.
 
 ## Next
 
-- **Writing pipeline**: finish and publish real essays (currently test essays
+- **Essays pipeline**: finish and publish real essays (currently test essays
   only). Drafts live in Notion under Writing → "Articles that should exist:";
   "Poker Table Economics" and "The Great Dick Measuring Contest" are the
   active ones. Essays are markdown/MDX in `src/content/essays/`.
@@ -32,7 +54,7 @@ Settled decisions live in `AGENTS.md`; this file is for what is not settled yet.
 - **Surfacing post-2024 work** on the home page (resume ends in 2024;
   National Review GTM/GA4, Digital Will Ads, agent-memory research are not
   on it).
-- **Writing nav icon**: `pen-tool` (current) vs `edit-2` (clearer at small
+- **Essays nav icon**: `pen-tool` (current) vs `edit-2` (clearer at small
   size). Undecided.
 - **Code-style header tags** (e.g. `<name>Riley Budd</name>`): sparing
   signature recommended; placement (wordmark / ProfileCard / all h1s)
