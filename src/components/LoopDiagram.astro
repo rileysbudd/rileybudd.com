@@ -78,8 +78,8 @@ nodes.forEach((n, i) => {
   const mid = (a0 + a1) / 2;
   arrowLabels.push({
     text: n.sub,
-    x: cx + (r + 42) * Math.cos(mid),
-    y: cy + (r + 42) * Math.sin(mid) + 9,
+    x: cx + (r + 50) * Math.cos(mid),
+    y: cy + (r + 50) * Math.sin(mid) + 9,
   });
   const [ex, ey] = pts[pts.length - 1];
   const tangent = a1 + Math.PI / 2;
@@ -176,6 +176,12 @@ nodes.forEach((n, i) => {
     font-size: 30px;
     fill: var(--muted);
     text-anchor: middle;
+    /* Halo in page background color: if an arc ever passes behind a
+       label, the label knocks it out instead of overlaying it. */
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 9px;
+    stroke-linejoin: round;
   }
   .center {
     font-family: 'Caveat Variable', cursive;
