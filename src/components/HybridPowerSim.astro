@@ -834,7 +834,7 @@ import Hint from './controls/Hint.astro';
       }
 
       // Visuals from state.
-      const spin = reduced ? 0.6 : 9 + (sim.gen / genRated) * 7;
+      const spin = reduced ? 0 : 9 + (sim.gen / genRated) * 7;
       fan.rotation.x -= dt * spin;
       rotor.rotation.x -= dt * spin * 0.8;
       shaft.rotation.x -= dt * spin;
@@ -866,16 +866,16 @@ import Hint from './controls/Hint.astro';
       read.soc.textContent = `${Math.round(sim.soc * 100)}%`;
 
       if (CAM_DIR.distanceTo(camTarget) > 0.001) {
-        CAM_DIR.lerp(camTarget, Math.min(1, dt * 3.2)).normalize();
+        CAM_DIR.lerp(camTarget, reduced ? 1 : Math.min(1, dt * 3.2)).normalize();
         const upTarget = camTarget === CAM_TOP
           ? new THREE.Vector3(0, 0, -1)
           : new THREE.Vector3(0, 1, 0);
-        camera.up.lerp(upTarget, Math.min(1, dt * 3.2)).normalize();
+        camera.up.lerp(upTarget, reduced ? 1 : Math.min(1, dt * 3.2)).normalize();
         placeCamera();
       }
-      advancePath(genPath, sim.gen, dt, CYAN);
-      advancePath(batPath, -sim.batKw, dt, sim.batKw > 25 ? MAGENTA : CYAN);
-      advancePath(loadPath, load, dt, MAGENTA);
+      advancePath(genPath, sim.gen, reduced ? 0 : dt, CYAN);
+      advancePath(batPath, -sim.batKw, reduced ? 0 : dt, sim.batKw > 25 ? MAGENTA : CYAN);
+      advancePath(loadPath, load, reduced ? 0 : dt, MAGENTA);
       renderer.render(scene, camera);
     }
     raf = requestAnimationFrame(frame);
