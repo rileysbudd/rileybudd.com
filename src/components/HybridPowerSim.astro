@@ -299,8 +299,8 @@ import Hint from './controls/Hint.astro';
     magentaGlow.position.set(3.6, 1.2, 2.2);
     scene.add(magentaGlow);
 
-    const CYAN = lightTheme ? 0x06738c : 0x10defa;
-    const MAGENTA = lightTheme ? 0xc2187a : 0xe12699;
+    let CYAN = lightTheme ? 0x06738c : 0x10defa;
+    let MAGENTA = lightTheme ? 0xc2187a : 0xe12699;
     const glass = new THREE.MeshPhysicalMaterial({
       color: 0x9fd8e8, transparent: true, opacity: 0.3,
       roughness: 0.15, metalness: 0.05, side: THREE.DoubleSide,
@@ -317,6 +317,7 @@ import Hint from './controls/Hint.astro';
     const glowCyan = new THREE.MeshBasicMaterial({ color: CYAN });
     const glowMagenta = new THREE.MeshBasicMaterial({ color: MAGENTA });
 
+    const labels = [];
     const label = (text, x, y, z) => {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 96;
@@ -331,6 +332,7 @@ import Hint from './controls/Hint.astro';
       sprite.scale.set(2.4, 0.45, 1);
       sprite.position.set(x, y, z);
       scene.add(sprite);
+      labels.push({ text, canvas: c, sprite });
       return sprite;
     };
 
@@ -730,11 +732,45 @@ import Hint from './controls/Hint.astro';
     const ro = new ResizeObserver(resize);
     ro.observe(stage);
 
+    // Live theme swap: remap palette colors across scene materials,
+    // lights, and label sprites.
+    const applyTheme = () => {
+      const light = document.documentElement.dataset.theme === 'light';
+      const nextCyan = light ? 0x06738c : 0x10defa;
+      const nextMagenta = light ? 0xc2187a : 0xe12699;
+      const remap = (col) => {
+        if (!col) return;
+        const hex = col.getHex();
+        if (hex === CYAN) col.setHex(nextCyan);
+        else if (hex === MAGENTA) col.setHex(nextMagenta);
+      };
+      scene.traverse((o) => {
+        if (o.isLight) remap(o.color);
+        const mats = o.material
+          ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+        mats.forEach((m) => { remap(m.color); remap(m.emissive); });
+      });
+      CYAN = nextCyan; MAGENTA = nextMagenta;
+      labels.forEach(({ text, canvas, sprite }) => {
+        const g = canvas.getContext('2d');
+        g.clearRect(0, 0, canvas.width, canvas.height);
+        g.font = '600 44px "JetBrains Mono", monospace';
+        g.textAlign = 'center';
+        g.fillStyle = light ? '#0b4a5c' : '#aee9f7';
+        g.fillText(text, 256, 60);
+        sprite.material.map.needsUpdate = true;
+      });
+    };
+    const themeObserver = new MutationObserver(applyTheme);
+    themeObserver.observe(document.documentElement,
+      { attributes: true, attributeFilter: ['data-theme'] });
+
     function frame(now) {
       if (!root.isConnected) {
         // Mini-router swapped us out: full teardown.
         cancelAnimationFrame(raf);
         ro.disconnect();
+        themeObserver.disconnect();
         renderer.dispose();
         scene.traverse((o) => {
           o.geometry?.dispose?.();

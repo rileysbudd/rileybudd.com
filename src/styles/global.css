@@ -557,11 +557,12 @@ canvas {
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #0a1118;
+  color: light-dark(#ffffff, #0a1118);
   white-space: nowrap;
   pointer-events: none;
   transition: opacity 0.4s ease;
 }
+.hint .hint-shape path { fill: light-dark(#06738c, #10defa); }
 .hint .hint-shape {
   position: absolute;
   inset: 0;
