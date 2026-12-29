@@ -17,8 +17,8 @@ Hybrid architecture splits the difference. The turbine drives a generator at nea
 
 <HybridPowerSim generatorKw={500} batteryKwh={400} initialDemandKw={420} />
 
-Drag the demand around: spike it, drop it to nothing. The generator trace
-barely moves; the battery's power flow reverses direction to cover the
-difference, and its charge level is the running integral of every
-mismatch it has absorbed. Size the battery for the fluctuations, size
-the turbine for the average, so neither has to be sized for the peak.
+Drag the demand around: spike it, drop it to nothing. The generator trace barely moves, while the battery's power flow moves up and down, sometimes reversing direction to cover the difference. The battery's charge level is the running integral of every mismatch it has absorbed.
+
+Hybrid power systems can be less expensive than similarly capable conventional systems because the main power plant is usually sized for average power demand, instead of being oversized to accommodate peak power. Peak power demand is then supplied by the battery and main power plant together.
+
+Hybrid powertrains like the one shown in this visualizer already power diesel-electric locomotives. Some consumer vehicles have similar systems as well, with a small piston engine instead of a turbine (often referred to as a "range-extender"). Grid-scale energy storage that uses pumped hydro, electrochemical batteries, thermal batteries, and other energy storage systems have also been deployed to power electrical grids and industrial plants. Many home solar systems with back-up battery swap solar panels in place of the turbine and generator.
