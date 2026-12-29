@@ -12,11 +12,11 @@ from `src/version.ts`. They read git metadata from env vars first because
 `.dockerignore` excludes `.git` from the image build.
 
 Nav highlighting in `src/components/Header.astro` is prefix matching, so a
-section stays highlighted on its child pages (`/essays/test-essay`
-highlights Essays). Root stays an exact match — every path starts with
+section stays highlighted on its child pages (`/writing/test-essay`
+highlights Writing). Root stays an exact match — every path starts with
 `/` — and the match ends on a `/` boundary so sibling sections do not bleed
 into each other (`/workshop` vs `/work`). Applied 2026-12-14, when
-`/essays` got its first child page.
+`/essays` (now `/writing`, renamed 2026-12-28) got its first child page.
 
 Theme follows the OS by default. Design tokens in `src/styles/global.css`
 use `light-dark()` so each is defined once; the header toggle forces a
@@ -52,7 +52,7 @@ use Caveat, self-hosted via Fontsource and imported in `BaseLayout`.
 ## Content: markdown in the repo, not a CMS
 
 Essays are markdown files in `src/content/essays/`, one file per
-essay, filename becomes the slug (`/essays/<filename>`). Frontmatter is
+essay, filename becomes the slug (`/writing/<filename>`; route renamed from `/essays` 2026-12-28, collection/component names kept). Frontmatter is
 validated at build time against the schema in `src/content.config.ts`
 (title, description, author, publishedDate, optional updatedDate, tags,
 draft). The index page and one page per essay are generated from the
@@ -80,6 +80,15 @@ needs beyond files in the repo. A git-based editor (Keystatic, Tina, Decap)
 is the middle step — CMS-shaped UI, markdown files underneath. Either way
 the Astro side barely changes, because collection loaders abstract where
 entries come from.
+
+## Social preview images
+
+Preview (OG/Twitter) images are **1200x630 JPG**, kept under `public/`
+(e.g. `public/work/hybrid-power-og.jpg`), referenced from content
+frontmatter `image:` and emitted as both `og:image` and `twitter:image`
+(Open Graph covers Facebook/LinkedIn/Slack/iMessage/WhatsApp/etc.;
+twitter: tags cover X). JPG under ~300KB keeps WhatsApp happy. The same
+image doubles as the card thumbnail on index pages. Decided 2026-12-28.
 
 ## Planned: mounting an app alongside the site
 
