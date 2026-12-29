@@ -1,7 +1,9 @@
 ---
+import rough from 'roughjs';
+
 // The dev loop: human -> Muse -> GitHub -> Fly.io -> live site -> human.
 // Hand-drawn SVG in the RadarChart spirit: Caveat labels, theme tokens,
-// roughened strokes via feTurbulence displacement. Zero client JS.
+// rough.js sketch strokes, same settings as RadarChart. Zero client JS.
 const nodes = [
   { label: 'Human', sub: 'idea, judgment', x: 450, y: 92, icon: 'user' },
   { label: 'Muse', sub: 'writes the code', x: 716, y: 268, icon: 'muse' },
@@ -21,44 +23,98 @@ const icons = {
   plane: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
   globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
 };
-// Arc between consecutive nodes, trimmed so arrowheads clear the circles.
-function arc(a, b) {
-  const cx = 450, cy = 340;
+// Same sketch engine/settings as RadarChart: rough.js, seeded so the
+// drawing is stable between builds.
+const gen = rough.generator();
+const sketch = { roughness: 1.6, bowing: 1.2 };
+const toSpecs = (drawable) =>
+  gen.toPaths(drawable).map((p) => ({
+    d: p.d,
+    fill: p.fill ?? 'none',
+    stroke: p.stroke ?? 'none',
+    strokeWidth: p.strokeWidth ?? 1,
+  }));
+
+const nodePaths = nodes.flatMap((n, i) =>
+  toSpecs(
+    gen.circle(n.x, n.y, 156, {
+      ...sketch,
+      seed: 300 + i * 17,
+      stroke: 'var(--accent)',
+      strokeWidth: 3,
+      fill: 'var(--accent)',
+      fillStyle: 'solid',
+    }),
+  ).map((p) => ({ ...p, fillOpacity: p.fill === 'none' ? undefined : 0.08 })),
+);
+
+// Arcs sampled as point curves so rough.js sketches them as one stroke;
+// arrowheads are two short sketch lines at the arc end, tangent-aligned.
+const arcPaths = [];
+nodes.forEach((n, i) => {
+  const m = nodes[(i + 1) % nodes.length];
+  const cx = 450, cy = 340, r = 262;
   const ang = (p) => Math.atan2(p.y - cy, p.x - cx);
-  const r = 262;
-  const a0 = ang(a) + 0.30, a1 = ang(b) - 0.30;
-  const p0 = [cx + r * Math.cos(a0), cy + r * Math.sin(a0)];
-  const p1 = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)];
-  return `M ${p0[0].toFixed(1)} ${p0[1].toFixed(1)} A ${r} ${r} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;
-}
-const arcs = nodes.map((n, i) => arc(n, nodes[(i + 1) % nodes.length]));
+  let a0 = ang(n) + 0.34;
+  let a1 = ang(m) - 0.34;
+  if (a1 <= a0) a1 += Math.PI * 2;
+  const pts = [];
+  for (let k = 0; k <= 16; k++) {
+    const a = a0 + ((a1 - a0) * k) / 16;
+    pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  arcPaths.push(
+    ...toSpecs(
+      gen.curve(pts, {
+        ...sketch,
+        seed: 500 + i * 13,
+        stroke: 'var(--accent-magenta)',
+        strokeWidth: 3,
+      }),
+    ),
+  );
+  const [ex, ey] = pts[pts.length - 1];
+  const tangent = a1 + Math.PI / 2;
+  for (const spread of [2.75, -2.75]) {
+    const hx = ex + 26 * Math.cos(tangent + spread);
+    const hy = ey + 26 * Math.sin(tangent + spread);
+    arcPaths.push(
+      ...toSpecs(
+        gen.line(ex, ey, hx, hy, {
+          ...sketch,
+          roughness: 1.2,
+          seed: 700 + i * 7 + (spread > 0 ? 1 : 2),
+          stroke: 'var(--accent-magenta)',
+          strokeWidth: 3,
+        }),
+      ),
+    );
+  }
+});
+
 ---
 
 <figure class="loop">
   <svg viewBox="0 0 900 680" role="img"
     aria-label="Diagram of the development loop: human to Muse to GitHub to Fly.io to live site and back to human">
     <defs>
-      <filter id="roughen">
-        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="7" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" />
-      </filter>
-      <linearGradient id="muse-grad" x1="100%" y1="100%" x2="0%" y2="0%">
+            <linearGradient id="muse-grad" x1="100%" y1="100%" x2="0%" y2="0%">
         <stop offset="25%" stop-color="#0082fb" />
         <stop offset="70%" stop-color="#0064e0" />
         <stop offset="100%" stop-color="#0040dc" />
       </linearGradient>
-      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
-        markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead" />
-      </marker>
-    </defs>
-    <g filter="url(#roughen)">
-      {arcs.map((d) => (
-        <path d={d} class="arc" marker-end="url(#arrow)" />
-      ))}
-      {nodes.map((n) => (
+          </defs>
+    {arcPaths.map((p) => (
+      <path d={p.d} fill="none" style={`stroke:${p.stroke}`}
+        stroke-width={p.strokeWidth} stroke-linecap="round" opacity="0.9" />
+    ))}
+    {nodePaths.map((p) => (
+      <path d={p.d} style={`fill:${p.fill};stroke:${p.stroke}`}
+        fill-opacity={p.fillOpacity} stroke-width={p.strokeWidth}
+        stroke-linejoin="round" stroke-linecap="round" />
+    ))}
+    {nodes.map((n) => (
         <g>
-          <circle cx={n.x} cy={n.y} r="78" class="node" />
           {logos[n.icon] ? (
             <svg x={n.x - 34} y={n.y - 56} width="68" height="52"
               viewBox={logos[n.icon].viewBox} preserveAspectRatio="xMidYMid meet">
@@ -70,7 +126,6 @@ const arcs = nodes.map((n, i) => arc(n, nodes[(i + 1) % nodes.length]));
           )}
         </g>
       ))}
-    </g>
     {nodes.map((n) => (
       <g>
         <text x={n.x} y={n.y + 34} class="label">{n.label}</text>
@@ -90,21 +145,6 @@ const arcs = nodes.map((n, i) => arc(n, nodes[(i + 1) % nodes.length]));
     width: 100%;
     height: auto;
     display: block;
-  }
-  .arc {
-    fill: none;
-    stroke: var(--accent-magenta);
-    stroke-width: 3.5;
-    stroke-linecap: round;
-    opacity: 0.85;
-  }
-  .arrowhead {
-    fill: var(--accent-magenta);
-  }
-  .node {
-    fill: color-mix(in srgb, var(--accent) 8%, transparent);
-    stroke: var(--accent);
-    stroke-width: 3;
   }
   .icon {
     fill: none;
