@@ -60,7 +60,7 @@ const toSpecs = (drawable) =>
 
 const nodePaths = nodes.flatMap((n, i) =>
   toSpecs(
-    gen.circle(n.x, n.y, 156, {
+    gen.circle(n.x, n.y, 178, {
       ...sketch,
       seed: 300 + i * 17,
       stroke: 'var(--accent)',
@@ -194,7 +194,7 @@ nodes.forEach((n, i) => {
   }
   .label {
     font-family: 'Caveat Variable', cursive;
-    font-size: 47px;
+    font-size: 43px;
     font-weight: 700;
     fill: var(--fg);
     text-anchor: middle;
