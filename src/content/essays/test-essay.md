@@ -3,6 +3,7 @@ title: 'Test Essay'
 description: 'A test essay proving the content pipeline: markdown file in, rendered page out.'
 author: 'Riley Budd'
 publishedDate: 2026-12-14
+draft: true
 tags: ['meta']
 ---
 

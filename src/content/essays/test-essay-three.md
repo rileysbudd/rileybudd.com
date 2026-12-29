@@ -3,6 +3,7 @@ title: 'Test Essay Three'
 description: 'Third test essay, completing the set on the index page.'
 author: 'Riley Budd'
 publishedDate: 2026-12-12
+draft: true
 tags: ['meta']
 ---
 
