@@ -447,7 +447,8 @@ canvas {
   padding: 3px;
   -webkit-tap-highlight-color: transparent;
 }
-.ctl-toggle button {
+.ctl-toggle button,
+.ctl-toggle a {
   display: grid;
   place-items: center;
   width: 2.375rem;
@@ -458,11 +459,14 @@ canvas {
   background: transparent;
   color: var(--control-muted, var(--muted));
   cursor: pointer;
+  text-decoration: none;
   transition: color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
-.ctl-toggle button svg { width: 1.05rem; height: 1.05rem; }
-.ctl-toggle button[aria-pressed='true'] {
+.ctl-toggle button svg,
+.ctl-toggle a svg { width: 1.05rem; height: 1.05rem; }
+.ctl-toggle button[aria-pressed='true'],
+.ctl-toggle a[aria-current='page'] {
   background: color-mix(in srgb, var(--accent-magenta) 26%, transparent);
   box-shadow:
     0 1px 4px rgb(0 0 0 / 0.5),

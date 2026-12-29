@@ -1,6 +1,7 @@
 ---
 import feather from 'feather-icons';
 import { NAV_LINKS } from '../consts';
+import Toggle from './controls/Toggle.astro';
 
 // Icons render to inline SVG at build time; no client JS, no requests.
 const moonIcon = feather.icons.moon.toSvg({
@@ -18,16 +19,6 @@ const handleIcon = feather.icons['more-horizontal'].toSvg({
   height: 28,
   'aria-hidden': 'true',
 });
-
-// Nav links are icon-only; the label survives as aria-label + title.
-const navItems = NAV_LINKS.map((link) => ({
-  ...link,
-  svg: feather.icons[link.icon].toSvg({
-    width: 22,
-    height: 22,
-    'aria-hidden': 'true',
-  }),
-}));
 
 const rawPath = Astro.url.pathname
   .replace(/\.html$/, '')
@@ -56,18 +47,14 @@ const isActive = (href: string) =>
 
     <div id="control-panel-nav" class="nav-row">
       <nav aria-label="Primary">
-        {
-          navItems.map(({ href, label, svg }) => (
-            <a
-              href={href}
-              aria-label={label}
-              title={label}
-              aria-current={isActive(href) ? 'page' : undefined}
-            >
-              <Fragment set:html={svg} />
-            </a>
-          ))
-        }
+        <Toggle
+          label="Primary"
+          dataAttr="data-nav-link"
+          active={NAV_LINKS.find((l) => isActive(l.href))?.href ?? ''}
+          options={NAV_LINKS.map((l) => ({
+            value: l.href, href: l.href, icon: l.icon, label: l.label,
+          }))}
+        />
       </nav>
       <div class="theme-toggle" role="group" aria-label="Theme">
         <button
@@ -281,46 +268,11 @@ const isActive = (href: string) =>
     padding: 0.75rem 1rem 0.875rem;
   }
 
-  nav {
-    display: flex;
-    gap: 0.5rem;
-  }
 
-  /* Each nav button sits in a recessed well: darkened fill, inner
-     shadow, lit bottom lip. The active page's well takes a deeper
-     magenta tint to match its icon. */
-  nav a {
-    -webkit-tap-highlight-color: transparent;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 1px solid var(--well-border);
-    border-radius: 999px;
-    background: var(--well);
-    box-shadow: var(--well-shadow);
-    color: var(--muted);
-    text-decoration: none;
-    transition:
-      color 0.2s ease,
-      background 0.2s ease;
-  }
 
-  nav a:hover {
-    color: var(--fg);
-    background: color-mix(in srgb, var(--fg) 11%, transparent);
-  }
 
-  nav a[aria-current='page'] {
-    color: var(--accent-magenta);
-    background: color-mix(
-      in srgb,
-      var(--accent-magenta) 18%,
-      transparent
-    );
-  }
 
-  nav a:focus-visible,
+  :global(.ctl-toggle a:focus-visible),
   .theme-toggle button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;

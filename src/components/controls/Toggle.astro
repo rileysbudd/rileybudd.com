@@ -3,7 +3,7 @@
 // option gets the raised magenta thumb. Listen for clicks on
 // [data-toggle-btn] or pass dataAttr to name the buttons yourself.
 import { iconSvg } from './icons';
-interface Option { value: string; icon: string; label: string }
+interface Option { value: string; icon: string; label: string; href?: string }
 interface Props {
   options: Option[];
   active: string;
@@ -14,7 +14,11 @@ interface Props {
 const { options, active, label, dataAttr = 'data-toggle-btn', class: cls = '' } = Astro.props;
 ---
 <div class={`ctl-toggle well ${cls}`} role="group" aria-label={label}>
-  {options.map((o) => (
+  {options.map((o) => o.href ? (
+    <a href={o.href} {...{ [dataAttr]: o.value }}
+      aria-current={o.value === active ? 'page' : undefined}
+      aria-label={o.label} title={o.label} set:html={iconSvg(o.icon)} />
+  ) : (
     <button type="button" {...{ [dataAttr]: o.value }}
       aria-pressed={String(o.value === active)}
       aria-label={o.label} title={o.label} set:html={iconSvg(o.icon)} />
