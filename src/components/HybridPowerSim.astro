@@ -59,7 +59,7 @@ import Hint from './controls/Hint.astro';
   <div class="trace-card">
     <canvas class="trace" data-trace height="90"></canvas>
   </div>
-  <p class="sim-params">Generator rated {generatorKw} kW · Battery {batteryKwh} kWh · Time accelerated: 1 second = 1 minute</p>
+  <p class="sim-params"><span>Generator rated {generatorKw} kW · Battery {batteryKwh} kWh</span><span>Time accelerated: 1 second = 1 minute</span></p>
   </div>
 </div>
 
@@ -190,8 +190,8 @@ import Hint from './controls/Hint.astro';
     line-height: 1.55;
     letter-spacing: 0.04em;
     color: var(--muted);
-    text-wrap: balance;
   }
+  .sim-params span { display: block; }
   .caption {
     color: var(--muted);
     margin: 0.75rem 0 0;
