@@ -78,8 +78,8 @@ nodes.forEach((n, i) => {
   const mid = (a0 + a1) / 2;
   arrowLabels.push({
     text: n.sub,
-    x: cx + (r - 64) * Math.cos(mid),
-    y: cy + (r - 64) * Math.sin(mid) + 9,
+    x: cx + (r + 42) * Math.cos(mid),
+    y: cy + (r + 42) * Math.sin(mid) + 9,
   });
   const [ex, ey] = pts[pts.length - 1];
   const tangent = a1 + Math.PI / 2;
@@ -104,7 +104,7 @@ nodes.forEach((n, i) => {
 ---
 
 <figure class="loop">
-  <svg viewBox="0 0 900 680" role="img"
+  <svg viewBox="-50 -30 1000 740" role="img"
     aria-label="Diagram of the development loop: human to Muse to GitHub to Fly.io to live site and back to human">
     <defs>
             <linearGradient id="muse-grad" x1="100%" y1="100%" x2="0%" y2="0%">
