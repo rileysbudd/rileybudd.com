@@ -770,6 +770,7 @@ import Hint from './controls/Hint.astro';
       });
     };
     const themeObserver = new MutationObserver(applyTheme);
+    applyTheme();
     themeObserver.observe(document.documentElement,
       { attributes: true, attributeFilter: ['data-theme'] });
 
