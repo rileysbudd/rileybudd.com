@@ -151,6 +151,11 @@ nodes.forEach((n, i) => {
 <style>
   .loop {
     margin: 2rem 0;
+    /* Break out of the text column: wider diagram, bigger text on mobile */
+    width: min(calc(100vw - 1.5rem), 58rem);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
   }
   .loop svg {
     width: 100%;
@@ -166,14 +171,14 @@ nodes.forEach((n, i) => {
   }
   .label {
     font-family: 'Caveat Variable', cursive;
-    font-size: 40px;
+    font-size: 47px;
     font-weight: 700;
     fill: var(--fg);
     text-anchor: middle;
   }
   .sub {
     font-family: 'Caveat Variable', cursive;
-    font-size: 30px;
+    font-size: 36px;
     fill: var(--muted);
     text-anchor: middle;
     /* Halo in page background color: if an arc ever passes behind a
@@ -185,14 +190,14 @@ nodes.forEach((n, i) => {
   }
   .center {
     font-family: 'Caveat Variable', cursive;
-    font-size: 52px;
+    font-size: 62px;
     font-weight: 700;
     fill: var(--accent-magenta);
     text-anchor: middle;
   }
   .center-sub {
     font-family: 'Caveat Variable', cursive;
-    font-size: 30px;
+    font-size: 36px;
     fill: var(--muted);
     text-anchor: middle;
   }
