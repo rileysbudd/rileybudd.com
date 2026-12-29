@@ -175,7 +175,7 @@ import Hint from './controls/Hint.astro';
     font-weight: 600;
   }
   .trace-card {
-    padding: 0.25rem 1rem 0.9rem;
+    padding: 0.25rem 1rem 0.35rem;
   }
   .trace {
     display: block;
@@ -183,11 +183,14 @@ import Hint from './controls/Hint.astro';
     max-width: 100%;
   }
   .sim-params {
-    margin: 0.75rem 1rem 0;
+    margin: 0 1rem;
+    padding-bottom: 1rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
+    font-size: 0.68rem;
+    line-height: 1.55;
+    letter-spacing: 0.04em;
     color: var(--muted);
+    text-wrap: balance;
   }
   .caption {
     color: var(--muted);
