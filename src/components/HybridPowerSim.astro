@@ -748,7 +748,15 @@ import Hint from './controls/Hint.astro';
         if (o.isLight) remap(o.color);
         const mats = o.material
           ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
-        mats.forEach((m) => { remap(m.color); remap(m.emissive); });
+        mats.forEach((m) => {
+          remap(m.color); remap(m.emissive);
+          if (m.userData.additive === undefined && m.blending === THREE.AdditiveBlending)
+            m.userData.additive = true;
+          if (m.userData.additive) {
+            m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+            m.needsUpdate = true;
+          }
+        });
       });
       CYAN = nextCyan; MAGENTA = nextMagenta;
       labels.forEach(({ text, canvas, sprite }) => {
@@ -821,7 +829,8 @@ import Hint from './controls/Hint.astro';
       const loadFrac = Math.max(0, sim.gen + sim.batKw) / 900; // delivered, not demanded
       // Solid orb: fixed size, color heats magenta -> white.
       orbMat.color.setHex(MAGENTA).lerp(
-        new THREE.Color(0xffffff), loadFrac);
+        new THREE.Color(0xffffff),
+        loadFrac * (document.documentElement.dataset.theme === 'light' ? 0.3 : 1));
       orbHalo.scale.setScalar(0.65 + loadFrac * 0.95);
       orbHalo2.scale.setScalar(0.65 + loadFrac * 1.1);
 
