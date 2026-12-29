@@ -11,33 +11,54 @@ with no redirect. Changing one requires changing the other.
 from `src/version.ts`. They read git metadata from env vars first because
 `.dockerignore` excludes `.git` from the image build.
 
-Nav highlighting in `src/components/Header.astro` is prefix matching, so a
+Nav highlighting in the ControlPanel dock is prefix matching, so a
 section stays highlighted on its child pages (`/writing/test-essay`
 highlights Writing). Root stays an exact match — every path starts with
 `/` — and the match ends on a `/` boundary so sibling sections do not bleed
 into each other (`/workshop` vs `/work`). Applied 2026-12-14, when
 `/essays` (now `/writing`, renamed 2026-12-28) got its first child page.
 
-Theme follows the OS by default. Design tokens in `src/styles/global.css`
-use `light-dark()` so each is defined once; the header toggle forces a
-scheme by setting `data-theme` on `<html>` and persisting the choice in
+Theme follows the OS by default; the dock toggle forces a scheme by
+setting `data-theme` on `<html>` and persisting the choice in
 `localStorage`, applied before first paint by an inline script in
-`BaseLayout.astro`. That script and the toggle handler are the site's
-only JavaScript.
+`BaseLayout.astro`. Stored preference wins; there is no reset-to-OS
+state (decided). Design tokens in `src/styles/global.css` use
+`light-dark()` so each is defined once. Light mode is the accessibility
+theme: cyan becomes teal `#06738c`, magenta darkens to `#c2187a`, page
+backgrounds are blue-tinted (`#dde8ee` / `#10161e`). Interactive
+components that render their own colors (the hybrid-power sim) follow
+theme live via a MutationObserver on `data-theme`, including additive
+materials switching to normal blending in light mode.
 
-The visual system is panels floating over a static background: a fixed
-gradient layer (`body::before`) behind everything, **ContentPanels**
-holding content (essay cards, prose) and a **ControlPanel** holding
-controls, both sharing a glass shell — translucent surface, backdrop
-blur, border, shadow — defined as `.content-panel` / `.control-panel`
-in `global.css` under `@layer components`, so component-scoped styles
-override them. Header (wordmark only) and footer (copyright only) are
-ordinary in-flow page elements. The ControlPanel is a separate
-component (`src/components/ControlPanel.astro`, rendered by
-`BaseLayout.astro`): a bottom bar holding all site navigation and the
-theme toggle, floating over the page, with an integrated handle strip that slides it
-in and out of view; the choice persists in `localStorage` and is
-applied before first paint.
+The visual system is panels floating over a hex-grid background:
+`.bg` element in `BaseLayout` (fixed, z-index -1) with pointy-top hex
+floor/ceiling planes in perspective, cyan glow, radial light-pool mask.
+**`body` must have no opaque background** or it paints over `.bg`;
+`html { background: var(--bg) }` paints the canvas. **ContentPanels**
+(essay/work/profile cards, sim card) are borderless with modeled bevel
+bands, layered cast shadow, and a shared gradient material
+(`--glass-content`); **ControlPanel** (bottom dock: nav pill + theme
+toggle, integrated handle, manual hide persisted, scroll auto-hide) is
+magenta glass with backdrop blur and recessed wells. Header is
+wordmark-only, footer copyright-only, both in page flow.
+
+Controls are a system, not per-component styling: global classes
+`.well` / `.ctl-toggle` / `.ctl-slider` / `.ctl-btn` in `global.css`
+plus components in `src/components/controls/` (`Toggle`, `Slider`,
+`Button`, Feather icon registry in `icons.ts`). New controls use these;
+do not invent parallel styling. `Hint.astro` there is the first-visit
+hint tag: one localStorage key `hints`, JSON `{ [id]: true }`, each
+hint shows once ever.
+
+Navigation is a hand-rolled mini-router in `BaseLayout` (Astro View
+Transitions were tried and removed; see ROADMAP). It intercepts internal
+links, fetches and swaps header/main/footer/dock, syncs head styles,
+restores scroll depth from history state, and dispatches a `page:load`
+CustomEvent after every swap and once initially. Interactive components
+init on `page:load` and tear down when their element leaves the DOM;
+scripts in swapped markup never execute, so the router imports new
+component scripts before dispatching. `prefers-reduced-motion` is
+honored: hints don't bounce, sim machinery freezes, camera snaps.
 
 Charts in essays are components, not image files. Essays that need
 components use `.mdx` (the collection accepts `.md` and `.mdx`); chart
@@ -50,6 +71,11 @@ a series that must flip with the theme uses `var(--fg)`. Chart labels
 use Caveat, self-hosted via Fontsource and imported in `BaseLayout`.
 
 ## Content: markdown in the repo, not a CMS
+
+Two collections: `essays` (route `/writing`, renamed 2026-12-28;
+collection/component names kept) and `work` (route `/work`, curated
+`order` field, MDX so interactive components embed in prose, e.g.
+`HybridPowerSim.astro`).
 
 Essays are markdown files in `src/content/essays/`, one file per
 essay, filename becomes the slug (`/writing/<filename>`; route renamed from `/essays` 2026-12-28, collection/component names kept). Frontmatter is
