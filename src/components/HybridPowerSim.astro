@@ -288,15 +288,16 @@ import Hint from './controls/Hint.astro';
     const key = new THREE.DirectionalLight(0xffffff, 2.2);
     key.position.set(4, 7, 6);
     scene.add(key);
-    const cyanGlow = new THREE.PointLight(0x10defa, 60, 18);
+    const lightTheme = document.documentElement.dataset.theme === 'light';
+    const cyanGlow = new THREE.PointLight(lightTheme ? 0x06738c : 0x10defa, 60, 18);
     cyanGlow.position.set(-3.4, 1.6, 2.4);
     scene.add(cyanGlow);
-    const magentaGlow = new THREE.PointLight(0xe12699, 40, 16);
+    const magentaGlow = new THREE.PointLight(lightTheme ? 0xc2187a : 0xe12699, 40, 16);
     magentaGlow.position.set(3.6, 1.2, 2.2);
     scene.add(magentaGlow);
 
-    const CYAN = 0x10defa;
-    const MAGENTA = 0xe12699;
+    const CYAN = lightTheme ? 0x06738c : 0x10defa;
+    const MAGENTA = lightTheme ? 0xc2187a : 0xe12699;
     const glass = new THREE.MeshPhysicalMaterial({
       color: 0x9fd8e8, transparent: true, opacity: 0.3,
       roughness: 0.15, metalness: 0.05, side: THREE.DoubleSide,
@@ -675,8 +676,8 @@ import Hint from './controls/Hint.astro';
       g.lineTo(w, y(0));
       g.stroke();
       const series = [
-        ['delivered', '#e12699'],
-        ['gen', '#10defa'],
+        ['delivered', document.documentElement.dataset.theme === 'light' ? '#c2187a' : '#e12699'],
+        ['gen', document.documentElement.dataset.theme === 'light' ? '#06738c' : '#10defa'],
         ['bat', document.documentElement.dataset.theme === 'light' ? '#16161a' : '#ffffff'],
       ];
       for (const [keyName, color] of series) {
@@ -692,16 +693,14 @@ import Hint from './controls/Hint.astro';
       }
       g.font = '600 11px "JetBrains Mono", monospace';
       const legend = [
-        ['POWER DELIVERED', '#e12699'],
-        ['GENERATOR POWER', '#10defa'],
+        ['POWER DELIVERED', document.documentElement.dataset.theme === 'light' ? '#c2187a' : '#e12699'],
+        ['GENERATOR POWER', document.documentElement.dataset.theme === 'light' ? '#06738c' : '#10defa'],
         ['BATTERY POWER', document.documentElement.dataset.theme === 'light' ? '#16161a' : '#ffffff'],
       ];
       let lx = 8, ly = 3;
       for (const [text, color] of legend) {
         const tw = g.measureText(text).width;
-        g.fillStyle = document.documentElement.dataset.theme === 'light' ? 'rgb(238 246 250 / 0.85)' : 'rgb(7 11 16 / 0.72)';
         g.beginPath();
-        g.roundRect(lx - 5, ly, tw + 22, 17, 8);
         g.fill();
         g.fillStyle = color;
         g.fillRect(lx, ly + 7, 10, 3);

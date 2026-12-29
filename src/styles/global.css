@@ -470,7 +470,10 @@ canvas {
 .ctl-toggle a svg { width: 1.05rem; height: 1.05rem; }
 .ctl-toggle button[aria-pressed='true'],
 .ctl-toggle a[aria-current='page'] {
-  background: color-mix(in srgb, var(--accent-magenta) 26%, transparent);
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent),
+      color-mix(in srgb, var(--accent-magenta) 26%, transparent)),
+    light-dark(#f4f8fa, #141c24);
   box-shadow:
     0 1px 4px rgb(0 0 0 / 0.5),
     inset 0 1px 0 var(--edge-highlight);
@@ -502,7 +505,7 @@ canvas {
     var(--thumb-icon, none) center / 1.05rem no-repeat,
     linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent),
       color-mix(in srgb, var(--accent-magenta) 26%, transparent)),
-    #141c24;
+    light-dark(#f4f8fa, #141c24);
   box-shadow:
     0 1px 4px rgb(0 0 0 / 0.5),
     inset 0 1px 0 var(--edge-highlight);
@@ -516,7 +519,7 @@ canvas {
     var(--thumb-icon, none) center / 1.05rem no-repeat,
     linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent),
       color-mix(in srgb, var(--accent-magenta) 26%, transparent)),
-    #141c24;
+    light-dark(#f4f8fa, #141c24);
   box-shadow:
     0 1px 4px rgb(0 0 0 / 0.5),
     inset 0 1px 0 var(--edge-highlight);
@@ -528,7 +531,10 @@ canvas {
   padding: 0.55rem 1.1rem;
   border-radius: 999px;
   border: 1px solid var(--well-border);
-  background: color-mix(in srgb, var(--accent-magenta) 26%, transparent);
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent),
+      color-mix(in srgb, var(--accent-magenta) 26%, transparent)),
+    light-dark(#f4f8fa, #141c24);
   box-shadow:
     0 1px 4px rgb(0 0 0 / 0.35),
     inset 0 1px 0 var(--edge-highlight);
