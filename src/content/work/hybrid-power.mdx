@@ -1,6 +1,6 @@
 ---
 title: 'Hybrid Power System Visualizer'
-description: 'A jet engine, a generator, and a battery that acts as a capacitor, absorbing demand fluctuations so the generator can run at a constant, efficient output. Interactive 3D simulation.'
+description: 'Interactive 3D visualizer of a series hybrid power system: a turbine generator runs near-constant while a battery absorbs demand fluctuations, so neither is sized for peak power.'
 publishedDate: 2026-12-26
 tags: ['energy', 'simulation', '3d']
 order: 1
@@ -11,14 +11,14 @@ import HybridPowerSim from '../../components/HybridPowerSim.astro';
 
 Well-designed hybrid power systems are more efficient and responsive than conventional systems. Often they are also less expensive to build, maintain, and run. From both a business perspective and an energy use perspective, engineering decision-makers working in power systems should understand how hybrid systems work and where they can be applied.
 
-The visualizer below shows a simple series hybrid system that used an internal combustion turbine (jet engine) as its main power plant. A turbine is most efficient at a steady, designed operating point, and it spools up and down slowly. Users often want the opposite: power demand that spikes, drops, and can change in milliseconds.
+The visualizer below shows a simple series hybrid system that uses an internal combustion turbine (jet engine) as its main power plant. A turbine is most efficient at a steady, designed operating point, and it spools up and down slowly. Users often want the opposite: power demand that spikes, drops, and can change in milliseconds.
 
 Hybrid architecture splits the difference. The turbine drives a generator at near-constant output. Power electronics split the generator's output between powering a load and charging a battery. If demand spikes beyond what the generator is producing, the battery switches from charging to supplying extra power.
 
 <HybridPowerSim generatorKw={500} batteryKwh={400} initialDemandKw={420} />
 
-Drag the demand around: spike it, drop it to nothing. The generator trace barely moves, while the battery's power flow moves up and down, sometimes reversing direction to cover the difference. The battery's charge level is the running integral of every mismatch it has absorbed.
+Drag the demand around: spike it, drop it to nothing. The generator trace barely moves, while the battery's power flow moves up and down, sometimes reversing direction to cover the difference. The battery's charge level is the running integral of every mismatch it has absorbed. Size the battery for the fluctuations, size the turbine for the average, so neither has to be sized for the peak.
 
 Hybrid power systems can be less expensive than similarly capable conventional systems because the main power plant is usually sized for average power demand, instead of being oversized to accommodate peak power. Peak power demand is then supplied by the battery and main power plant together.
 
-Hybrid powertrains like the one shown in this visualizer already power diesel-electric locomotives. Some consumer vehicles have similar systems as well, with a small piston engine instead of a turbine (often referred to as a "range-extender"). Grid-scale energy storage that uses pumped hydro, electrochemical batteries, thermal batteries, and other energy storage systems have also been deployed to power electrical grids and industrial plants. Many home solar systems with back-up battery swap solar panels in place of the turbine and generator.
+Hybrid powertrains like the one shown in this visualizer already power diesel-electric locomotives. Some consumer vehicles have similar systems as well, with a small piston engine instead of a turbine (often referred to as a "range-extender"). Grid-scale energy storage that uses pumped hydro, electrochemical batteries, thermal batteries, and other energy storage systems has also been deployed to power electrical grids and industrial plants. Many home solar systems with backup battery swap solar panels in place of the turbine and generator.

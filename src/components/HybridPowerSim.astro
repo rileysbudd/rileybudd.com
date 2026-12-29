@@ -59,11 +59,8 @@ import Hint from './controls/Hint.astro';
   <div class="trace-card">
     <canvas class="trace" data-trace height="90"></canvas>
   </div>
+  <p class="sim-params">Generator rated {generatorKw} kW · Battery {batteryKwh} kWh · Time accelerated: 1 second = 1 minute</p>
   </div>
-  <p class="caption">
-    The generator barely moves. The battery absorbs the difference. Watch its readout flip sign and its fill turn magenta when
-    demand spikes.
-  </p>
 </div>
 
 <style>
@@ -188,6 +185,13 @@ import Hint from './controls/Hint.astro';
     display: block;
     width: 100%;
     max-width: 100%;
+  }
+  .sim-params {
+    margin: 0.75rem 1rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: rgb(180 220 235 / 0.55);
   }
   .caption {
     color: var(--muted);
