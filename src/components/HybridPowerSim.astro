@@ -21,6 +21,7 @@ const {
 } = Astro.props;
 import Toggle from './controls/Toggle.astro';
 import Slider from './controls/Slider.astro';
+import Hint from './controls/Hint.astro';
 ---
 
 <div
@@ -41,7 +42,7 @@ import Slider from './controls/Slider.astro';
   </div>
   <div class="control-bar">
     <strong class="demand-label" data-demand-label></strong>
-    <div class="slider-wrap"><span class="move-tag" data-move-hint><svg class="tag-shape" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="M4.5 12.5 Q1 16 4.5 19.5 L17 30.5 Q19 32 22 32 L94 32 Q100 32 100 26 L100 6 Q100 0 94 0 L22 0 Q19 0 17 1.5 Z" fill="#10defa"/></svg><span>move me!</span></span>
+    <div class="slider-wrap"><Hint id="hybrid-demand" text="move me!" direction="left" dismissOn="[data-demand]" class="sim-hint" />
     <label class="demand-control">
       <Slider min={0} max={900} step={10} value={initialDemandKw}
         icon="zap" label="Power demand in kilowatts" dataAttr="data-demand" />
@@ -124,37 +125,10 @@ import Slider from './controls/Slider.astro';
   .demand-control .zap svg { width: 1.1rem; height: 1.1rem; }
 
   .slider-wrap { position: relative; }
-  .move-tag {
-    position: absolute;
+  :global(.sim-hint) {
     top: 50%;
     left: calc(var(--fill, 47%) + 1.7rem);
-    animation: tag-bounce 1.1s ease-in-out infinite;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: #0a1118;
-    padding: 0.2rem 0.6rem 0.2rem 1.25rem;
-    white-space: nowrap;
-    pointer-events: none;
-    transition: opacity 0.4s ease;
   }
-  .move-tag.gone { opacity: 0; animation: none; }
-  @keyframes tag-bounce {
-    0%, 100% { transform: translate(0, -50%); }
-    50% { transform: translate(0.45rem, -50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .move-tag { animation: none; transform: translateY(-50%); }
-  }
-  .move-tag .tag-shape {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-  }
-  .move-tag { isolation: isolate; z-index: 3; }
   .demand-label {
     display: inline-block;
     font-family: var(--font-mono);

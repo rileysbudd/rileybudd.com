@@ -2,6 +2,7 @@
 import feather from 'feather-icons';
 import { NAV_LINKS } from '../consts';
 import Toggle from './controls/Toggle.astro';
+import Hint from './controls/Hint.astro';
 
 // Icons render to inline SVG at build time; no client JS, no requests.
 const moonIcon = feather.icons.moon.toSvg({
@@ -34,6 +35,8 @@ const isActive = (href: string) =>
 ---
 
 <div class="dock">
+  <Hint id="dock-nav" text="nav down here!" direction="down"
+    dismissOn=".dock" timeoutMs={9000} class="dock-hint" />
   <div class="control-panel">
     <button
       id="control-panel-handle"
@@ -385,5 +388,9 @@ const isActive = (href: string) =>
   :global(nav a svg),
   :global(#control-panel-handle svg) {
     display: block;
+  }
+  :global(.dock-hint) {
+    left: 50%;
+    bottom: calc(100% + 0.35rem);
   }
 </style>
