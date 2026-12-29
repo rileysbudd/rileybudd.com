@@ -41,7 +41,7 @@ const nodePaths = nodes.flatMap((n, i) =>
       ...sketch,
       seed: 300 + i * 17,
       stroke: 'var(--accent)',
-      strokeWidth: 3,
+      strokeWidth: 4.5,
       fill: 'var(--accent)',
       fillStyle: 'solid',
     }),
@@ -71,7 +71,7 @@ nodes.forEach((n, i) => {
         bowing: 0.5,
         seed: 500 + i * 13,
         stroke: 'var(--accent-magenta)',
-        strokeWidth: 3,
+        strokeWidth: 4.5,
       }),
     ),
   );
@@ -115,7 +115,7 @@ nodes.forEach((n, i) => {
           </defs>
     {arcPaths.map((p) => (
       <path d={p.d} fill="none" style={`stroke:${p.stroke}`}
-        stroke-width={p.strokeWidth} stroke-linecap="round" opacity="0.9" />
+        stroke-width={p.strokeWidth} stroke-linecap="round" opacity="1" />
     ))}
     {nodePaths.map((p) => (
       <path d={p.d} style={`fill:${p.fill};stroke:${p.stroke}`}
@@ -190,14 +190,14 @@ nodes.forEach((n, i) => {
   }
   .center {
     font-family: 'Caveat Variable', cursive;
-    font-size: 62px;
+    font-size: 44px;
     font-weight: 700;
     fill: var(--accent-magenta);
     text-anchor: middle;
   }
   .center-sub {
     font-family: 'Caveat Variable', cursive;
-    font-size: 36px;
+    font-size: 30px;
     fill: var(--muted);
     text-anchor: middle;
   }
