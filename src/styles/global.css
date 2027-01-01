@@ -448,6 +448,7 @@ canvas {
     inset 0 -1px 0 rgb(255 255 255 / 0.14);
   --control-muted: rgb(180 220 235 / 0.6);
 }
+:root{--ctl-thumb-bg:linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent),color-mix(in srgb, var(--accent-magenta) 26%, transparent)),light-dark(#f4f8fa,#141c24);--ctl-thumb-shadow:0 1px 4px rgb(0 0 0 / .5),inset 0 1px 0 var(--edge-highlight)}
 .ctl-toggle {
   display: flex;
   gap: 0.25rem;
@@ -474,13 +475,8 @@ canvas {
 .ctl-toggle a svg { width: 1.05rem; height: 1.05rem; }
 .ctl-toggle button[aria-pressed='true'],
 .ctl-toggle a[aria-current='page'] {
-  background:
-    linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent),
-      color-mix(in srgb, var(--accent-magenta) 26%, transparent)),
-    light-dark(#f4f8fa, #141c24);
-  box-shadow:
-    0 1px 4px rgb(0 0 0 / 0.5),
-    inset 0 1px 0 var(--edge-highlight);
+  background: var(--ctl-thumb-bg);
+  box-shadow: var(--ctl-thumb-shadow);
   color: var(--accent-magenta);
 }
 .ctl-slider {
@@ -507,12 +503,8 @@ canvas {
   border: 0;
   background:
     var(--thumb-icon, none) center / 1.05rem no-repeat,
-    linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent),
-      color-mix(in srgb, var(--accent-magenta) 26%, transparent)),
-    light-dark(#f4f8fa, #141c24);
-  box-shadow:
-    0 1px 4px rgb(0 0 0 / 0.5),
-    inset 0 1px 0 var(--edge-highlight);
+    var(--ctl-thumb-bg);
+  box-shadow: var(--ctl-thumb-shadow);
 }
 .ctl-slider::-moz-range-thumb {
   width: 2.375rem;
@@ -521,12 +513,8 @@ canvas {
   border: 0;
   background:
     var(--thumb-icon, none) center / 1.05rem no-repeat,
-    linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent),
-      color-mix(in srgb, var(--accent-magenta) 26%, transparent)),
-    light-dark(#f4f8fa, #141c24);
-  box-shadow:
-    0 1px 4px rgb(0 0 0 / 0.5),
-    inset 0 1px 0 var(--edge-highlight);
+    var(--ctl-thumb-bg);
+  box-shadow: var(--ctl-thumb-shadow);
 }
 .ctl-btn {
   display: inline-flex;
@@ -608,3 +596,12 @@ canvas {
 }
 .hint-down { transform: translateX(-50%); }
 }
+
+/* Theme toggle is the same Toggle component as nav; these rules only
+   paint the active thumb before JS syncs aria-pressed (server cannot
+   know OS theme). Thumb recipe is the shared --ctl-thumb-* vars. */
+.theme-toggle button:hover{color:var(--fg)}
+:root[data-theme='light'] .theme-toggle button[data-theme-choice='light'],
+:root[data-theme='dark'] .theme-toggle button[data-theme-choice='dark']{background:var(--ctl-thumb-bg);box-shadow:var(--ctl-thumb-shadow);color:var(--accent-magenta)}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .theme-toggle button[data-theme-choice='light']{background:var(--ctl-thumb-bg);box-shadow:var(--ctl-thumb-shadow);color:var(--accent-magenta)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .theme-toggle button[data-theme-choice='dark']{background:var(--ctl-thumb-bg);box-shadow:var(--ctl-thumb-shadow);color:var(--accent-magenta)}}

@@ -5,16 +5,6 @@ import Toggle from './controls/Toggle.astro';
 import Hint from './controls/Hint.astro';
 
 // Icons render to inline SVG at build time; no client JS, no requests.
-const moonIcon = feather.icons.moon.toSvg({
-  width: 18,
-  height: 18,
-  'aria-hidden': 'true',
-});
-const sunIcon = feather.icons.sun.toSvg({
-  width: 18,
-  height: 18,
-  'aria-hidden': 'true',
-});
 const handleIcon = feather.icons['more-horizontal'].toSvg({
   width: 28,
   height: 28,
@@ -59,24 +49,8 @@ const isActive = (href: string) =>
           }))}
         />
       </nav>
-      <div class="theme-toggle" role="group" aria-label="Theme">
-        <button
-          type="button"
-          data-theme-choice="light"
-          aria-label="Light theme"
-          aria-pressed="false"
-        >
-          <Fragment set:html={sunIcon} />
-        </button>
-        <button
-          type="button"
-          data-theme-choice="dark"
-          aria-label="Dark theme"
-          aria-pressed="false"
-        >
-          <Fragment set:html={moonIcon} />
-        </button>
-      </div>
+      <Toggle label="Theme" dataAttr="data-theme-choice" active="" class="theme-toggle"
+        options={[{value:'light',icon:'sun',label:'Light theme'},{value:'dark',icon:'moon',label:'Dark theme'}]} />
     </div>
   </div>
 </div>
@@ -281,111 +255,8 @@ const isActive = (href: string) =>
     outline-offset: 2px;
   }
 
-  /* Segmented theme toggle: a pill with both icons visible and a
-     sliding thumb behind the effective theme. The active icon is
-     magenta, matching the active nav icon. The pill itself is a
-     recessed well like the nav buttons; the thumb sits raised in it. */
-  .theme-toggle {
-    position: relative;
-    display: flex;
-    flex: none;
-    gap: 0.25rem;
-    padding: 3px;
-    border: 1px solid var(--well-border);
-    border-radius: 999px;
-    background: var(--well);
-    box-shadow: var(--well-shadow);
-  }
-
-  .theme-toggle::before {
-    content: '';
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 2.375rem;
-    height: calc(100% - 6px);
-    border-radius: 999px;
-    background: linear-gradient(color-mix(in srgb, var(--accent-magenta) 26%, transparent), color-mix(in srgb, var(--accent-magenta) 26%, transparent)), light-dark(#f4f8fa, #141c24);
-    box-shadow:
-      0 1px 4px rgb(0 0 0 / 0.5),
-      inset 0 1px 0 var(--edge-highlight);
-  }
-
-  /* The thumb sits behind the effective theme, decided in CSS so it
-     is correct at first paint: an explicit data-theme wins, otherwise
-     the OS preference decides. (Driving this from JS instead left
-     the thumb on the light side until the script ran.) */
-  :global(:root[data-theme='dark']) .theme-toggle::before {
-    transform: translateX(calc(2.375rem + 0.25rem));
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .theme-toggle::before {
-      transform: translateX(calc(2.375rem + 0.25rem));
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .theme-toggle::before {
-      transition: none;
-    }
-  }
-
-  .theme-toggle button {
-    -webkit-tap-highlight-color: transparent;
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    /* Explicit size, matching the nav wells' height: the dock now
-       shrink-wraps, so the toggle has no definite width to size
-       against, and the global svg max-width: 100% would collapse
-       the icons to nothing inside auto-sized buttons. */
-    width: 2.375rem;
-    height: 2rem;
-    padding: 0;
-    border: none;
-    background: none;
-    color: var(--muted);
-    cursor: pointer;
-    transition: color 0.2s ease;
-  }
-
-  .theme-toggle button:hover {
-    color: var(--fg);
-  }
-
-  /* Active icon, same CSS rule as the thumb: explicit data-theme
-     wins, otherwise the OS preference. Not keyed off aria-pressed,
-     which only syncs once the script runs. */
-  :global(:root[data-theme='light'])
-    .theme-toggle
-    button[data-theme-choice='light'],
-  :global(:root[data-theme='dark'])
-    .theme-toggle
-    button[data-theme-choice='dark'] {
-    color: var(--accent-magenta);
-  }
-
-  @media (prefers-color-scheme: light) {
-    :global(:root:not([data-theme]))
-      .theme-toggle
-      button[data-theme-choice='light'] {
-      color: var(--accent-magenta);
-    }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme]))
-      .theme-toggle
-      button[data-theme-choice='dark'] {
-      color: var(--accent-magenta);
-    }
-  }
-
   /* Icon SVGs are injected via set:html, so they carry no Astro scope
      attribute; this rule must be :global to reach them. */
-  :global(.theme-toggle svg),
   :global(nav a svg),
   :global(#control-panel-handle svg) {
     display: block;
