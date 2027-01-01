@@ -1,0 +1,226 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" agent="Muse" version="24.0.0"><diagram id="M4jKmadO8ytWcjgyCt2d" name="banking+money explainers">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kfiyNDj12yUK1owkbUcw-2" parent="1" style="rounded=1;html=1;rotation=0;sketch=1;curveFitting=1;jiggle=2;perimeterSpacing=0;spacingLeft=4;spacingRight=4;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;fontStyle=1;strokeWidth=2;fillColor=none;" value="Banker" vertex="1">
+          <mxGeometry height="80" width="140" x="505" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="kfiyNDj12yUK1owkbUcw-3" parent="1" style="rounded=1;html=1;rotation=0;sketch=1;curveFitting=1;jiggle=2;perimeterSpacing=0;spacingLeft=4;spacingRight=4;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;fontStyle=1;strokeWidth=2;fillColor=none;" value="Customer" vertex="1">
+          <mxGeometry height="80" width="140" x="205" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="kfiyNDj12yUK1owkbUcw-4" edge="1" parent="1" source="kfiyNDj12yUK1owkbUcw-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;curved=1;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="kfiyNDj12yUK1owkbUcw-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="275" y="240" />
+              <mxPoint x="575" y="240" />
+            </Array>
+            <mxPoint x="225" y="320" as="sourcePoint" />
+            <mxPoint x="515" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kfiyNDj12yUK1owkbUcw-5" connectable="0" parent="kfiyNDj12yUK1owkbUcw-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;labelBackgroundColor=none;" value="deposits gold, silver,&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;or other&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;valuables for safekeeping&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0583" y="-8" as="geometry">
+            <mxPoint x="-12" y="-58" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kfiyNDj12yUK1owkbUcw-6" edge="1" parent="1" source="kfiyNDj12yUK1owkbUcw-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;curved=1;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="kfiyNDj12yUK1owkbUcw-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="440" />
+              <mxPoint x="275" y="440" />
+            </Array>
+            <mxPoint x="355" y="190" as="sourcePoint" />
+            <mxPoint x="355" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kfiyNDj12yUK1owkbUcw-7" connectable="0" parent="kfiyNDj12yUK1owkbUcw-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;labelBackgroundColor=none;" value="provides customer with a receipt&lt;div&gt;that indicates what was banked&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0583" y="-8" as="geometry">
+            <mxPoint x="12" y="48" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Copy of banking+money explainers" id="yTZXAwru7fB5XKRcj2Rl">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="nwnDuvDC2O-LGuiwXRMB-0" />
+        <mxCell id="nwnDuvDC2O-LGuiwXRMB-1" parent="nwnDuvDC2O-LGuiwXRMB-0" />
+        <mxCell id="nwnDuvDC2O-LGuiwXRMB-2" parent="nwnDuvDC2O-LGuiwXRMB-1" style="rounded=1;html=1;rotation=0;sketch=1;curveFitting=1;jiggle=2;perimeterSpacing=0;spacingLeft=4;spacingRight=4;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;fontStyle=1;strokeWidth=2;fillColor=none;" value="Banker" vertex="1">
+          <mxGeometry height="80" width="140" x="380" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="nwnDuvDC2O-LGuiwXRMB-3" parent="nwnDuvDC2O-LGuiwXRMB-1" style="rounded=1;html=1;rotation=0;sketch=1;curveFitting=1;jiggle=2;perimeterSpacing=0;spacingLeft=4;spacingRight=4;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;fontStyle=1;strokeWidth=2;fillColor=none;fontColor=light-dark(#000000,#A7A7A7);strokeColor=light-dark(#000000,#A7A7A7);" value="Customer" vertex="1">
+          <mxGeometry height="80" width="140" x="80" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="nwnDuvDC2O-LGuiwXRMB-4" edge="1" parent="nwnDuvDC2O-LGuiwXRMB-1" source="nwnDuvDC2O-LGuiwXRMB-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;curved=1;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;entryX=0.25;entryY=0;entryDx=0;entryDy=0;fontColor=light-dark(#000000,#A7A7A7);strokeColor=light-dark(#000000,#A7A7A7);" target="nwnDuvDC2O-LGuiwXRMB-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="220" />
+              <mxPoint x="415" y="220" />
+            </Array>
+            <mxPoint x="100" y="300" as="sourcePoint" />
+            <mxPoint x="390" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nwnDuvDC2O-LGuiwXRMB-5" connectable="0" parent="nwnDuvDC2O-LGuiwXRMB-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;labelBackgroundColor=none;fontColor=light-dark(#000000,#A7A7A7);" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;hard money&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0583" y="-8" as="geometry">
+            <mxPoint x="-12" y="-38" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nwnDuvDC2O-LGuiwXRMB-6" edge="1" parent="nwnDuvDC2O-LGuiwXRMB-1" source="nwnDuvDC2O-LGuiwXRMB-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;curved=1;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontColor=light-dark(#000000,#A7A7A7);strokeColor=light-dark(#000000,#A7A7A7);" target="nwnDuvDC2O-LGuiwXRMB-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="415" y="420" />
+              <mxPoint x="150" y="420" />
+            </Array>
+            <mxPoint x="230" y="170" as="sourcePoint" />
+            <mxPoint x="230" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nwnDuvDC2O-LGuiwXRMB-7" connectable="0" parent="nwnDuvDC2O-LGuiwXRMB-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;labelBackgroundColor=none;fontColor=light-dark(#000000,#A7A7A7);" value="paper receipt(s)" vertex="1">
+          <mxGeometry relative="1" x="0.0583" y="-8" as="geometry">
+            <mxPoint x="9" y="38" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TW7Flr2Icx5SWxr74fdi-0" parent="nwnDuvDC2O-LGuiwXRMB-1" style="rounded=1;html=1;rotation=0;sketch=1;curveFitting=1;jiggle=2;perimeterSpacing=0;spacingLeft=4;spacingRight=4;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;fontStyle=1;strokeWidth=2;fillColor=none;" value="Business" vertex="1">
+          <mxGeometry height="80" width="140" x="680" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="TW7Flr2Icx5SWxr74fdi-1" edge="1" parent="nwnDuvDC2O-LGuiwXRMB-1" source="nwnDuvDC2O-LGuiwXRMB-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;curved=1;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="TW7Flr2Icx5SWxr74fdi-0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="485" y="220" />
+              <mxPoint x="750" y="220" />
+            </Array>
+            <mxPoint x="490" y="280" as="sourcePoint" />
+            <mxPoint x="755" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TW7Flr2Icx5SWxr74fdi-2" connectable="0" parent="TW7Flr2Icx5SWxr74fdi-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;labelBackgroundColor=none;" value="loans gold out to finance&lt;div&gt;operations or expansion&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0583" y="-8" as="geometry">
+            <mxPoint x="-12" y="-58" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TW7Flr2Icx5SWxr74fdi-3" edge="1" parent="nwnDuvDC2O-LGuiwXRMB-1" source="TW7Flr2Icx5SWxr74fdi-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;curved=1;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="nwnDuvDC2O-LGuiwXRMB-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="420" />
+              <mxPoint x="485" y="420" />
+            </Array>
+            <mxPoint x="755" y="360" as="sourcePoint" />
+            <mxPoint x="490" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TW7Flr2Icx5SWxr74fdi-4" connectable="0" parent="TW7Flr2Icx5SWxr74fdi-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;labelBackgroundColor=none;" value="pays back the loan...&lt;div&gt;...and then some (interest)&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0583" y="-8" as="geometry">
+            <mxPoint x="9" y="48" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uGOSPmeKzpshw0yHJnmn" name="money_types">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-1" parent="1" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;fontSize=16;fillColor=none;strokeWidth=3;rounded=0;sketch=1;curveFitting=1;jiggle=2;swimlaneFillColor=none;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=1;labelBackgroundColor=none;spacing=0;" value="" vertex="1">
+          <mxGeometry height="267" width="720" x="90" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-2" parent="EAAa6H_95aBJ2I02RLhq-1" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" value="" vertex="1">
+          <mxGeometry height="67" width="720" as="geometry" />
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-3" parent="EAAa6H_95aBJ2I02RLhq-2" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=1;spacing=0;" value="Type of Money" vertex="1">
+          <mxGeometry height="67" width="120" as="geometry">
+            <mxRectangle height="67" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-4" parent="EAAa6H_95aBJ2I02RLhq-2" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=1" value="Example" vertex="1">
+          <mxGeometry height="67" width="140" x="120" as="geometry">
+            <mxRectangle height="67" width="140" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-5" parent="EAAa6H_95aBJ2I02RLhq-2" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=1" value="Source of Value" vertex="1">
+          <mxGeometry height="67" width="170" x="260" as="geometry">
+            <mxRectangle height="67" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-14" parent="EAAa6H_95aBJ2I02RLhq-2" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=1;" value="&quot;Potemkin&quot; Risk" vertex="1">
+          <mxGeometry height="67" width="290" x="430" as="geometry">
+            <mxRectangle height="67" width="290" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-6" parent="EAAa6H_95aBJ2I02RLhq-1" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" value="" vertex="1">
+          <mxGeometry height="66" width="720" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-7" parent="EAAa6H_95aBJ2I02RLhq-6" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=0" value="Commodity" vertex="1">
+          <mxGeometry height="66" width="120" as="geometry">
+            <mxRectangle height="66" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-8" parent="EAAa6H_95aBJ2I02RLhq-6" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=0" value="Gold coins, salt,&#10;iron ingots" vertex="1">
+          <mxGeometry height="66" width="140" x="120" as="geometry">
+            <mxRectangle height="66" width="140" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-9" parent="EAAa6H_95aBJ2I02RLhq-6" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;" value="The material itself&#10;(intrinsic value)." vertex="1">
+          <mxGeometry height="66" width="170" x="260" as="geometry">
+            <mxRectangle height="66" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-15" parent="EAAa6H_95aBJ2I02RLhq-6" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;" value="The material can be debased&#10;(e.g., mixing lead into gold coins)." vertex="1">
+          <mxGeometry height="66" width="290" x="430" as="geometry">
+            <mxRectangle height="66" width="290" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-10" parent="EAAa6H_95aBJ2I02RLhq-1" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" value="" vertex="1">
+          <mxGeometry height="67" width="720" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-11" parent="EAAa6H_95aBJ2I02RLhq-10" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=0" value="Representative" vertex="1">
+          <mxGeometry height="67" width="120" as="geometry">
+            <mxRectangle height="67" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-12" parent="EAAa6H_95aBJ2I02RLhq-10" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=0" value="Gold-backed&#10;bank notes" vertex="1">
+          <mxGeometry height="67" width="140" x="120" as="geometry">
+            <mxRectangle height="67" width="140" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-13" parent="EAAa6H_95aBJ2I02RLhq-10" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;" value="A claim on a physical&#10;asset (an IOU)." vertex="1">
+          <mxGeometry height="67" width="170" x="260" as="geometry">
+            <mxRectangle height="67" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-16" parent="EAAa6H_95aBJ2I02RLhq-10" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;" value="The bank might issue more receipts&#10;than they have gold in the vault." vertex="1">
+          <mxGeometry height="67" width="290" x="430" as="geometry">
+            <mxRectangle height="67" width="290" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-17" parent="EAAa6H_95aBJ2I02RLhq-1" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1">
+          <mxGeometry height="67" width="720" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-18" parent="EAAa6H_95aBJ2I02RLhq-17" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=0" value="Fiat" vertex="1">
+          <mxGeometry height="67" width="120" as="geometry">
+            <mxRectangle height="67" width="120" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-19" parent="EAAa6H_95aBJ2I02RLhq-17" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontStyle=0" value="Modern US&#10;dollar, Euro" vertex="1">
+          <mxGeometry height="67" width="140" x="120" as="geometry">
+            <mxRectangle height="67" width="140" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-20" parent="EAAa6H_95aBJ2I02RLhq-17" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;" value="Government decree&#10;and public trust." vertex="1">
+          <mxGeometry height="67" width="170" x="260" as="geometry">
+            <mxRectangle height="67" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EAAa6H_95aBJ2I02RLhq-21" parent="EAAa6H_95aBJ2I02RLhq-17" style="shape=partialRectangle;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=20;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;" value="If trust in the government fails, the&#10;paper returns to its &quot;base value&quot; of zero." vertex="1">
+          <mxGeometry height="67" width="290" x="430" as="geometry">
+            <mxRectangle height="67" width="290" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  </mxfile>

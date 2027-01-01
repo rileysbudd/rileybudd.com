@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" agent="Muse" version="24.0.0"><diagram name="Customer_Transaction" id="swh3eKb13tHei4gVGddA">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="zQbh1Zl9DmAX9CakgnNP-0" />
+        <mxCell id="zQbh1Zl9DmAX9CakgnNP-1" parent="zQbh1Zl9DmAX9CakgnNP-0" />
+        <mxCell id="aRuYYLP_gIYLK_HwMLhJ-0" parent="zQbh1Zl9DmAX9CakgnNP-1" style="rounded=1;html=1;rotation=0;sketch=1;curveFitting=1;jiggle=2;perimeterSpacing=0;spacingLeft=4;spacingRight=4;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;fontStyle=1;strokeWidth=2;fillColor=none;" value="Buyers" vertex="1">
+          <mxGeometry height="80" width="140" x="500" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="aRuYYLP_gIYLK_HwMLhJ-1" parent="zQbh1Zl9DmAX9CakgnNP-1" style="rounded=1;html=1;rotation=0;sketch=1;curveFitting=1;jiggle=2;perimeterSpacing=0;spacingLeft=4;spacingRight=4;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;fontStyle=1;strokeWidth=2;fillColor=none;" value="Sellers" vertex="1">
+          <mxGeometry height="80" width="140" x="200" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="aRuYYLP_gIYLK_HwMLhJ-2" edge="1" parent="zQbh1Zl9DmAX9CakgnNP-1" source="aRuYYLP_gIYLK_HwMLhJ-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;curved=1;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="aRuYYLP_gIYLK_HwMLhJ-0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="260" />
+              <mxPoint x="570" y="260" />
+            </Array>
+            <mxPoint x="220" y="340" as="sourcePoint" />
+            <mxPoint x="510" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aRuYYLP_gIYLK_HwMLhJ-3" connectable="0" parent="aRuYYLP_gIYLK_HwMLhJ-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;labelBackgroundColor=none;" value="deliver value" vertex="1">
+          <mxGeometry relative="1" x="0.0583" y="-8" as="geometry">
+            <mxPoint x="-12" y="-28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aRuYYLP_gIYLK_HwMLhJ-4" edge="1" parent="zQbh1Zl9DmAX9CakgnNP-1" source="aRuYYLP_gIYLK_HwMLhJ-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;curved=1;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="aRuYYLP_gIYLK_HwMLhJ-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="460" />
+              <mxPoint x="270" y="460" />
+            </Array>
+            <mxPoint x="350" y="210" as="sourcePoint" />
+            <mxPoint x="350" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aRuYYLP_gIYLK_HwMLhJ-5" connectable="0" parent="aRuYYLP_gIYLK_HwMLhJ-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;labelBackgroundColor=none;" value="pay money" vertex="1">
+          <mxGeometry relative="1" x="0.0583" y="-8" as="geometry">
+            <mxPoint x="12" y="28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NIBJijEZpA-tEU3fjTOw-0" parent="zQbh1Zl9DmAX9CakgnNP-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;" value="&lt;font data-font-src=&quot;https://fonts.googleapis.com/css?family=Caveat&quot;&gt;...because you have little to no control over this decision.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="340" x="250" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="NIBJijEZpA-tEU3fjTOw-1" parent="zQbh1Zl9DmAX9CakgnNP-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Caveat;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DCaveat;fontSize=30;" value="&lt;font data-font-src=&quot;https://fonts.googleapis.com/css?family=Caveat&quot;&gt;This is all you should really focus on as a builder...&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="340" x="250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="NIBJijEZpA-tEU3fjTOw-2" parent="zQbh1Zl9DmAX9CakgnNP-1" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;flipH=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;legacyAnchorPoints=0;rotation=-90;sketch=1;curveFitting=1;jiggle=2;strokeWidth=1;size=0.5;" value="" vertex="1">
+          <mxGeometry height="140" width="35" x="402.5" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="NIBJijEZpA-tEU3fjTOw-3" parent="zQbh1Zl9DmAX9CakgnNP-1" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;flipH=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;legacyAnchorPoints=0;rotation=90;sketch=1;curveFitting=1;jiggle=2;strokeWidth=1;size=0.5;" value="" vertex="1">
+          <mxGeometry height="140" width="35" x="402.5" y="450" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  </mxfile>
