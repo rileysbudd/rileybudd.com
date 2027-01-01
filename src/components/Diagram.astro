@@ -4,6 +4,7 @@ const { name, caption } = Astro.props;
 const svgs = import.meta.glob('../assets/diagrams/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 let svg = svgs[`../assets/diagrams/${name}.svg`];
 if (!svg) throw new Error(`Diagram not found: ${name}`);
+svg = svg.replace('color-scheme: light dark;', '');
 svg = svg.replace(/<style type="text\/css">@supports[\s\S]*?<\/style>/, '');
 // draw.io light-dark() follows OS; replace with site tokens (dark value decides token)
 svg = svg.replace(/light-dark\([^)]*rgb\(16, 222, 250\)\)/g, 'var(--accent)');
