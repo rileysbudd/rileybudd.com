@@ -17,7 +17,7 @@ const map: Record<string, string> = {
 };
 for (const [from, to] of Object.entries(map)) svg = svg.split(from).join(to);
 svg = svg.replace(/#ffffff/gi, 'var(--fg)').replace(/light-dark\(#FFFFFF, #10DEFA\)/gi, 'var(--accent)').replace(/light-dark\(#FFFFFF, #E12699\)/gi, 'var(--accent-magenta)');
-if (name === 'money-types') svg = svg.replace(/font-size: 30px/g, 'font-size: 18px');
+if (name === 'money-types') svg = svg.replace(/font-size="30"/g, 'font-size="18"');
 svg = svg.replace(/<svg([^>]*)\swidth="[^"]*"/, '<svg$1').replace(/<svg([^>]*)\sheight="[^"]*"/, '<svg$1');
 ---
 <figure class:list={["diagram", name==="money-types" && "diagram-wide"]}><Fragment set:html={svg} />{caption && <figcaption>{caption}</figcaption>}</figure>
