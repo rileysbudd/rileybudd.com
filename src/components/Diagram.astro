@@ -10,7 +10,7 @@ svg = svg.replace(/<style type="text\/css">@supports[\s\S]*?<\/style>/, '');
 svg = svg.replace(/light-dark\(rgb\([^)]*\), rgb\(16, 222, 250\)\)/g, 'var(--accent)');
 svg = svg.replace(/light-dark\(rgb\([^)]*\), rgb\(225, 38, 153\)\)/g, 'var(--accent-magenta)');
 const map: Record<string, string> = {
-  '#10defa': 'var(--accent)', '#e12699': 'var(--accent-magenta)',
+  'rgb(16, 222, 250)': 'var(--accent)', 'rgb(225, 38, 153)': 'var(--accent-magenta)', '#10defa': 'var(--accent)', '#e12699': 'var(--accent-magenta)',
   '#ffffff': 'var(--fg)', '#000000': 'var(--fg)',
   'var(--ge-adaptive-fg, var(--fg))': 'var(--fg)',
   'font-family: Caveat': "font-family: 'Caveat Variable', Caveat, cursive",
@@ -19,4 +19,4 @@ for (const [from, to] of Object.entries(map)) svg = svg.split(from).join(to);
 svg = svg.replace(/<svg([^>]*)\swidth="[^"]*"/, '<svg$1').replace(/<svg([^>]*)\sheight="[^"]*"/, '<svg$1');
 ---
 <figure class="diagram"><Fragment set:html={svg} />{caption && <figcaption>{caption}</figcaption>}</figure>
-<style>:global(:root[data-theme='light']) .diagram{--accent:#057a9e;--accent-magenta:#d10f7d;--fg:#16161a}:global(:root[data-theme='dark']) .diagram{--accent:#10defa;--accent-magenta:#e12699;--fg:#ececf0}.diagram{margin:1.5rem auto;text-align:center;max-width:100%}.diagram :global(svg){width:min(100%,34rem);height:auto;display:block;margin:0 auto}.diagram figcaption{color:var(--muted);font-size:.9em;margin-top:.5rem}</style>
+<style>.diagram{margin:1.5rem auto;text-align:center;max-width:100%}.diagram :global(svg){width:min(100%,34rem);height:auto;display:block;margin:0 auto}.diagram figcaption{color:var(--muted);font-size:.9em;margin-top:.5rem}</style>
