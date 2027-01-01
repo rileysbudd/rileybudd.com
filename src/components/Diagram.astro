@@ -19,4 +19,4 @@ for (const [from, to] of Object.entries(map)) svg = svg.split(from).join(to);
 svg = svg.replace(/<svg([^>]*)\swidth="[^"]*"/, '<svg$1').replace(/<svg([^>]*)\sheight="[^"]*"/, '<svg$1');
 ---
 <figure class="diagram"><Fragment set:html={svg} />{caption && <figcaption>{caption}</figcaption>}</figure>
-<style>.diagram{margin:1.5rem auto;text-align:center;max-width:100%}.diagram :global(svg){width:min(100%,34rem);height:auto;display:block;margin:0 auto}.diagram figcaption{color:var(--muted);font-size:.9em;margin-top:.5rem}</style>
+<style>:global(:root[data-theme='light']) .diagram{--accent:#057a9e;--accent-magenta:#d10f7d;--fg:#16161a}:global(:root[data-theme='dark']) .diagram{--accent:#10defa;--accent-magenta:#e12699;--fg:#ececf0}.diagram{margin:1.5rem auto;text-align:center;max-width:100%}.diagram :global(svg){width:min(100%,34rem);height:auto;display:block;margin:0 auto}.diagram figcaption{color:var(--muted);font-size:.9em;margin-top:.5rem}</style>
