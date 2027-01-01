@@ -13,6 +13,7 @@ const map: Record<string, string> = {
   '#10defa': 'var(--accent)', '#e12699': 'var(--accent-magenta)',
   '#ffffff': 'var(--fg)', '#000000': 'var(--fg)',
   'var(--ge-adaptive-fg, var(--fg))': 'var(--fg)',
+  '#d5e8d4': 'color-mix(in srgb, var(--accent) 22%, transparent)', '#82b366': 'var(--accent)', '#dae8fc': 'color-mix(in srgb, var(--accent-magenta) 22%, transparent)', '#6c8ebf': 'var(--accent-magenta)',
   'font-family: Caveat': "font-family: 'Caveat Variable', Caveat, cursive",
 };
 for (const [from, to] of Object.entries(map)) svg = svg.split(from).join(to);
